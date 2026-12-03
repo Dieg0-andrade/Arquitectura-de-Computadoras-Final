@@ -43,7 +43,32 @@ Módulos revisados: `Registros`, `ISA`, `UnidadControl`, `MicroOperaciones`, `Bu
 
 ## Memoria virtual (Dani · DN-01)
 
-_Pendiente: agregar los hallazgos de `MMU`, `TablaMarcos`, `Swap`, `ManejadorFallos`, `VistaRam` y `Ensamblador`._
+Módulos revisados: `MMU`, `TablaMarcos`, `Swap`, `ManejadorFallos`, `VistaRam`, `Ensamblador`, `EnsambladorLexico` y el punto de integración `AccesoMemoria`.
+
+### Corregido en DN-01
+
+| # | Problema | Corrección | Prueba |
+|---|---|---|---|
+| MV-1 | La tabla permitía marcar `Dirty` o `Ref` en una página ausente, aunque una página desalojada no conserva marco ni estado de uso/modificación. | `TablaMarcos.actualizar` rechaza estados ausentes con `Dirty=1` o `Ref=1`. | `PruebasTablaMarcos`: bits inválidos en página ausente. |
+| MV-2 | El Write-Back usaba `Memoria.volcar()`, que convierte bytes inválidos en `00h`; un byte corrupto podía guardarse como cero y perder información sin avisar. | `ManejadorFallos.resolver` lee los 32 bytes de la víctima mediante `Memoria.leer`, que valida cada byte antes de escribir en Swap. Si encuentra corrupción, se detiene antes de invalidar la víctima o modificar Swap. | `PruebasReemplazoPaginas`: byte corrupto durante Dirty Write-Back. |
+| MV-3 | La suite FIFO/LRU activaba y desactivaba la MMU, pero no fijaba ni restauraba el modo virtual del ensamblador. El resultado dependía de una propiedad persistente de una ejecución anterior. | La prueba fuerza el modo físico durante sus escenarios y restaura por separado ambos estados al finalizar. | `PruebasReemplazoPaginas`: suite aislada del estado previo. |
+
+### Verificado
+
+- `MMU`: dirección virtual de 9 bits, VPN de 4 bits y offset de 5 bits; rechaza valores fuera de `000h–1FFh`.
+- `TablaMarcos`: 16 VPN, 8 PFN, asignación única de marcos y VPN 15 fija en PFN 7.
+- `Swap`: 16 páginas de 32 bytes; valida el tamaño y cada byte al escribir, y valida los bytes al leer.
+- `ManejadorFallos`: asigna marcos libres, aplica FIFO/LRU cuando se agotan, conserva páginas Dirty mediante Write-Back e invalida la caché del marco reutilizado.
+- `Ensamblador`: imagen virtual de 512 bytes; código en `000h–0FFh`, datos en `100h–1DFh` y página 15 reservada para E/S.
+- `VistaRam`: representa la RAM física de 256 bytes en 8 marcos de 32 bytes.
+
+### Pendiente / coordinación
+
+| # | Pendiente | Tarea |
+|---|---|---|
+| MV-P1 | Ejecutar el programa 3 del catálogo en la hoja personal y comprobar que termina en HLT con AX=28, Page Faults y misses L1D/L2 mayores que cero. La función disponible es `probarCatalogoDispersos()`. | DN-01 · verificación en hoja real |
+| MV-P2 | Incorporar pruebas de punta a punta de los tres programas del catálogo en la suite automatizada, incluyendo registros, flags, caché, Page Faults y LCD. | DN-04 |
+| MV-P3 | `Memoria.volcar()` conserva el comportamiento general de convertir bytes inválidos en cero. El Write-Back de páginas ya no depende de ese método; revisar su contrato general con el responsable de `Memoria.gs` antes de modificarlo. | Coordinación con responsable de Memoria.gs |
 
 ## Caché, E/S y catálogo (Diego · DG-01)
 
