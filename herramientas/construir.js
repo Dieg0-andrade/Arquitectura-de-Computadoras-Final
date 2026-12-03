@@ -61,7 +61,8 @@ const ORDEN = [
   'VistaTablero.gs',
   'Identidad.gs',
   'ProgramasCatalogo.gs',
-  'Editor.gs'
+  'Editor.gs',
+  'CentroControl.gs'
 ];
 // Pruebas: primero el ejecutor, luego el resto de las suites en orden alfabético.
 const EJECUTOR_PRUEBAS = 'EjecutorPruebas.gs';

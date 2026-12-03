@@ -53,7 +53,7 @@ const Controles = {
     const filaRetardo = FILA_PRIMER_CONTROL + n + 1;
     hoja.getRange(filaRetardo, COL_CONTROLES, 1, 2).merge().setValue('Retardo (ms)').setFontSize(9).setFontWeight('bold');
     hoja.getRange(filaRetardo, COL_CONTROLES + 2).setValue(300).setBackground(COLORES.ENTRADA)
-      .setHorizontalAlignment('center').setNote('Pausa entre instrucciones al EJECUTAR (0 a 3000 ms)');
+      .setHorizontalAlignment('center').setNote('Pausa entre pasos al EJECUTAR (0 a 3000 ms). Es la misma velocidad que la del Centro de Control.');
     hoja.getParent().setNamedRange(NOMBRES.RETARDO, hoja.getRange(filaRetardo, COL_CONTROLES + 2));
 
     const filaMensaje = filaRetardo + 2;
@@ -128,7 +128,7 @@ const Controles = {
     const celda = SpreadsheetApp.getActive().getRangeByName(NOMBRES.RETARDO);
     const valor = celda ? Number(celda.getValue()) : 0;
     if (isNaN(valor)) return 0;
-    return Math.max(0, Math.min(3000, valor));
+    return Math.max(RETARDO_MIN_MS, Math.min(RETARDO_MAX_MS, valor));
   },
 
   describir_(control, r) {
