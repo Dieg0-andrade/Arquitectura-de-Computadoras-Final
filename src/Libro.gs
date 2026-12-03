@@ -80,6 +80,7 @@ function prepararLibro() {
   }
 
   ss.setActiveSheet(ss.getSheetByName(HOJAS.CPU));
+  Diseno.aplicarEstiloGeneral(ss);
   ss.toast('Libro listo.', 'Simulador CPU', 3);
 }
 
@@ -102,6 +103,34 @@ const Diseno = {
     all.clearDataValidations();
     hoja.clear();
     hoja.clearConditionalFormatRules();
+    all.setFontFamily(ESTILO.FUENTE).setFontColor(ESTILO.MARCA.TEXTO);
+  },
+
+  /**
+   * Guía de estilo para todo el libro (ESTILO): sin líneas de cuadrícula,
+   * pestañas de color por tema y hojas técnicas ocultas. Se llama al final de
+   * prepararLibro, con la hoja CPU ya activa (una hoja activa no se puede ocultar).
+   */
+  aplicarEstiloGeneral(ss) {
+    ss.getSheets().forEach(hoja => {
+      const nombre = hoja.getName();
+      hoja.setHiddenGridlines(true);
+      if (ESTILO.PESTANAS[nombre]) hoja.setTabColor(ESTILO.PESTANAS[nombre]);
+      if (ESTILO.HOJAS_OCULTAS.indexOf(nombre) !== -1) hoja.hideSheet();
+      else hoja.showSheet();
+    });
+  },
+
+  /** Banda de título de una hoja: fondo oscuro, texto blanco y línea de acento abajo. */
+  banda(hoja, a1, texto) {
+    const r = hoja.getRange(a1);
+    r.merge().setValue(texto)
+      .setBackground(ESTILO.MARCA.OSCURO).setFontColor(ESTILO.MARCA.TEXTO_CLARO)
+      .setFontSize(ESTILO.TAMANOS.BANDA).setFontWeight('bold')
+      .setHorizontalAlignment('left').setVerticalAlignment('middle')
+      .setBorder(null, null, true, null, null, null, ESTILO.MARCA.ACENTO, SpreadsheetApp.BorderStyle.SOLID_THICK);
+    hoja.setRowHeight(r.getRow(), ESTILO.ALTO_BANDA);
+    return r;
   },
 
   titulo(hoja, a1, texto) {
@@ -122,6 +151,7 @@ const Diseno = {
     const barra = hoja.getRange(r.getRow(), r.getColumn(), 1, r.getNumColumns());
     barra.merge().setValue(texto);
     Diseno.encabezado(barra);
+    barra.setBorder(null, null, true, null, null, null, ESTILO.MARCA.ACENTO, SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
   },
 
   /**
@@ -230,10 +260,10 @@ const VistaCpu = {
 
   construir(hoja) {
     Diseno.reiniciar(hoja);
-    Diseno.titulo(hoja, 'B1', 'ARQUITECTURA VON NEUMANN — CPU de 8 bits + memoria principal');
-    hoja.getRange('B2').setValue('Programa almacenado: código y datos viven en la misma RAM y usan el mismo ' +
-      'camino MAR/MDR y el mismo bus (cuello de botella de von Neumann).')
-      .setFontSize(9).setFontStyle('italic').setFontColor('#546E7A');
+    Diseno.banda(hoja, 'B1:N1', 'SIMULADOR DE CPU DE 8 BITS · Arquitectura Von Neumann');
+    hoja.getRange('B2').setValue('Todo el sistema en una sola vista: CPU arriba, últimas micro-operaciones al medio y ' +
+      'el tablero (micro-palabra, buses, caché, memoria virtual y E/S) abajo. Se maneja desde el Centro de Control.')
+      .setFontSize(ESTILO.TAMANOS.PEQUENO).setFontStyle('italic').setFontColor(ESTILO.MARCA.TEXTO_SUAVE);
     hoja.setColumnWidth(1, 16);
     hoja.setColumnWidths(2, 13, 92);
     hoja.setColumnWidth(8, 24);
@@ -294,6 +324,9 @@ const VistaCpu = {
 
     // ── Últimas micro-operaciones (la más reciente arriba) ─────────────
     VistaCpu.construirPanelLog(hoja);
+
+    // ── Tablero del sistema: micro-palabra, buses, caché, MMU y E/S ─────
+    VistaTablero.construir(hoja);
 
     // ── Botones de control (casillas en la columna P) ──────────────────
     Controles.construir(hoja);

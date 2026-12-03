@@ -16,12 +16,12 @@
  */
 
 const COLORES_BUSES = {
-  CONDUCE: '#A5D6A7',   // verde -> buffer conduciendo / bus activo
-  HIGH_Z: '#CFD8DC',    // gris  -> buffer en alta impedancia / bus en reposo
-  CARGA: '#FFD54F',     // ámbar -> receptor que carga el dato (Ld_*)
-  BIT_1: '#FFD54F',     // ámbar -> bit de la micro-palabra en 1
-  BIT_0: '#ECEFF1',     // gris claro -> bit en 0
-  NOMBRE: '#ECEFF1'
+  CONDUCE: ESTILO.SEMANTICA.CONDUCE,   // verde -> buffer conduciendo / bus activo
+  HIGH_Z: ESTILO.SEMANTICA.HIGH_Z,     // gris  -> buffer en alta impedancia / bus en reposo
+  CARGA: ESTILO.SEMANTICA.ACTIVO,      // ámbar -> receptor que carga el dato (Ld_*)
+  BIT_1: ESTILO.SEMANTICA.ACTIVO,      // ámbar -> bit de la micro-palabra en 1
+  BIT_0: ESTILO.SEMANTICA.REPOSO,      // gris claro -> bit en 0
+  NOMBRE: ESTILO.SEMANTICA.REPOSO
 };
 
 /** Posiciones del panel. Cada componente ocupa un grupo de 3 columnas desde la C. */
@@ -70,7 +70,7 @@ const VistaBuses = {
     const ultimaCol = D.COL_INICIO + D.COLUMNAS - 1;
     if (hoja.getMaxColumns() < ultimaCol) hoja.insertColumnsAfter(hoja.getMaxColumns(), ultimaCol - hoja.getMaxColumns());
 
-    Diseno.titulo(hoja, 'B1', 'BUSES Y BUFFERS TRI-ESTADO');
+    Diseno.banda(hoja, 'B1:AF1', 'BUSES Y BUFFERS TRI-ESTADO');
     hoja.getRange('B2').setValue('Verde = el buffer CONDUCE · Gris = HIGH-Z (desconectado) · Ámbar = el componente carga el dato (Ld_*) o el bit vale 1')
       .setFontSize(9).setFontColor('#546E7A');
 
