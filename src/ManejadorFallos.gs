@@ -356,12 +356,14 @@ const ManejadorFallos = {
 
       // Dirty Write-Back: conservar los cambios.
       if (paginaVictima.dirty === 1) {
-        const ram = Memoria.volcar();
+        // Leer byte por byte para no convertir silenciosamente un dato
+        // corrupto en 00h durante el Write-Back.
+        const inicio = marco * 32;
+        const contenido = [];
 
-        const contenido = ram.slice(
-          marco * 32,
-          marco * 32 + 32
-        );
+        for (let offset = 0; offset < 32; offset++) {
+          contenido.push(Memoria.leer(inicio + offset));
+        }
 
         Swap.escribirPagina(victima, contenido);
         escribioSwap = true;
