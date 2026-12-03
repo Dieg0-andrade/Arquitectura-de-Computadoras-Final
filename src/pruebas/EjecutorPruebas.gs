@@ -54,7 +54,7 @@ function mostrarReporte_(suites) {
 
 /** Suites de "Ejecutar todas", en orden. */
 function suitesTodas_() {
-  return [suiteMemoria_, suiteAccesoMemoria_, suiteRegistros_, suiteRegistrosGenerales_, suiteALU_, suiteISA_, suiteMicroPalabra_, suiteBus_, suiteVistaBuses_, suiteIdentidad_, suiteEnsamblador_, suiteCargaVirtual_, suiteUnidadControl_, suiteSimulacion_, suiteSwap_, suiteTablaMarcos_, suiteMMU_, suiteFallosPagina_, suiteReemplazoPaginas_, suiteVisualFallos_, suiteMemoriaVirtualFinal_, suiteBorde_, suiteCompilador_];
+  return [suiteMemoria_, suiteAccesoMemoria_, suiteRegistros_, suiteRegistrosGenerales_, suiteALU_, suiteISA_, suiteMicroPalabra_, suiteBus_, suiteVistaBuses_, suiteTablero_, suiteIdentidad_, suiteEnsamblador_, suiteCargaVirtual_, suiteUnidadControl_, suiteSimulacion_, suiteSwap_, suiteTablaMarcos_, suiteMMU_, suiteFallosPagina_, suiteReemplazoPaginas_, suiteVisualFallos_, suiteMemoriaVirtualFinal_, suiteBorde_, suiteCompilador_];
 }
 
 const CLAVE_PROGRESO_PRUEBAS = 'PRUEBAS_PROGRESO';

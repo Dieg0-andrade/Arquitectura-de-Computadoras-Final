@@ -42,6 +42,7 @@ function onOpen() {
       .addItem('Micro-palabra', 'probarMicroPalabra')
       .addItem('Bus', 'probarBus')
       .addItem('Vista de buses', 'probarVistaBuses')
+      .addItem('Estilo y tablero', 'probarTablero')
       .addItem('Identidad y controles', 'probarIdentidad')
       .addItem('Ensamblador', 'probarEnsamblador')
       .addItem('Cargador virtual', 'probarCargaVirtual')
