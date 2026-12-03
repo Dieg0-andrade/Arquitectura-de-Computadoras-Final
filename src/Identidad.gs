@@ -16,24 +16,25 @@ const EQUIPO = {
   NOMBRE: 'Los Tigris',
   INTEGRANTES: ['Adrian Rada', 'Diego Andrade', 'Daniel Roca'],
   MATERIA: 'Arquitectura de Computadoras (SIS-131) · UCB "San Pablo", Santa Cruz',
-  PROYECTO: 'Simulador de CPU de 8 bits · Parcial 2'
+  DOCENTE: 'Ing. Paulo César Loayza Carrasco',
+  PROYECTO: 'Simulador de CPU de 8 bits · Examen Final'
 };
 
 /**
  * Leyenda de colores usada en todas las hojas: [color, nombre, significado].
- * Los valores coinciden con COLORES (Configuracion.gs), COLORES_BUSES
- * (VistaBuses.gs) y los paneles de caché y memoria virtual.
+ * Los colores salen de la guía de estilo (ESTILO.SEMANTICA, Configuracion.gs),
+ * la misma que usan la CPU, los buses, la caché y la memoria virtual.
  */
 const LEYENDA_COLORES = [
-  ['#FFD54F', 'Ámbar', 'Destino de la transferencia · componente que carga (Ld_*) · bit en 1'],
-  ['#B3E5FC', 'Celeste', 'Origen de la transferencia'],
-  ['#A5D6A7', 'Verde', 'Buffer tri-estado que CONDUCE · bus activo'],
-  ['#CFD8DC', 'Gris', 'Buffer en HIGH-Z · bus o componente en reposo'],
-  ['#C8E6C9', 'Verde claro', 'Hit de caché'],
-  ['#FFCDD2', 'Rojo claro', 'Miss de caché · Page Fault'],
-  ['#E3F2FD', 'Azul claro', 'Segmento de código en RAM'],
-  ['#E8F5E9', 'Verde menta', 'Segmento de datos en RAM'],
-  ['#FFF8E1', 'Crema', 'Celda editable (entrada del usuario)']
+  [ESTILO.SEMANTICA.ACTIVO, 'Ámbar', 'Destino de la transferencia · componente que carga (Ld_*) · bit en 1'],
+  [ESTILO.SEMANTICA.ORIGEN, 'Celeste', 'Origen de la transferencia'],
+  [ESTILO.SEMANTICA.CONDUCE, 'Verde', 'Buffer tri-estado que CONDUCE · bus activo'],
+  [ESTILO.SEMANTICA.HIGH_Z, 'Gris', 'Buffer en HIGH-Z · bus o componente en reposo'],
+  [ESTILO.SEMANTICA.HIT, 'Verde claro', 'Hit de caché'],
+  [ESTILO.SEMANTICA.MISS, 'Rojo claro', 'Miss de caché · Page Fault'],
+  [ESTILO.SEMANTICA.SEG_CODIGO, 'Azul claro', 'Segmento de código en RAM'],
+  [ESTILO.SEMANTICA.SEG_DATOS, 'Verde menta', 'Segmento de datos en RAM'],
+  [ESTILO.SEMANTICA.ENTRADA, 'Crema', 'Celda editable (entrada del usuario)']
 ];
 
 /** Controles del simulador que se explican en la portada. */
@@ -64,7 +65,8 @@ const Identidad = {
     hoja.getRange('F2').setValue(EQUIPO.NOMBRE.toUpperCase())
       .setFontSize(28).setFontWeight('bold').setFontColor(COLORES.TITULO);
     hoja.getRange('F3').setValue(EQUIPO.PROYECTO).setFontSize(13).setFontWeight('bold');
-    hoja.getRange('F4').setValue(EQUIPO.MATERIA).setFontSize(10).setFontColor('#546E7A');
+    hoja.getRange('F4').setValue(EQUIPO.MATERIA + ' · Docente: ' + EQUIPO.DOCENTE)
+      .setFontSize(10).setFontColor(ESTILO.MARCA.TEXTO_SUAVE);
     hoja.getRange('F6').setValue('Integrantes').setFontWeight('bold');
     hoja.getRange(7, 6, EQUIPO.INTEGRANTES.length, 1)
       .setValues(EQUIPO.INTEGRANTES.map(n => ['• ' + n]));
@@ -94,10 +96,10 @@ const Identidad = {
    */
   agregarAHojaCpu(hoja) {
     hoja.getRange('P1:R1').merge().setValue('🐯 ' + EQUIPO.NOMBRE.toUpperCase())
-      .setFontSize(14).setFontWeight('bold').setHorizontalAlignment('center')
-      .setFontColor(COLORES.TITULO);
+      .setFontSize(ESTILO.TAMANOS.TITULO).setFontWeight('bold').setHorizontalAlignment('center')
+      .setVerticalAlignment('middle').setBackground(ESTILO.MARCA.ACENTO).setFontColor(ESTILO.MARCA.TEXTO_CLARO);
     hoja.getRange('P2:R2').merge().setValue(EQUIPO.INTEGRANTES.join(' · '))
-      .setFontSize(8).setHorizontalAlignment('center').setFontColor('#546E7A');
+      .setFontSize(ESTILO.TAMANOS.NOTA).setHorizontalAlignment('center').setFontColor(ESTILO.MARCA.TEXTO_SUAVE);
 
     const fila = FILA_PRIMER_CONTROL + CONTROLES.length + 7;     // debajo del bloque CONTROLES
     const n = LEYENDA_COLORES.length;

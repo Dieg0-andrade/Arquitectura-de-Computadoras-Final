@@ -34,6 +34,7 @@ const Simulacion = {
     Resaltado.limpiar();
     Traza.limpiar();
     VistaBuses.limpiar();
+    VistaTablero.limpiar();
     return Simulacion.resumen_(null);
   },
 
@@ -148,6 +149,7 @@ const Simulacion = {
       Resaltado.aplicar(ultimo);
       Traza.aplicar(ultimo);
       VistaBuses.actualizar(ultimo);
+      VistaTablero.actualizar(ultimo);
     }
     if (error) throw error;
 

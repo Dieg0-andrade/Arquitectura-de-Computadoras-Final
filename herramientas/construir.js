@@ -58,6 +58,7 @@ const ORDEN = [
   'VistaCache.gs',
   'VistaCacheActividad.gs',
   'VistaBuses.gs',
+  'VistaTablero.gs',
   'Identidad.gs',
   'ProgramasCatalogo.gs',
   'Editor.gs'
