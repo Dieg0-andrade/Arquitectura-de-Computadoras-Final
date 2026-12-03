@@ -40,6 +40,7 @@ function suiteReemplazoPaginas_() {
   const politicaAnterior = ManejadorFallos.politica();
   const cacheAnterior = Cache.cargarEstado_();
   const modoAnterior = MMU.estaActiva();
+  const modoEnsambladorAnterior = Ensamblador.modoVirtualActivo();
 
   const props = PropertiesService.getDocumentProperties();
   const estadoAnterior = props.getProperty(
@@ -48,7 +49,8 @@ function suiteReemplazoPaginas_() {
 
   // Prepara siete marcos ocupados (VPN 0-6).
   function escenarioLleno() {
-    MMU.activarMemoriaVirtual(false);
+    // Las pruebas usan direcciones fisicas; no deben heredar el modo virtual.
+    Ensamblador.activarModoVirtual(false);
 
     const filas = [];
 
@@ -145,6 +147,26 @@ function suiteReemplazoPaginas_() {
       t.igual(Swap.leerPagina(0)[2], 0x44);
     });
 
+    t.prueba('No escribe datos corruptos durante Dirty Write-Back', () => {
+      escenarioLleno();
+      MMU.activarMemoriaVirtual(true);
+
+      AccesoMemoria.escribir(3, 0xAB);
+      const swapAntes = Swap.leerPagina(0);
+
+      // Simula un byte corrupto en la pagina que va a ser desalojada.
+      UtilMemoria.celdaDe(3).setValue('ZZ');
+      UtilMemoria.olvidar();
+
+      t.lanzaError(() => ManejadorFallos.resolver(8));
+
+      // El error debe ocurrir antes de invalidar la victima o escribir Swap.
+      t.igual(TablaMarcos.obtener(0).presente, 1);
+      t.igual(TablaMarcos.obtener(0).dirty, 1);
+      t.igual(TablaMarcos.obtener(8).presente, 0);
+      t.igual(Swap.leerPagina(0)[3], swapAntes[3]);
+    });
+
     t.prueba('Invalida cache al reemplazar marco', () => {
       escenarioLleno();
 
@@ -237,6 +259,8 @@ function suiteReemplazoPaginas_() {
       politicaAnterior
     );
 
+    // Restaurar por separado el modo del ensamblador y el estado de la MMU.
+    Ensamblador.activarModoVirtual(modoEnsambladorAnterior);
     MMU.activarMemoriaVirtual(modoAnterior);
   }
 
