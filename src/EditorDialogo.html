@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 15px Arial, sans-serif; color: #263238; margin: 16px; }
+    fieldset { border: 0; padding: 0; }
+    label { display: block; margin: 9px 0 4px; font-weight: bold; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 7px; }
+    textarea { height: 180px; font: 14px monospace; }
+    button { padding: 7px 10px; margin: 6px 3px 0 0; cursor: pointer; }
+    #ejecutar { background: #263238; color: white; }
+    #mensaje { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <fieldset id="formulario" disabled>
+    <label for="lista">Programa guardado</label>
+    <select id="lista"></select>
+
+    <button id="nuevo">Nuevo</button>
+    <button id="duplicar">Duplicar</button>
+
+    <label for="nombre">Nombre</label>
+    <input id="nombre">
+
+    <label for="codigo">Código ensamblador</label>
+    <textarea id="codigo" spellcheck="false"></textarea>
+
+    <div>
+      <button id="guardar">Guardar</button>
+      <button id="borrar">Borrar</button>
+      <button id="ejecutar">Ensamblar y ejecutar</button>
+    </div>
+
+    <div id="confirmacion" hidden>
+      <span id="pregunta"></span>
+      <button id="si">Sí, borrar</button>
+      <button id="cancelar">Cancelar</button>
+    </div>
+  </fieldset>
+
+  <p id="mensaje" role="status">Cargando programas…</p>
+
+  <script>
+    const el = id => document.getElementById(id);
+    let programas = [];
+    let actual = null;
+
+    function llamar(metodo, argumentos, alTerminar) {
+      el('formulario').disabled = true;
+
+      google.script.run
+        .withFailureHandler(error => {
+          el('formulario').disabled = false;
+          el('mensaje').textContent = error.message;
+        })
+        .withSuccessHandler(valor => {
+          el('formulario').disabled = false;
+          alTerminar(valor);
+        })[metodo](...argumentos);
+    }
+
+    function mostrar(programa, nombre = '', codigo = '.code\nHLT') {
+      actual = programa;
+      const sistema = programa && programa.tipo === 'sistema';
+
+      el('lista').value = programa ? programa.nombre : '';
+      el('nombre').value = programa ? programa.nombre : nombre;
+      el('codigo').value = programa ? programa.codigo : codigo;
+
+      el('nombre').readOnly = Boolean(programa);
+      el('codigo').readOnly = Boolean(sistema);
+      el('guardar').disabled = Boolean(sistema);
+      el('borrar').disabled = !programa || Boolean(sistema);
+      el('duplicar').disabled = !programa;
+      el('confirmacion').hidden = true;
+
+      el('mensaje').textContent = sistema
+        ? 'Programa del sistema. Duplicalo para editar.'
+        : '';
+    }
+
+    function recargar(seleccion, mensaje) {
+      llamar('dialogoListar', [], datos => {
+        programas = datos;
+
+        el('lista').replaceChildren(new Option('Nuevo programa', ''));
+        datos.forEach(p => {
+          el('lista').add(new Option(p.nombre, p.nombre));
+        });
+
+        mostrar(datos.find(p => p.nombre === seleccion) || datos[0] || null);
+        if (mensaje) el('mensaje').textContent = mensaje;
+      });
+    }
+
+    el('lista').onchange = () => {
+      mostrar(programas.find(p => p.nombre === el('lista').value) || null);
+    };
+
+    el('nuevo').onclick = () => {
+      mostrar(null);
+      el('nombre').focus();
+    };
+
+    el('duplicar').onclick = () => {
+      mostrar(null, actual.nombre + ' (copia)', el('codigo').value);
+      el('nombre').focus();
+    };
+
+    el('guardar').onclick = () => {
+      llamar(
+        'dialogoGuardar',
+        [el('nombre').value, el('codigo').value, !actual],
+        programa => recargar(programa.nombre, 'Programa guardado.')
+      );
+    };
+
+    el('borrar').onclick = () => {
+      el('pregunta').textContent = '¿Borrar «' + actual.nombre + '»?';
+      el('confirmacion').hidden = false;
+    };
+
+    el('cancelar').onclick = () => {
+      el('confirmacion').hidden = true;
+    };
+
+    el('si').onclick = () => {
+      llamar('dialogoBorrar', [actual.nombre], () => {
+        recargar('', 'Programa borrado.');
+      });
+    };
+
+    el('ejecutar').onclick = () => {
+      const caja = el('codigo');
+
+      llamar('dialogoEnsamblar', [caja.value], respuesta => {
+        if (respuesta.errores.length === 0) {
+          google.script.host.close();
+          return;
+        }
+
+        el('mensaje').textContent = respuesta.errores
+          .map(e => 'Línea ' + e.linea + ': ' + e.mensaje)
+          .join('\n');
+
+        const indice = respuesta.errores[0].linea - 1;
+        const lineas = caja.value.split('\n');
+        const inicio = lineas.slice(0, indice).join('\n').length
+          + (indice > 0 ? 1 : 0);
+
+        caja.focus();
+        caja.setSelectionRange(inicio, inicio + (lineas[indice] || '').length);
+      });
+    };
+
+    recargar('', '');
+  </script>
+</body>
+</html>
