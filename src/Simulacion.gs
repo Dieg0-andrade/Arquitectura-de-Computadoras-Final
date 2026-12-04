@@ -92,10 +92,7 @@ const Simulacion = {
   },
 
   cargar_(mapaAlto, virtual) {
-    const resultado = Ensamblador.ensamblar(
-  Ensamblador.leerFuente(),
-  { virtual: Boolean(virtual) }
-);
+    const resultado = Ensamblador.ensamblar(Ensamblador.leerFuente(), { virtual: Boolean(virtual) });
     VistaCompilador.mostrarEnsamblado(resultado);
     if (!resultado.ok) {
       return {
@@ -105,15 +102,10 @@ const Simulacion = {
       };
     }
     Ensamblador.cargarEnMemoria(resultado);
-    Traza.guardarMapaFuente(
-    resultado.listado,
-    resultado.virtual
-    );
+    Traza.guardarMapaFuente(resultado.listado, resultado.virtual);
     Traza.guardarMapaAlto(mapaAlto);
     Simulacion.reiniciar();
-    const codigo = resultado.listado.filter(
-  l => l.direccion <= (virtual ? 0xFF : MAPA_MEMORIA.CODIGO_FIN)
-);
+    const codigo = resultado.listado.filter(l => l.direccion <= (virtual ? 0xFF : MAPA_MEMORIA.CODIGO_FIN));
     const ultimo = codigo[codigo.length - 1];
     const tamano = ultimo ? ultimo.direccion + ultimo.bytes.length : 0;
     return {
@@ -167,10 +159,17 @@ const Simulacion = {
     UtilMemoria.olvidar();
   },
 
-  /** Datos que muestra el panel: último paso y estado del CPU. */
+  /** Datos que muestra el Centro de Control: último paso, registros, banderas y micro-palabra. */
   resumen_(evento) {
     const hex = v => UtilMemoria.aHex(v) + 'h';
+    const banderas = Registros.leerBanderas();
     return {
+      micropalabra: evento && evento.micropalabra ? evento.micropalabra : '(ninguna)',
+      falloPagina: Boolean(evento && evento.falloPagina),
+      ir: hex(Registros.leer('IR')),
+      mar: hex(Registros.leer('MAR')),
+      mdr: hex(Registros.leer('MDR')),
+      zf: banderas.ZF, cf: banderas.CF, sf: banderas.SF,
       paso: evento && evento.paso ? evento.paso : 0,
       fase: evento && evento.fase ? evento.fase : '—',
       descripcion: evento && evento.descripcion ? evento.descripcion : '—',
@@ -190,7 +189,7 @@ const Simulacion = {
 // ── Funciones que llama el panel lateral (google.script.run) ─────────
 
 function abrirPanel() {
-  const html = HtmlService.createHtmlOutputFromFile('Panel').setTitle('Panel de control');
+  const html = HtmlService.createHtmlOutputFromFile('Panel').setTitle('Centro de Control');
   SpreadsheetApp.getUi().showSidebar(html);
 }
 

@@ -75,6 +75,7 @@ function prepararLibro() {
 
   try {
     Controles.instalarActivador();
+    CentroControl.instalarApertura();
   } catch (e) {
     ss.toast('No se pudo crear el activador de los controles: ' + e.message, 'Simulador CPU', 8);
   }

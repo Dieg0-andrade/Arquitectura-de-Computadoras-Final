@@ -2,146 +2,273 @@
 <html>
 <head>
   <base target="_top">
+  <!--
+    Centro de Control (tarea AD-03). Único lugar desde el que se maneja el simulador.
+    Los colores son los mismos de ESTILO (Configuracion.gs): oscuro #263238, acento #F57C00,
+    ámbar #FFD54F (activo), verde #A5D6A7 (conduce), rojo claro #FFCDD2 (error / Page Fault).
+    Las funciones panel* del servidor están en CentroControl.gs y Simulacion.gs.
+  -->
   <style>
     * { box-sizing: border-box; }
-    body { font-family: Roboto, Arial, sans-serif; margin: 0; padding: 12px; color: #263238; font-size: 13px; }
-    h1 { font-size: 15px; margin: 0 0 2px; }
-    .sub { color: #607D8B; font-size: 11px; margin-bottom: 12px; }
-    .botones { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-    button { border: 1px solid #90A4AE; background: #ECEFF1; border-radius: 4px; padding: 8px 4px;
+    body { font-family: Roboto, Arial, sans-serif; margin: 0; color: #263238; font-size: 13px; background: #FAFAFA; }
+    .banda { background: #263238; color: #fff; padding: 12px 14px 10px; border-bottom: 4px solid #F57C00; }
+    .banda h1 { font-size: 16px; margin: 0; }
+    .banda div { font-size: 11px; color: #CFD8DC; margin-top: 2px; }
+    main { padding: 10px 12px 16px; }
+    section { background: #fff; border: 1px solid #CFD8DC; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+    h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #546E7A; margin: 0 0 8px; }
+    select, input[type=text] { width: 100%; padding: 6px; border: 1px solid #90A4AE; border-radius: 4px; font-size: 13px; background: #fff; }
+    .nota { font-size: 11px; color: #546E7A; margin: 6px 0; min-height: 14px; }
+    .grilla { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .grilla.tres { grid-template-columns: 1fr 1fr 1fr; }
+    button { border: 1px solid #90A4AE; background: #ECEFF1; border-radius: 6px; padding: 8px 4px;
              font-size: 13px; font-weight: bold; cursor: pointer; color: #263238; }
     button:hover:not(:disabled) { background: #CFD8DC; }
-    button:disabled { opacity: .45; cursor: default; }
+    button:disabled { opacity: .4; cursor: default; }
     button.principal { background: #263238; color: #fff; border-color: #263238; }
+    button.acento { background: #F57C00; color: #fff; border-color: #E65100; }
     button.pausa { background: #FFD54F; border-color: #FFB300; }
-    button.ancho { grid-column: span 2; }
-    .control { margin: 8px 0; }
-    .control label { display: flex; justify-content: space-between; font-size: 12px; color: #455A64; }
-    input[type=range] { width: 100%; }
-    .tarjeta { border: 1px solid #CFD8DC; border-radius: 6px; padding: 10px; margin-top: 10px; background: #FAFAFA; }
-    .fila { display: flex; justify-content: space-between; margin: 3px 0; gap: 8px; }
+    button.ancho { grid-column: 1 / -1; }
+    .velocidad { margin-top: 10px; }
+    .velocidad label { display: flex; justify-content: space-between; font-size: 12px; color: #455A64; }
+    input[type=range] { width: 100%; accent-color: #F57C00; }
+    .modo { display: flex; gap: 12px; font-size: 12px; color: #455A64; margin-top: 8px; }
+    .fases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px; }
+    .fases span { text-align: center; font-size: 10px; font-weight: bold; padding: 4px 2px; border-radius: 10px; background: #ECEFF1; color: #78909C; }
+    .fases span.activa { background: #FFD54F; color: #263238; }
+    .fila { display: flex; justify-content: space-between; gap: 8px; margin: 3px 0; }
     .fila span:first-child { color: #607D8B; white-space: nowrap; }
     .fila span:last-child { font-family: 'Roboto Mono', monospace; text-align: right; }
-    .fase { display: inline-block; padding: 2px 8px; border-radius: 10px; background: #FFD54F; font-weight: bold; font-size: 11px; }
+    .estado { display: inline-block; padding: 1px 8px; border-radius: 10px; font-weight: bold; font-size: 11px; background: #ECEFF1; }
+    .estado.EJECUTANDO { background: #A5D6A7; } .estado.DETENIDO { background: #CFD8DC; } .estado.ERROR { background: #FFCDD2; color: #B71C1C; }
     .micro { font-family: 'Roboto Mono', monospace; font-size: 14px; font-weight: bold; margin: 8px 0 2px; }
-    .detalle { font-family: 'Roboto Mono', monospace; font-size: 11px; color: #546E7A; min-height: 14px; }
-    .regs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 8px; text-align: center; }
-    .regs div { background: #ECEFF1; border-radius: 4px; padding: 4px; font-family: 'Roboto Mono', monospace; }
-    .regs small { display: block; color: #607D8B; font-family: Roboto, Arial, sans-serif; font-size: 10px; }
-    .mensaje { margin-top: 10px; padding: 8px; border-radius: 4px; font-size: 12px; display: none; white-space: pre-wrap; }
+    .detalle { font-family: 'Roboto Mono', monospace; font-size: 11px; color: #546E7A; min-height: 14px; word-break: break-word; }
+    .palabra { font-family: 'Roboto Mono', monospace; font-size: 11px; background: #ECEFF1; border-radius: 4px; padding: 4px 6px; margin-top: 6px; word-break: break-word; }
+    .palabra.activa { background: #FFF3C4; }
+    .regs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; text-align: center; }
+    .regs div { background: #ECEFF1; border-radius: 4px; padding: 4px; font-family: 'Roboto Mono', monospace; font-weight: bold; }
+    .regs small { display: block; color: #607D8B; font-family: Roboto, Arial, sans-serif; font-size: 10px; font-weight: normal; }
+    .regs div.flag1 { background: #FFD54F; }
+    .alerta { display: none; margin-top: 6px; padding: 4px 6px; border-radius: 4px; background: #FFCDD2; color: #B71C1C; font-size: 11px; font-weight: bold; }
+    .linea { display: flex; gap: 6px; }
+    .linea input { flex: 1; }
+    .linea button { flex: 0 0 auto; padding: 6px 10px; }
+    .mensaje { padding: 8px; border-radius: 6px; font-size: 12px; display: none; white-space: pre-wrap; margin-bottom: 10px; }
     .mensaje.ok { display: block; background: #E8F5E9; color: #1B5E20; }
     .mensaje.error { display: block; background: #FFCDD2; color: #B71C1C; }
   </style>
 </head>
 <body>
-  <h1>Panel de control</h1>
-  <div class="sub">Arquitectura von Neumann · CPU de 8 bits</div>
-
-  <div class="botones">
-    <button id="btnCargar" onclick="cargar('panelCargar')" title="Ensambla la columna Ensamblador de la hoja Código">⤓ ENSAMBLAR</button>
-    <button id="btnCompilar" onclick="cargar('panelCompilar')" title="Compila la columna Alto nivel de la hoja Código">⚙ COMPILAR</button>
-    <button id="btnDemo" onclick="cargar('panelDemo')">★ DEMO ASM</button>
-    <button id="btnDemoAlto" onclick="cargar('panelDemoAlto')">★ DEMO ALTO NIVEL</button>
-    <button id="btnPaso" onclick="paso()">▶| PASO</button>
-    <button id="btnEjecutar" class="principal" onclick="alternarEjecucion()">▶ EJECUTAR</button>
-    <button id="btnReiniciar" class="ancho" onclick="reiniciar()">↺ REINICIAR</button>
+  <div class="banda">
+    <h1>🐯 Los Tigris · Centro de Control</h1>
+    <div>Simulador de CPU de 8 bits · Arquitectura Von Neumann</div>
   </div>
 
-  <div class="control">
-    <label><span>Retardo entre pasos</span><span id="valorRetardo">400 ms</span></label>
-    <input id="retardo" type="range" min="0" max="2000" step="100" value="400"
-           oninput="document.getElementById('valorRetardo').textContent = this.value + ' ms'">
-  </div>
-  <div class="control">
-    <label><span><input id="porInstruccion" type="checkbox"> Avanzar por instrucción completa</span></label>
-  </div>
+  <main>
+    <div id="mensaje" class="mensaje"></div>
 
-  <div class="tarjeta">
-    <div class="fila"><span>Estado</span><span id="estado">—</span></div>
-    <div class="fila"><span>Paso (reloj)</span><span id="numPaso">0</span></div>
-    <div class="fila"><span>Instrucción</span><span id="instruccion">—</span></div>
-    <div style="margin-top:8px"><span class="fase" id="fase">—</span></div>
-    <div class="micro" id="descripcion">—</div>
-    <div class="detalle" id="detalle"></div>
-    <div class="regs">
-      <div><small>PC</small><span id="pc">00h</span></div>
-      <div><small>AX</small><span id="ax">00h</span></div>
-      <div><small>BX</small><span id="bx">00h</span></div>
-      <div><small>CX</small><span id="cx">00h</span></div>
-      <div><small>DX</small><span id="dx">00h</span></div>
-    </div>
-  </div>
+    <section>
+      <h2>1 · Programa</h2>
+      <select id="programa" onchange="describirPrograma()"></select>
+      <div class="nota" id="descripcionPrograma"></div>
+      <div class="grilla">
+        <button id="btnCargar" class="acento" onclick="cargar()">⤓ CARGAR</button>
+        <button id="btnEditor" onclick="abrirEditor()">✎ EDITOR</button>
+      </div>
+      <!-- DG-04 (Diego): botones de demostración de un clic dentro de este contenedor. -->
+      <div id="demos"></div>
+    </section>
 
-  <div id="mensaje" class="mensaje"></div>
+    <section>
+      <h2>2 · Ejecución</h2>
+      <div class="grilla">
+        <button id="btnPaso" onclick="paso(false)" title="Una micro-operación">▶| PASO</button>
+        <button id="btnInstruccion" onclick="paso(true)" title="Las 4 fases de la instrucción actual">⏭ INSTRUCCIÓN</button>
+        <button id="btnEjecutar" class="principal" onclick="ejecutar()" title="Hasta HLT">▶ EJECUTAR</button>
+        <button id="btnPausa" class="pausa" onclick="pausar()" disabled>❚❚ PAUSA</button>
+        <button id="btnReiniciar" class="ancho" onclick="reiniciar()">↺ REINICIAR</button>
+      </div>
+      <div class="modo">
+        <span>Ejecutar avanza por:</span>
+        <label><input type="radio" name="modo" value="micro" checked> micro-paso</label>
+        <label><input type="radio" name="modo" value="instruccion"> instrucción</label>
+      </div>
+      <div class="velocidad">
+        <label><span>Velocidad (pausa entre pasos)</span><span id="valorRetardo">300 ms</span></label>
+        <input id="retardo" type="range" min="0" max="3000" step="100" value="300"
+               oninput="mostrarRetardo()" onchange="guardarRetardo()">
+      </div>
+    </section>
+
+    <section>
+      <h2>3 · Estado de la CPU</h2>
+      <div class="fases">
+        <span data-fase="BÚSQUEDA">FETCH</span><span data-fase="DECODIFICACIÓN">DECODE</span>
+        <span data-fase="EJECUCIÓN">EXECUTE</span><span data-fase="ALMACENAMIENTO">STORE</span>
+      </div>
+      <div class="fila"><span>Estado</span><span><span id="estado" class="estado">—</span></span></div>
+      <div class="fila"><span>Paso (reloj)</span><span id="numPaso">0</span></div>
+      <div class="fila"><span>Instrucción</span><span id="instruccion">—</span></div>
+      <div class="micro" id="descripcion">—</div>
+      <div class="detalle" id="detalle"></div>
+      <div class="palabra" id="micropalabra" title="Micro-palabra: señales de control activas en este paso">(ninguna)</div>
+      <div class="alerta" id="alertaFallo">⚠ PAGE FAULT: la MMU trae la página desde Swap y la micro-operación se repite</div>
+      <div class="regs">
+        <div><small>PC</small><span id="pc">00h</span></div>
+        <div><small>IR</small><span id="ir">00h</span></div>
+        <div><small>MAR</small><span id="mar">00h</span></div>
+        <div><small>MDR</small><span id="mdr">00h</span></div>
+        <div><small>AX</small><span id="ax">00h</span></div>
+        <div><small>BX</small><span id="bx">00h</span></div>
+        <div><small>CX</small><span id="cx">00h</span></div>
+        <div><small>DX</small><span id="dx">00h</span></div>
+      </div>
+      <div class="regs" style="grid-template-columns: repeat(3, 1fr)">
+        <div id="cajaZf"><small>ZF</small><span id="zf">0</span></div>
+        <div id="cajaCf"><small>CF</small><span id="cf">0</span></div>
+        <div id="cajaSf"><small>SF</small><span id="sf">0</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4 · Teclado y resultado</h2>
+      <div class="linea">
+        <input id="tecla" type="text" maxlength="1" placeholder="Un carácter, p. ej. A">
+        <button id="btnTecla" onclick="enviarTecla()">⌨ ENVIAR</button>
+      </div>
+      <div class="grilla" style="margin-top:6px">
+        <button id="btnVerificar" class="ancho" onclick="verificar()">✓ VERIFICAR RESULTADO DEL PROGRAMA</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>5 · Ver detalle</h2>
+      <div class="linea">
+        <select id="hoja"></select>
+        <button id="btnIr" onclick="irAHoja()">IR</button>
+      </div>
+    </section>
+  </main>
 
   <script>
+    const HOJA_CODIGO = '__HOJA_CODIGO__';
     let corriendo = false;
     let ocupado = false;
+    let programas = [];
 
     function el(id) { return document.getElementById(id); }
-
-    function mostrar(r) {
-      el('estado').textContent = r.estado;
-      el('numPaso').textContent = r.paso;
-      el('instruccion').textContent = r.instruccion;
-      el('fase').textContent = r.fase;
-      el('descripcion').textContent = r.descripcion;
-      el('detalle').textContent = r.detalle;
-      el('pc').textContent = r.pc;
-      el('ax').textContent = r.ax;
-      el('bx').textContent = r.bx;
-      el('cx').textContent = r.cx;
-      el('dx').textContent = r.dx;
-    }
 
     function mensaje(texto, tipo) {
       const m = el('mensaje');
       m.textContent = texto || '';
-      m.className = 'mensaje' + (texto ? ' ' + tipo : '');
+      m.className = 'mensaje' + (texto ? ' ' + (tipo || 'ok') : '');
+    }
+
+    function mostrar(r) {
+      if (!r) return;
+      el('estado').textContent = r.estado;
+      el('estado').className = 'estado ' + r.estado;
+      el('numPaso').textContent = r.paso;
+      el('instruccion').textContent = r.instruccion;
+      el('descripcion').textContent = r.descripcion;
+      el('detalle').textContent = r.detalle;
+      el('micropalabra').textContent = r.micropalabra || '(ninguna)';
+      el('micropalabra').className = 'palabra' + (r.micropalabra && r.micropalabra !== '(ninguna)' ? ' activa' : '');
+      el('alertaFallo').style.display = r.falloPagina ? 'block' : 'none';
+      ['pc', 'ir', 'mar', 'mdr', 'ax', 'bx', 'cx', 'dx'].forEach(id => { if (r[id] !== undefined) el(id).textContent = r[id]; });
+      [['zf', 'cajaZf'], ['cf', 'cajaCf'], ['sf', 'cajaSf']].forEach(([id, caja]) => {
+        el(id).textContent = r[id] === undefined ? '0' : r[id];
+        el(caja).className = r[id] === 1 ? 'flag1' : '';
+      });
+      document.querySelectorAll('.fases span').forEach(s => {
+        s.className = s.getAttribute('data-fase') === r.fase ? 'activa' : '';
+      });
     }
 
     function actualizarBotones() {
-      el('btnEjecutar').textContent = corriendo ? '❚❚ PAUSA' : '▶ EJECUTAR';
-      el('btnEjecutar').className = corriendo ? 'pausa' : 'principal';
-      ['btnCargar', 'btnCompilar', 'btnDemo', 'btnDemoAlto', 'btnPaso', 'btnReiniciar'].forEach(id => { el(id).disabled = corriendo || ocupado; });
-      el('btnEjecutar').disabled = ocupado && !corriendo;
+      const libre = !corriendo && !ocupado;
+      ['btnCargar', 'btnEditor', 'btnPaso', 'btnInstruccion', 'btnEjecutar', 'btnReiniciar',
+       'btnTecla', 'btnVerificar', 'btnIr', 'programa'].forEach(id => { el(id).disabled = !libre; });
+      el('btnPausa').disabled = !corriendo;
     }
 
     function llamar(funcion, argumento, alTerminar) {
       ocupado = true;
       actualizarBotones();
       google.script.run
-        .withSuccessHandler(r => { ocupado = false; alTerminar(r); actualizarBotones(); })
-        .withFailureHandler(e => { ocupado = false; corriendo = false; mensaje(e.message, 'error'); actualizarBotones(); })
+        .withSuccessHandler(r => { ocupado = false; if (alTerminar) alTerminar(r); actualizarBotones(); })
+        .withFailureHandler(e => {
+          ocupado = false; corriendo = false;
+          mensaje(e.message, 'error');
+          llamarSinBloquear('panelEstado', null, mostrar);
+          actualizarBotones();
+        })
         [funcion](argumento);
     }
 
-    function paso() {
+    function llamarSinBloquear(funcion, argumento, alTerminar) {
+      google.script.run.withSuccessHandler(alTerminar).withFailureHandler(() => {})[funcion](argumento);
+    }
+
+    // ── Programa ──
+    function describirPrograma() {
+      const nombre = el('programa').value;
+      const p = programas.find(x => x.nombre === nombre);
+      el('descripcionPrograma').textContent = p
+        ? p.descripcion + ' Esperado: ' + p.esperado
+        : 'Ensambla la columna Ensamblador de la hoja Código y la carga en memoria virtual.';
+    }
+
+    function cargar() {
+      mensaje('Cargando…');
+      llamar('panelCargarPrograma', el('programa').value, r => { mostrar(r); mensaje(r.mensaje, 'ok'); });
+    }
+
+    function abrirEditor() {
+      llamar('panelAbrirEditor', null, texto => mensaje(texto, 'ok'));
+    }
+
+    // ── Ejecución ──
+    function porInstruccion() {
+      return document.querySelector('input[name=modo]:checked').value === 'instruccion';
+    }
+
+    function paso(instruccionCompleta) {
       mensaje('');
-      llamar('panelPaso', el('porInstruccion').checked, r => {
+      llamar('panelPaso', instruccionCompleta, r => {
         mostrar(r);
-        if (r.detenido) mensaje('CPU detenido (HLT). Usa REINICIAR o vuelve a cargar un programa.', 'ok');
+        if (r.detenido) mensaje('CPU detenido (HLT). Usa REINICIAR o carga un programa.', 'ok');
       });
     }
 
-    function alternarEjecucion() {
-      if (corriendo) { corriendo = false; actualizarBotones(); mensaje('Ejecución en pausa.', 'ok'); return; }
+    function ejecutar() {
       mensaje('');
       corriendo = true;
+      actualizarBotones();
       ciclo();
     }
 
     function ciclo() {
       if (!corriendo) return;
-      llamar('panelPaso', el('porInstruccion').checked, r => {
-        mostrar(r);
-        if (r.detenido) {
-          corriendo = false;
-          mensaje('Programa terminado (HLT) en ' + r.paso + ' micro-operaciones.', 'ok');
-          return;
-        }
-        if (corriendo) setTimeout(ciclo, Number(el('retardo').value));
-      });
+      google.script.run
+        .withSuccessHandler(r => {
+          mostrar(r);
+          if (r.detenido) {
+            corriendo = false;
+            mensaje('Programa terminado (HLT) en ' + r.paso + ' micro-operaciones.', 'ok');
+          } else if (corriendo) {
+            setTimeout(ciclo, Number(el('retardo').value));
+          }
+          actualizarBotones();
+        })
+        .withFailureHandler(e => { corriendo = false; mensaje(e.message, 'error'); actualizarBotones(); })
+        .panelPaso(porInstruccion());
+    }
+
+    function pausar() {
+      corriendo = false;
+      actualizarBotones();
+      mensaje('En pausa. EJECUTAR continúa desde aquí.', 'ok');
     }
 
     function reiniciar() {
@@ -149,17 +276,45 @@
       llamar('panelReiniciar', null, r => { mostrar(r); mensaje('CPU reiniciado.', 'ok'); });
     }
 
-    function cargar(funcion) {
-      mensaje('Procesando…', 'ok');
-      llamar(funcion, null, r => {
-        if (!r.ok) { mensaje(r.mensaje + ':\n' + r.errores.slice(0, 8).join('\n'), 'error'); return; }
-        const esperado = funcion.indexOf('Demo') !== -1 ? '\nResultado esperado: res (82h) = 0Fh.' : '';
-        mensaje(r.mensaje + esperado, 'ok');
-        llamar('panelEstado', null, mostrar);
+    function mostrarRetardo() {
+      el('valorRetardo').textContent = el('retardo').value + ' ms';
+    }
+
+    function guardarRetardo() {
+      mostrarRetardo();
+      llamarSinBloquear('panelGuardarRetardo', Number(el('retardo').value), v => {
+        el('retardo').value = v;
+        mostrarRetardo();
       });
     }
 
-    llamar('panelEstado', null, mostrar);
+    // ── Teclado y resultado ──
+    function enviarTecla() {
+      const t = el('tecla').value;
+      llamar('panelEncolarTecla', t, r => { mostrar(r); mensaje(r.mensaje, 'ok'); el('tecla').value = ''; });
+    }
+
+    function verificar() {
+      llamar('panelVerificar', null, r => { mostrar(r); mensaje('✓ ' + r.mensaje, 'ok'); });
+    }
+
+    function irAHoja() {
+      llamar('panelIrAHoja', el('hoja').value, () => {});
+    }
+
+    // ── Inicio ──
+    llamar('panelDatosIniciales', null, d => {
+      programas = d.programas;
+      const sel = el('programa');
+      programas.forEach(p => sel.add(new Option(p.nombre, p.nombre)));
+      sel.add(new Option('Programa de la hoja Código', HOJA_CODIGO));
+      if (d.activo) sel.value = d.activo;
+      describirPrograma();
+      d.hojas.forEach(h => el('hoja').add(new Option(h, h)));
+      el('retardo').value = d.retardo;
+      mostrarRetardo();
+      mostrar(d.estado);
+    });
   </script>
 </body>
 </html>
