@@ -47,4 +47,13 @@ _Pendiente: agregar los hallazgos de `MMU`, `TablaMarcos`, `Swap`, `ManejadorFal
 
 ## Caché, E/S y catálogo (Diego · DG-01)
 
-_Pendiente: agregar los hallazgos de `Cache`, `VistaCache`, `Perifericos`, `ProgramasCatalogo` y `Editor`._
+Se revisaron los módulos `Cache`, `VistaCache`, `Perifericos`, `ProgramasCatalogo` y `Editor`. La suite local aprobó **276 de 276 pruebas** con la hoja simulada.
+
+En la copia personal de Google Sheets se ejecutaron los dos programas del catálogo correspondientes a la tarea 4.
+
+| Programa | Resultado verificado |
+|---|---|
+| Bucle aritmético AX-DX | **PASS.** Sumó 4 tres veces y llegó a `HLT` con `AX=12`, `BX=4`, `CX=0` y `DX=12`. |
+| Eco teclado-LCD | **PASS.** `IN` leyó la letra `A` y `OUT` la mostró en la primera posición del LCD. El programa llegó a `HLT` con `AX=65` y la cola del teclado quedó en `0/8`. |
+
+En cada ejecución, `Programas!B13` registró **0 fallos de página, 0 misses en L1D y 1 miss en L2**. Los dos programas llegaron a `HLT` con el resultado esperado. El guardado persistente de los programas de usuario queda para la tarea 8 (DG-02).
