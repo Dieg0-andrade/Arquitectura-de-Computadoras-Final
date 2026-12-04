@@ -238,6 +238,12 @@ const TablaMarcos = {
       throw new Error('Pagina ausente no debe tener PFN');
     }
 
+    // Una pagina ausente no conserva bits de uso ni de modificacion.
+    if (nuevo.presente === 0 &&
+        (nuevo.dirty !== 0 || nuevo.ref !== 0)) {
+      throw new Error('Pagina ausente no puede tener Dirty ni Ref');
+    }
+
     // No se permite asignar un marco a dos paginas.
     if (nuevo.presente === 1) {
       const filas = TablaMarcos.rango_().getValues();

@@ -68,6 +68,29 @@ function suiteTablaMarcos_() {
       t.igual(pagina.pfn, null);
     });
 
+    t.prueba('Una pagina ausente no puede conservar Dirty ni Ref', () => {
+      t.lanzaError(() =>
+        TablaMarcos.actualizar(2, { dirty: 1 })
+      );
+      t.lanzaError(() =>
+        TablaMarcos.actualizar(2, { ref: 1 })
+      );
+    });
+
+    t.prueba('No asigna el mismo marco a dos paginas', () => {
+      TablaMarcos.actualizar(4, {
+        presente: 1,
+        pfn: 2
+      });
+
+      t.lanzaError(() =>
+        TablaMarcos.actualizar(5, {
+          presente: 1,
+          pfn: 2
+        })
+      );
+    });
+
     t.prueba('Rechaza direcciones y valores invalidos', () => {
       t.lanzaError(() => TablaMarcos.obtener(-1));
       t.lanzaError(() => TablaMarcos.obtener(16));
