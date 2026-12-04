@@ -80,7 +80,8 @@ const Identidad = {
       .setBorder(true, true, true, true, true, true, COLORES.BORDE, SpreadsheetApp.BorderStyle.SOLID);
     hoja.getRange(filaControles + 1, 6, GUIA_CONTROLES.length, 1).setFontWeight('bold');
     hoja.getRange(filaControles + GUIA_CONTROLES.length + 1, 6)
-      .setValue('También desde el menú Simulador CPU y el panel lateral.').setFontSize(9).setFontColor('#546E7A');
+      .setValue('Lo más cómodo: el Centro de Control, que se abre solo al abrir la hoja (o desde Simulador CPU → ▶ Abrir Centro de Control).')
+      .setFontSize(ESTILO.TAMANOS.PEQUENO).setFontColor(ESTILO.MARCA.TEXTO_SUAVE);
 
     // Leyenda
     const filaLeyenda = filaControles + GUIA_CONTROLES.length + 3;
