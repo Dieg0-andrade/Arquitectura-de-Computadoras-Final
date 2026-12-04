@@ -60,16 +60,14 @@ def save_histogram_image(counts: dict[str, int]) -> Path:
         title=f"Estado de Bell — {SHOTS} mediciones",
         figsize=(8, 5),
         sort="asc",
-        bar_labels=True,
     )
     figure.savefig(output_path, dpi=180, bbox_inches="tight")
     plt.close(figure)
     return output_path
 
 
-def run_simulation() -> dict[str, int]:
-    """Execute the circuit on AerSimulator and return all four outcome counts."""
-    circuit = build_bell_circuit()
+def run_simulation(circuit: QuantumCircuit) -> dict[str, int]:
+    """Execute the supplied circuit on AerSimulator and return all four outcome counts."""
     simulator = AerSimulator()
     compiled_circuit = transpile(circuit, simulator)
 
@@ -112,7 +110,7 @@ def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     circuit = build_bell_circuit()
-    counts = run_simulation()
+    counts = run_simulation(circuit)
 
     circuit_image = save_circuit_image(circuit)
     histogram_image = save_histogram_image(counts)
