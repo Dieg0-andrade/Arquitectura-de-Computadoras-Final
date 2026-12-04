@@ -101,15 +101,14 @@ const UnidadControl = {
       palabra = UnidadControl.emitirPalabra_(op);
       buses = Bus.estadoBuses(palabra);
       detalle = UnidadControl.ejecutarMicroop_(op, estado);
-    } catch (e) {
-      if (e.codigo === 'PAGE_FAULT') return UnidadControl.atenderFalloPagina_(estado, op, e.vpn);
+} catch (e) {
+  if (e.codigo === 'PAGE_FAULT') {
+    return UnidadControl.atenderFalloPagina_(estado, op, e.vpn);
+  }
 
-      // Otros errores siguen deteniendo la CPU.
-      estado.detenido = true;
-      estado.cola = [];
-      Registros.escribirTexto('ESTADO', 'ERROR');
-      throw e;
-    }
+  UnidadControl.registrarError_(estado, e);
+  throw e;
+}
 
 
     estado.paso++;
@@ -164,11 +163,9 @@ const UnidadControl = {
     try {
       resultado = MMU.manejarFalloDePagina(vpn);
     } catch (error) {
-      estado.detenido = true;
-      estado.cola = [];
-      Registros.escribirTexto('ESTADO', 'ERROR');
-      throw error;
-    }
+  UnidadControl.registrarError_(estado, error);
+  throw error;
+}
 
     estado.paso++;
     const descripcion = 'PAGE FAULT VPN ' + vpn;
@@ -219,6 +216,60 @@ const UnidadControl = {
   limpiarSuscriptores() {
     UnidadControl.oyentes_ = [];
   },
+
+  registrarError_(estado, error) {
+  const codigo = error && error.codigo
+    ? String(error.codigo)
+    : 'CPU_ERROR';
+
+  const mensaje = error && error.message
+    ? error.message
+    : String(error);
+
+  const esMemoria = [
+    'INVALID_PAGE_TABLE',
+    'MEMORY_ADDRESS_OUT_OF_RANGE'
+  ].includes(codigo);
+
+  estado.detenido = true;
+  estado.cola = [];
+
+  estado.ultimoError = {
+    codigo: codigo,
+    mensaje: mensaje,
+    paso: estado.paso,
+    vpn: error && Number.isInteger(error.vpn)
+      ? error.vpn : null,
+    campo: error && error.campo
+      ? error.campo : null
+  };
+
+  try {
+    Registros.escribirTexto(
+      'ESTADO',
+      esMemoria ? 'ERROR DE MEMORIA' : 'ERROR'
+    );
+
+    Registros.escribirTexto('FASE', 'ERROR');
+
+    Registros.escribirTexto(
+      'MICROPASO',
+      'ERROR [' + codigo + ']: ' + mensaje
+    );
+  } catch (e) {
+    Logger.log('No se pudo actualizar el estado visual: ' + e.message);
+  }
+
+  try {
+    SpreadsheetApp.getActive().toast(
+      mensaje,
+      esMemoria ? 'ERROR DE MEMORIA' : 'ERROR DE CPU',
+      8
+    );
+  } catch (e) {
+    Logger.log(mensaje);
+  }
+},
 
   /**
    * Palabra de control que la UC emite para una micro-operación (la define
