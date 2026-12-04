@@ -41,34 +41,179 @@ const MMU = {
 
 
   /** Traduce una direccion virtual usando la tabla. */
-  traducir(dirVirtual) {
-    if (!Number.isInteger(dirVirtual) ||
-        dirVirtual < 0 || dirVirtual > 0x1FF) {
-      throw new Error(
-        'Direccion virtual fuera de rango: ' + dirVirtual
+
+traducir(dirVirtual) {
+  if (!Number.isInteger(dirVirtual) ||
+      dirVirtual < 0 || dirVirtual > 0x1FF) {
+    const error = new Error(
+      'Direccion virtual fuera de rango: ' + dirVirtual +
+      ' (rango valido: 000h-1FFh)'
+    );
+    error.codigo = 'MEMORY_ADDRESS_OUT_OF_RANGE';
+    error.dirVirtual = dirVirtual;
+    throw error;
+  }
+
+  const vpn = dirVirtual >> 5;
+  const offset = dirVirtual & 31;
+
+  let pagina;
+
+  try {
+    pagina = TablaMarcos.obtener(vpn);
+  } catch (e) {
+    const error = MMU.errorTabla_(
+      vpn, 'presente',
+      'No se pudo consultar la entrada: ' + e.message
+    );
+    throw error;
+  }
+
+  if (!pagina ||
+      (pagina.presente !== 0 && pagina.presente !== 1)) {
+    throw MMU.errorTabla_(
+      vpn, 'presente',
+      'Bit Present invalido'
+    );
+  }
+
+  if (pagina.dirty !== 0 && pagina.dirty !== 1) {
+    throw MMU.errorTabla_(
+      vpn, 'dirty',
+      'Bit Dirty invalido'
+    );
+  }
+
+  if (pagina.ref !== 0 && pagina.ref !== 1) {
+    throw MMU.errorTabla_(
+      vpn, 'ref',
+      'Bit Ref invalido'
+    );
+  }
+
+  if (vpn === 15) {
+    if (pagina.presente !== 1 || pagina.pfn !== 7) {
+      throw MMU.errorTabla_(
+        vpn, 'pfn',
+        'La pagina de E/S debe permanecer presente en PFN 7'
+      );
+    }
+  } else if (pagina.presente === 1) {
+    if (!Number.isInteger(pagina.pfn) ||
+        pagina.pfn < 0 || pagina.pfn > 6) {
+      throw MMU.errorTabla_(
+        vpn, 'pfn',
+        'Marco fisico invalido o reservado'
+      );
+    }
+  } else {
+    if (pagina.pfn !== null) {
+      throw MMU.errorTabla_(
+        vpn, 'pfn',
+        'Una pagina ausente no puede tener PFN'
       );
     }
 
-    const vpn = dirVirtual >> 5;
-    const offset = dirVirtual & 31;
+    if (pagina.dirty !== 0 || pagina.ref !== 0) {
+      throw MMU.errorTabla_(
+        vpn, 'dirty',
+        'Una pagina ausente no puede tener Dirty ni Ref'
+      );
+    }
+  }
 
-    const pagina = TablaMarcos.obtener(vpn);
-    const presente = pagina.presente === 1;
+  // Comprobar que ningun otro proceso de pagina
+  // este utilizando el mismo marco fisico.
+  if (pagina.presente === 1 && vpn !== 15) {
+    const filas = TablaMarcos.rango_().getValues();
 
-    // Una pagina ausente no tiene direccion fisica.
-    const pfn = presente ? pagina.pfn : null;
-    const dirFisica = presente
-      ? pfn * 32 + offset
-      : null;
+    for (let i = 0; i < filas.length; i++) {
+      if (i === vpn) continue;
 
-    return {
-      vpn: vpn,
-      offset: offset,
-      presente: presente,
-      pfn: pfn,
-      dirFisica: dirFisica
-    };
-  },
+      const presente = Number(filas[i][1]);
+      const pfn = filas[i][2];
+
+      if (presente === 1 &&
+          pfn !== '' && pfn !== null &&
+          Number(pfn) === pagina.pfn) {
+        throw MMU.errorTabla_(
+          vpn, 'pfn',
+          'El PFN ' + pagina.pfn +
+          ' tambien esta asignado a VPN ' + i
+        );
+      }
+    }
+  }
+
+  MMU.limpiarResaltado_(vpn);
+
+  const presente = pagina.presente === 1;
+  const pfn = presente ? pagina.pfn : null;
+
+  const dirFisica = presente
+    ? pfn * 32 + offset
+    : null;
+
+  return {
+    vpn: vpn,
+    offset: offset,
+    presente: presente,
+    pfn: pfn,
+    dirFisica: dirFisica
+  };
+},
+
+// Genera un error identificable y resalta la celda
+// de la tabla de paginas que contiene el problema.
+errorTabla_(vpn, campo, mensaje) {
+  const columnas = {
+    presente: 2,
+    pfn: 3,
+    dirty: 4,
+    ref: 5
+  };
+
+  try {
+    const hoja = SpreadsheetApp.getActive()
+      .getSheetByName(HOJAS.TABLA_MARCOS);
+
+    if (hoja && Number.isInteger(vpn) && vpn >= 0 && vpn < 16) {
+      hoja.getRange(
+        vpn + 4,
+        columnas[campo] || 1
+      ).setBackground('#FFCDD2');
+    }
+  } catch (e) {
+    // El error original debe conservarse.
+  }
+
+  const error = new Error(
+    'Tabla de paginas invalida en VPN ' + vpn + ': ' + mensaje
+  );
+
+  error.codigo = 'INVALID_PAGE_TABLE';
+  error.vpn = vpn;
+  error.campo = campo;
+
+  return error;
+},
+
+// Quita el resaltado anterior cuando la entrada
+// vuelve a tener una configuracion valida.
+limpiarResaltado_(vpn) {
+  try {
+    const hoja = SpreadsheetApp.getActive()
+      .getSheetByName(HOJAS.TABLA_MARCOS);
+
+    if (hoja) {
+      hoja.getRange(vpn + 4, 1, 1, 5)
+        .setBackground(vpn === 15 ? '#FFF3E0' : '#FFFFFF');
+    }
+  } catch (e) {
+    // No interrumpir la traduccion.
+  }
+},
+
 
   /** Representa una direccion virtual en hex. */
   hexVirtual_(valor) {
