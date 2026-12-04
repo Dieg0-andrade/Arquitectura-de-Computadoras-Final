@@ -4,3 +4,8 @@ node_modules/
 .DS_Store
 # Archivos generados por herramientas/construir.js (no editar ni commitear salvo integración)
 dist/
+
+# Python / Qiskit local environment and bytecode
+.venv/
+__pycache__/
+*.py[cod]
