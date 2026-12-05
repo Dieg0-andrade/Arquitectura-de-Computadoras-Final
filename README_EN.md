@@ -834,3 +834,7 @@ by an installable `onEdit` trigger, and RUN stops before Apps Script's 6-minute 
 | **Diego Andrade** | Cache and I/O panels, cache engine, memory integration, hit/miss animation, keyboard, LCD, `IN`/`OUT`, catalog and editor | 9, 10, 13 |
 
 Each member completes **their section in both languages** ([`README.md`](README.md) and this file).
+
+## Quantum computing
+- [Qubits, quantum gates and Bell state preparation](docs/cuantica.md#theory)
+- [Run the team's Bell circuit with Qiskit](cuantica/README.md)
