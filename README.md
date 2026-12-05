@@ -834,3 +834,7 @@ atendidas por un activador `onEdit` instalable, y EJECUTAR se detiene antes del 
 | **Diego Andrade** | Paneles de caché y E/S, motor de caché, integración con memoria, animación hit/miss, teclado, LCD, `IN`/`OUT`, catálogo y editor | 9, 10, 13 |
 
 Cada integrante completa **su sección en los dos idiomas** (este archivo y [`README_EN.md`](README_EN.md)).
+
+## Computación cuántica
+- [Teoría de qubits, puertas cuánticas y preparación del estado de Bell](docs/cuantica.md#teoría)
+- [Cómo ejecutar el circuito del equipo con Qiskit](cuantica/README.md)
