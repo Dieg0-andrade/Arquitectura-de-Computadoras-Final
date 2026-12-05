@@ -94,6 +94,38 @@ const VistaCache = {
       hoja, 'K29:R29', 'LCD · DISPLAY 8x1', COLORES.UNIDAD_CONTROL
     );
 
+    const posiciones = Array.from({ length: 8 }, (_, i) => i);
+
+    hoja.getRange('K30:R30')
+      .setValues([posiciones])
+      .setHorizontalAlignment('center');
+
+    hoja.getRange('K31:R31').setBorder(
+      true, true, true, true, true, true,
+      ESTILO.MARCA.BORDE, SpreadsheetApp.BorderStyle.SOLID
+    );
+
+    hoja.getRange('B38:I38').merge()
+      .setValue('Teclado circular - posiciones fisicas')
+      .setBackground(ESTILO.MARCA.OSCURO)
+      .setFontColor(ESTILO.MARCA.TEXTO_CLARO);
+
+    hoja.getRange('B39:I39')
+      .setValues([posiciones])
+      .setHorizontalAlignment('center');
+
+    VistaCache.formatoBytes_(hoja.getRange('B40:I40'));
+
+    hoja.getRange('B41:I41')
+      .setHorizontalAlignment('center')
+      .setFontWeight('bold');
+
+    hoja.getRange('B42:I42').merge()
+      .setValue('C = cabeza (lectura)    T = cola (insercion)');
+
+    hoja.getRange('C24:C26').setBackground(ESTILO.SEMANTICA.HIT);
+    hoja.getRange('D24:D26').setBackground(ESTILO.SEMANTICA.MISS);
+
     const lcd = hoja.getRange('K31:R31');
     lcd.setValues([Array(8).fill(' ')]);
     lcd.setBackground('#263238')
@@ -153,3 +185,43 @@ const VistaCache = {
       );
   }
 };
+
+function verificarCacheConLog() {
+  const libro = SpreadsheetApp.getActive();
+  const log = libro.getSheetByName(HOJAS.LOG);
+  const panel = libro.getSheetByName(HOJAS.CACHE_IO);
+  const n = log.getLastRow() - FILA_INICIO_LOG + 1;
+  const detalles = n > 0
+    ? log.getRange(FILA_INICIO_LOG, 5, n, 1).getValues()
+    : [];
+
+  const niveles = ['L1I', 'L1D', 'L2'];
+  const filas = panel.getRange('C24:D26').getValues();
+  let coincide = true;
+  let total = 0;
+
+  const resumen = niveles.map((nivel, i) => {
+    const hits = detalles.filter(([s]) => String(s).includes(nivel + ' HIT')).length;
+    const misses = detalles.filter(([s]) => String(s).includes(nivel + ' MISS')).length;
+    total += hits + misses;
+
+    if (hits !== filas[i][0] || misses !== filas[i][1]) coincide = false;
+    return [nivel, filas[i][0], hits, filas[i][1], misses];
+  });
+
+  const estado = total === 0 ? 'SIN ACCESOS' : coincide ? 'PASS' : 'REVISAR';
+
+  panel.getRange('K38:O41').setValues([
+    ['Nivel', 'Hits panel', 'Hits Log', 'Miss panel', 'Miss Log'],
+    ...resumen
+  ]);
+
+  panel.getRange('K38:O38')
+    .setBackground(ESTILO.MARCA.OSCURO)
+    .setFontColor(ESTILO.MARCA.TEXTO_CLARO);
+
+  panel.getRange('K42').setValue(estado);
+  libro.setActiveSheet(panel);
+  libro.toast(estado, 'Panel y Log', 5);
+  return estado;
+}

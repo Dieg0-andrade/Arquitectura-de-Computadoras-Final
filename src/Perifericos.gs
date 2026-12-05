@@ -112,6 +112,22 @@ const Perifericos = {
 
       // El panel muestra el orden de salida. La RAM conserva el anillo físico.
       hoja.getRange('B31:I31').setNumberFormat('@').setValues([fila]);
+      const n = Perifericos.teclado.CAPACIDAD;
+      const cabeza = indices.cabeza;
+      const cola = (cabeza + bytes.length) % n;
+      const anillo = Array(n).fill('-');
+      const marcas = Array(n).fill('');
+
+      bytes.forEach((byte, i) => {
+        anillo[(cabeza + i) % n] = UtilMemoria.aHex(byte);
+      });
+
+      marcas[cabeza] = 'C';
+      marcas[cola] = cabeza === cola ? 'C/T' : 'T';
+
+      hoja.getRange('B40:I41')
+        .setNumberFormat('@')
+        .setValues([anillo, marcas]);
       hoja.getRange('B32').setValue('FIFO: ' + bytes.length + '/8');
     },
 

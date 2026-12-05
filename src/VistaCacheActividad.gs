@@ -6,9 +6,9 @@
  * El mismo texto se usa en Cache_IO y en la fila del Log.
  */
 const VistaCacheActividad = {
-  HIT: '#C8E6C9',
-  MISS: '#FFCDD2',
-  NEUTRO: '#ECEFF1',
+  HIT: ESTILO.SEMANTICA.HIT,
+  MISS: ESTILO.SEMANTICA.MISS,
+  NEUTRO: ESTILO.SEMANTICA.REPOSO,
 
   anteriores_: null,
 
