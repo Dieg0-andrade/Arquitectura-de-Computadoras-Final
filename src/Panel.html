@@ -76,7 +76,11 @@
         <button id="btnEditor" onclick="abrirEditor()">✎ EDITOR</button>
       </div>
       <!-- DG-04 (Diego): botones de demostración de un clic dentro de este contenedor. -->
-      <div id="demos"></div>
+      <div id="demos" class="grilla">
+        <button data-programa="Bucle aritmetico AX-DX">Demo Ciclo/Bucle</button>
+        <button data-programa="Eco teclado-LCD">Demo E/S</button>
+        <button class="ancho" data-programa="Accesos dispersos">Demo Memoria y Cach&eacute;</button>
+      </div>
     </section>
 
     <section>
@@ -189,6 +193,7 @@
       const libre = !corriendo && !ocupado;
       ['btnCargar', 'btnEditor', 'btnPaso', 'btnInstruccion', 'btnEjecutar', 'btnReiniciar',
        'btnTecla', 'btnVerificar', 'btnIr', 'programa'].forEach(id => { el(id).disabled = !libre; });
+      document.querySelectorAll('#demos button').forEach(b => { b.disabled = !libre; });
       el('btnPausa').disabled = !corriendo;
     }
 
@@ -223,6 +228,19 @@
       mensaje('Cargando…');
       llamar('panelCargarPrograma', el('programa').value, r => { mostrar(r); mensaje(r.mensaje, 'ok'); });
     }
+
+    document.querySelectorAll('#demos button').forEach(boton => {
+      boton.onclick = () => {
+        const nombre = boton.dataset.programa;
+        mensaje('Cargando demo...');
+        llamar('panelCargarPrograma', nombre, r => {
+          el('programa').value = nombre;
+          describirPrograma();
+          mostrar(r);
+          mensaje(r.mensaje, 'ok');
+        });
+      };
+    });
 
     function abrirEditor() {
       llamar('panelAbrirEditor', null, texto => mensaje(texto, 'ok'));
