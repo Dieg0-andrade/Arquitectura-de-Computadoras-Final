@@ -26,10 +26,10 @@ const ProgramasCatalogo = {
           '.code',
           'MOV AX, 0',
           'MOV BX, 4',
-          'MOV CX, 3',
+          'MOV CX, 3 ; Contador de las tres sumas',
           'bucle: ADD AX, BX',
           'DEC CX',
-          'JNZ bucle',
+          'JNZ bucle ; Repetir mientras CX sea distinto de cero',
           'MOV DX, AX',
           'HLT'
         ]
@@ -44,8 +44,8 @@ const ProgramasCatalogo = {
           'HLT. AX contiene el codigo ASCII y K31 muestra la letra ingresada.',
         fuente: [
           '.code',
-          'IN AX, [KBD]',
-          'OUT [LCD], AX',
+          'IN AX, [KBD] ; Leer un byte de la cola del teclado',
+          'OUT [LCD], AX ; Mostrar el caracter en el LCD',
           'HLT'
         ]
       },
@@ -56,13 +56,13 @@ const ProgramasCatalogo = {
           'El cargador precarga siete paginas; p6 queda ausente ' +
           'y provoca fallos de pagina durante la ejecucion.',
         esperado:
-          'HLT. AX=28, fallos de pagina>0 y misses L1D/L2>0.',
+          'HLT. AX=28, al menos 2 fallos de pagina y misses L1D/L2>0.',
         fuente: ['.data'].concat(datos, [
           '.code',
           'MOV AX, 0',
-          'LOAD BX, [p6]',
+          'LOAD BX, [p6] ; Primer acceso a la pagina ausente',
           'ADD AX, BX',
-          'LOAD BX, [p0]',
+          'LOAD BX, [p0] ; Volver a otra pagina y continuar la suma',
           'ADD AX, BX',
           'LOAD BX, [p4]',
           'ADD AX, BX',
@@ -257,7 +257,7 @@ const ProgramasCatalogo = {
         );
       }
     } else if (nombre === 'Accesos dispersos') {
-      if (ax !== 28 || fallos < 1 ||
+      if (ax !== 28 || fallos < 2 ||
           cache.L1D.m < 1 || cache.L2.m < 1) {
         throw new Error(
           'Accesos dispersos: AX=' + ax +
