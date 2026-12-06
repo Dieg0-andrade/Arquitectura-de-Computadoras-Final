@@ -63,6 +63,7 @@ const ORDEN = [
   'Identidad.gs',
   'ProgramasCatalogo.gs',
   'Editor.gs',
+  'EditorDialogo.gs',
   'CentroControl.gs'
 ];
 // Pruebas: primero el ejecutor, luego el resto de las suites en orden alfabético.
@@ -129,12 +130,13 @@ const encabezado =
 fs.mkdirSync(DIST, { recursive: true });
 fs.writeFileSync(path.join(DIST, 'SimuladorCompleto.gs'), encabezado + partes.join(''), 'utf8');
 
-// Panel.html
+// Archivos HTML (Panel.html, EditorDialogo.html, ...): se copian tal cual a dist/
+const htmls = fs.readdirSync(SRC).filter(f => f.endsWith('.html'));
+htmls.forEach(f => fs.copyFileSync(path.join(SRC, f), path.join(DIST, f)));
 const panel = path.join(SRC, 'Panel.html');
-if (fs.existsSync(panel)) fs.copyFileSync(panel, path.join(DIST, 'Panel.html'));
 
 const kb = (fs.statSync(path.join(DIST, 'SimuladorCompleto.gs')).size / 1024).toFixed(1);
 console.log('OK -> dist/SimuladorCompleto.gs (' + kb + ' KB)');
 console.log('   Código: ' + (enSrc.length) + ' archivos · Pruebas: ' + cantPruebas + ' archivos' + (sinPruebas ? ' (omitidas)' : ''));
-console.log('   Panel.html: ' + (fs.existsSync(panel) ? 'copiado a dist/' : 'no existe, omitido'));
+console.log('   HTML copiados a dist/: ' + (htmls.length ? htmls.join(', ') : 'ninguno'));
 console.log('Siguiente paso: abre dist/SimuladorCompleto.gs, copia todo y pégalo en Apps Script.');

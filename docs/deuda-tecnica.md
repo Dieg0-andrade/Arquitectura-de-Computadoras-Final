@@ -35,7 +35,7 @@ Módulos revisados: `Registros`, `ISA`, `UnidadControl`, `MicroOperaciones`, `Bu
 | P-4 | La información está repartida en 7 hojas (CPU, Buses, Log, Cache_IO, TablaMarcos, Swap, Programas): para seguir una instrucción hay que cambiar de hoja (O-2). | ✅ AD-02: tablero principal |
 | P-5 | Cada módulo define sus propios colores (`COLORES`, `COLORES_BUSES`, …) (O-1). | ✅ AD-02: `ESTILO` en `Configuracion.gs` |
 | P-6 | `Simulacion.cargar_` tiene la indentación rota (archivo compartido). | ✅ AD-03 |
-| P-7 | El README dice "100 instrucciones" y la tabla de la ISA no tiene `NOP`. | AD-06 |
+| P-7 | El README dice "100 instrucciones" y la tabla de la ISA no tiene `NOP`. | ✅ AD-06: README con 101 instrucciones y `NOP` |
 
 **Decisión para el equipo:** ¿se oculta de la interfaz el compilador de alto nivel (P-3)? El código se queda en el repo, pero ya no se pide y suma botones.
 
