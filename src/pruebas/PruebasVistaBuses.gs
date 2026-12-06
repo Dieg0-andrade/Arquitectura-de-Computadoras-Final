@@ -91,6 +91,21 @@ function suiteVistaBuses_() {
       t.igual(color(VistaBuses.celdaBit('En_PC')), COLORES_BUSES.BIT_0.toLowerCase());
       t.igual(color(VistaBuses.celdaLinea('INTERNO')), gris);
     });
+    t.prueba('un bit En_* en 1 se pinta en verde (buffer que conduce) y otra señal en 1 en ámbar', () => {
+      VistaBuses.actualizar(evento(['En_PC', 'Ld_MAR']));
+      t.igual(color(VistaBuses.celdaBit('En_PC')), COLORES_BUSES.BIT_EN.toLowerCase());
+      t.igual(color(VistaBuses.celdaBit('Ld_MAR')), COLORES_BUSES.BIT_1.toLowerCase());
+      t.igual(color(VistaBuses.celdaBit('En_MDR')), COLORES_BUSES.BIT_0.toLowerCase());
+      t.igual(color(VistaBuses.celdaSenal('En_PC')), COLORES_BUSES.BIT_EN.toLowerCase());
+      t.igual(color(VistaBuses.celdaSenal('Ld_MAR')), COLORES_BUSES.BIT_1.toLowerCase());
+      t.igual(color(VistaBuses.celdaSenal('Ld_IR')), COLORES_BUSES.NOMBRE.toLowerCase());
+    });
+    t.prueba('coloresBits: exactamente un bit verde por paso con emisor (regla D-8)', () => {
+      const verdes = p => VistaBuses.coloresBits(p).filter(c => c === COLORES_BUSES.BIT_EN).length;
+      t.igual(verdes(MicroPalabra.crear(['Mem_R', 'En_RAM', 'Ld_MDR'])), 1);
+      t.igual(verdes(MicroPalabra.crear(['Inc_PC'])), 0);
+      t.igual(VistaBuses.coloresBits(MicroPalabra.vacia()).every(c => c === COLORES_BUSES.BIT_0), true);
+    });
     t.prueba('la micro-palabra se actualiza en cada micro-paso de la simulación', () => {
       const r = Ensamblador.ensamblar(['MOV AX, 5', 'HLT']);
       Memoria.cargar(0, r.memoria);

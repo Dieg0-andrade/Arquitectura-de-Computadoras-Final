@@ -76,6 +76,23 @@ function suiteTablero_() {
       t.igual(valor(NOMBRES_TABLERO.LCD).charAt(0), 'A');
       t.igual(valor(NOMBRES_TABLERO.TECLADO), '0 / 8');
     });
+    t.prueba('opcode inválido: IR, estado y la celda de RAM en rojo y alerta en el tablero; REINICIAR la borra', () => {
+      const rojo = ESTILO.SEMANTICA.MISS.toLowerCase();
+      const fondo = r => String(r.getBackground()).toLowerCase();
+      Memoria.cargar(0, [0xFE]);
+      Simulacion.reiniciar();
+      let mensaje = '';
+      try { Simulacion.instruccion(); } catch (e) { mensaje = e.message; }
+      t.igual(/Opcode inválido FEh/.test(mensaje), true);
+      t.igual(fondo(Registros.rango_('IR')), rojo);
+      t.igual(fondo(Registros.rango_('ESTADO')), rojo);
+      t.igual(fondo(UtilMemoria.celdaDe(0x00)), rojo);
+      t.igual(/OPCODE INVÁLIDO FEh/.test(VistaTablero.textoNota()), true);
+      t.igual(/OPCODE INVÁLIDO/.test(Registros.leerTexto('MICROPASO')), true);
+      Simulacion.reiniciar();
+      t.igual(fondo(Registros.rango_('IR')), COLORES.REGISTRO.toLowerCase());
+      t.igual(VistaTablero.textoNota(), DISENO_TABLERO.NOTA);
+    });
     t.prueba('la tabla de caché tiene 3 niveles con hits, misses y hit rate', () => {
       const filas = ss.getRangeByName(NOMBRES_TABLERO.CACHE).getDisplayValues();
       t.igual(filas.length, 3);

@@ -29,12 +29,12 @@ Módulos revisados: `Registros`, `ISA`, `UnidadControl`, `MicroOperaciones`, `Bu
 
 | # | Problema | Tarea |
 |---|---|---|
-| P-1 | Un **opcode inválido** detiene el CPU, pero el aviso solo aparece en la celda de mensajes o en el panel: no se resalta la dirección ni el valor en la RAM. | AD-04 |
-| P-2 | Hay **dos sistemas de control duplicados**: casillas en la hoja CPU (bucle en el servidor, retardo de 0 a 3000 ms) y el panel lateral (bucle en el cliente, retardo de 0 a 2000 ms). Confunde al usuario (O-2). | AD-03: un solo Centro de Control |
-| P-3 | El panel lateral **no tiene selector del catálogo**. Pausa es el mismo botón que Ejecutar. Los botones de demo son los del Parcial 1 (el texto "res (82h) = 0Fh" está desactualizado). Siguen los botones del compilador de alto nivel, que el Final no pide. | AD-03, DG-04 |
-| P-4 | La información está repartida en 7 hojas (CPU, Buses, Log, Cache_IO, TablaMarcos, Swap, Programas): para seguir una instrucción hay que cambiar de hoja (O-2). | AD-02: tablero principal |
-| P-5 | Cada módulo define sus propios colores (`COLORES`, `COLORES_BUSES`, …) (O-1). | AD-02: `ESTILO` en `Configuracion.gs` |
-| P-6 | `Simulacion.cargar_` tiene la indentación rota (archivo compartido). | AD-03, porque toca `Simulacion.gs` |
+| P-1 | Un **opcode inválido** detiene el CPU, pero el aviso solo aparece en la celda de mensajes o en el panel: no se resalta la dirección ni el valor en la RAM. | ✅ AD-04: IR, estado y la celda de RAM en rojo, alerta en el tablero y aviso (`AlertasCpu.gs`) |
+| P-2 | Hay **dos sistemas de control duplicados**: casillas en la hoja CPU (bucle en el servidor, retardo de 0 a 3000 ms) y el panel lateral (bucle en el cliente, retardo de 0 a 2000 ms). Confunde al usuario (O-2). | ✅ AD-03: un solo Centro de Control |
+| P-3 | El panel lateral **no tiene selector del catálogo**. Pausa es el mismo botón que Ejecutar. Los botones de demo son los del Parcial 1 (el texto "res (82h) = 0Fh" está desactualizado). Siguen los botones del compilador de alto nivel, que el Final no pide. | ✅ AD-03, DG-04 |
+| P-4 | La información está repartida en 7 hojas (CPU, Buses, Log, Cache_IO, TablaMarcos, Swap, Programas): para seguir una instrucción hay que cambiar de hoja (O-2). | ✅ AD-02: tablero principal |
+| P-5 | Cada módulo define sus propios colores (`COLORES`, `COLORES_BUSES`, …) (O-1). | ✅ AD-02: `ESTILO` en `Configuracion.gs` |
+| P-6 | `Simulacion.cargar_` tiene la indentación rota (archivo compartido). | ✅ AD-03 |
 | P-7 | El README dice "100 instrucciones" y la tabla de la ISA no tiene `NOP`. | AD-06 |
 
 **Decisión para el equipo:** ¿se oculta de la interfaz el compilador de alto nivel (P-3)? El código se queda en el repo, pero ya no se pide y suma botones.

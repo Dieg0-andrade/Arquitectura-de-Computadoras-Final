@@ -307,8 +307,14 @@ const UnidadControl = {
         const ir = Registros.leer('IR');
         const entrada = ISA.porOpcode(ir);
         if (!entrada) {
+          // El PC ya avanzó en la búsqueda: el opcode estaba en PC - 1.
           const dir = (Registros.leer('PC') - 1) & 0xFF;
-          throw new Error('Opcode inválido ' + hex(ir) + ' en la dirección ' + hex(dir));
+          const error = new Error('Opcode inválido ' + hex(ir) + ' en la dirección ' + hex(dir) +
+            ': ese valor no es ninguna instrucción de la ISA. Revisa el programa o esa celda de memoria.');
+          error.codigo = 'OPCODE_INVALIDO';
+          error.direccion = dir;
+          error.valor = ir;
+          throw error;
         }
         estado.opcode = ir;
         estado.texto = ISA.formatear(entrada);
