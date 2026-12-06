@@ -69,6 +69,7 @@ const ESTILO = {
     ACENTO: '#F57C00',        // naranja del equipo: banda, pestaña de inicio y líneas de acento
     TEXTO: '#263238',
     TEXTO_SUAVE: '#546E7A',   // notas y subtítulos
+    TEXTO_TENUE: '#B0BEC5',   // bits en 0 y señales en reposo
     TEXTO_CLARO: '#FFFFFF',   // texto sobre fondo oscuro
     BORDE: '#90A4AE',
     SUPERFICIE: '#FFFFFF'

@@ -143,7 +143,10 @@ const Simulacion = {
       VistaBuses.actualizar(ultimo);
       VistaTablero.actualizar(ultimo);
     }
-    if (error) throw error;
+    if (error) {
+      AlertasCpu.mostrar(error);
+      throw error;
+    }
 
     const resumen = Simulacion.resumen_(ultimo || retorno);
     if (typeof retorno === 'number') resumen.pasosEjecutados = retorno;

@@ -176,6 +176,18 @@ function suiteUnidadControl_() {
       t.lanzaError(() => UnidadControl.ejecutarInstruccion());
       t.igual(Registros.leerTexto('ESTADO'), 'ERROR');
     });
+    t.prueba('el error de opcode inválido trae código, dirección y valor para la alerta', () => {
+      Memoria.cargar(0, [0x10, 0x05, 0xFE]);          // MOV AX, 5 y después un byte que no es instrucción
+      UnidadControl.reiniciar();
+      UnidadControl.ejecutarInstruccion();
+      let error = null;
+      try { UnidadControl.ejecutarInstruccion(); } catch (e) { error = e; }
+      t.igual(error !== null, true);
+      t.igual(error.codigo, 'OPCODE_INVALIDO');
+      t.igual(error.direccion, 0x02);
+      t.igual(error.valor, 0xFE);
+      t.igual(/FEh.*02h/.test(error.message), true);
+    });
   } finally {
     UnidadControl.limpiarSuscriptores();
     UtilMemoria.rangoMatriz().setValues(UtilMemoria.aMatriz(respaldoRam));

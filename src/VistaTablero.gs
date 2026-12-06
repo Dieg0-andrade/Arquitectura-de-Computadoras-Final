@@ -39,6 +39,7 @@ const DISENO_TABLERO = {
   FILA_CACHE: 41,          // encabezado de la tabla de caché; L1I, L1D y L2 en las 3 filas siguientes
   NIVELES_CACHE: ['L1I', 'L1D', 'L2'],
   SIN_PALABRA: '(ninguna)',
+  NOTA: 'Se actualiza en cada paso. El detalle completo está en las hojas Buses, Cache_IO y TablaMarcos.',
   BITS_EN_CERO: '0000 0000 0000 0000 0000 0000 0000 00',
   BUS_EN_REPOSO: 'Bus de datos en HIGH-Z · todos los buffers desconectados'
 };
@@ -52,7 +53,7 @@ const VistaTablero = {
     const N = NOMBRES_TABLERO;
     Diseno.bloque(hoja, D.RANGO, 'TABLERO DEL SISTEMA · todo lo que pasa en el paso actual', ESTILO.UNIDADES.TABLERO);
     hoja.getRange(D.FILA_NOTA, 2, 1, 13).merge()
-      .setValue('Se actualiza en cada paso. El detalle completo está en las hojas Buses, Cache_IO y TablaMarcos.')
+      .setValue(D.NOTA)
       .setFontSize(ESTILO.TAMANOS.NOTA).setFontStyle('italic').setFontColor(ESTILO.MARCA.TEXTO_SUAVE);
 
     // Columna izquierda (B:G): micro-palabra y buses
@@ -104,6 +105,7 @@ const VistaTablero = {
     const N = NOMBRES_TABLERO;
     const D = DISENO_TABLERO;
     if (!ss.getRangeByName(N.MICRO)) return;           // libro sin tablero: no hace nada
+    VistaTablero.nota_(D.NOTA, ESTILO.UNIDADES.TABLERO, false);
 
     const hayPalabra = Boolean(evento && evento.palabra);
     const activas = hayPalabra ? evento.micropalabra : D.SIN_PALABRA;
@@ -126,6 +128,24 @@ const VistaTablero = {
       const k = Perifericos.teclado.estado();
       return k.longitud + ' / ' + k.capacidad;
     }, '—'));
+  },
+
+  /** Muestra una alerta en rojo en la línea de nota del tablero (la borra el siguiente paso o REINICIAR). */
+  mostrarAlerta(texto) {
+    VistaTablero.nota_(texto, ESTILO.SEMANTICA.MISS, true);
+  },
+
+  /** Texto de la línea de nota del tablero (fila 40). */
+  textoNota() {
+    const hoja = SpreadsheetApp.getActive().getSheetByName(HOJAS.CPU);
+    return hoja ? hoja.getRange(DISENO_TABLERO.FILA_NOTA, 2).getDisplayValue() : '';
+  },
+
+  nota_(texto, fondo, negrita) {
+    const hoja = SpreadsheetApp.getActive().getSheetByName(HOJAS.CPU);
+    if (!hoja) return;
+    hoja.getRange(DISENO_TABLERO.FILA_NOTA, 2, 1, 13).setValue(texto).setBackground(fondo)
+      .setFontWeight(negrita ? 'bold' : 'normal').setFontStyle(negrita ? 'normal' : 'italic');
   },
 
   /** Micro-palabra y buses en reposo; los contadores se vuelven a leer. */

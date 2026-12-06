@@ -19,8 +19,12 @@ const COLORES_BUSES = {
   CONDUCE: ESTILO.SEMANTICA.CONDUCE,   // verde -> buffer conduciendo / bus activo
   HIGH_Z: ESTILO.SEMANTICA.HIGH_Z,     // gris  -> buffer en alta impedancia / bus en reposo
   CARGA: ESTILO.SEMANTICA.ACTIVO,      // ámbar -> receptor que carga el dato (Ld_*)
-  BIT_1: ESTILO.SEMANTICA.ACTIVO,      // ámbar -> bit de la micro-palabra en 1
+  BIT_1: ESTILO.SEMANTICA.ACTIVO,      // ámbar -> bit de la micro-palabra en 1 (Ld_*, Mem_*, ALU_op...)
+  BIT_EN: ESTILO.SEMANTICA.CONDUCE,    // verde -> bit En_* en 1: ese buffer tri-estado CONDUCE al bus
   BIT_0: ESTILO.SEMANTICA.REPOSO,      // gris claro -> bit en 0
+  TEXTO_1: ESTILO.MARCA.TEXTO,
+  TEXTO_0: ESTILO.MARCA.TEXTO_TENUE,
+  PASO_ACTIVO: ESTILO.SEMANTICA.ACTIVO,
   NOMBRE: ESTILO.SEMANTICA.REPOSO
 };
 
@@ -56,7 +60,7 @@ const DISENO_BUSES = {
   },
   PALABRA: {
     titulo: 28, senales: 29, bits: 30, binario: 31, activas: 32,
-    texto: 'MICRO-PALABRA · 30 bits (ámbar = 1)'
+    texto: 'MICRO-PALABRA · 30 bits · verde = En_* en 1 (ese buffer conduce) · ámbar = otra señal en 1 · gris = 0'
   }
 };
 
@@ -147,7 +151,7 @@ const VistaBuses = {
 
     const encabezado = '[Paso ' + String(evento.paso).padStart(2, '0') + '] ' + evento.fase + ' · ' + evento.descripcion +
       (evento.instruccion ? '   (' + evento.instruccion + ')' : '');
-    hoja.getRange(D.FILA_PASO, D.COL_INICIO).setValue(encabezado);
+    hoja.getRange(D.FILA_PASO, D.COL_INICIO).setValue(encabezado).setBackground(COLORES_BUSES.PASO_ACTIVO);
     hoja.getRange(D.FILA_RESUMEN, D.COL_INICIO).setValue(evento.descripcionBuses || Bus.describirBuses(buses));
 
     VistaBuses.pintarBusDatos_(hoja, D.INTERNO, buses.datosInterno);
@@ -168,7 +172,7 @@ const VistaBuses = {
     const hoja = VistaBuses.hoja_();
     if (!hoja) return;
     const D = DISENO_BUSES;
-    hoja.getRange(D.FILA_PASO, D.COL_INICIO).setValue('—');
+    hoja.getRange(D.FILA_PASO, D.COL_INICIO).setValue('—').setBackground(COLORES_BUSES.BIT_0);
     hoja.getRange(D.FILA_RESUMEN, D.COL_INICIO).setValue('CPU en reposo: todos los buffers en HIGH-Z');
     const reposo = { activo: false, emisor: null, receptores: [] };
     VistaBuses.pintarBusDatos_(hoja, D.INTERNO, reposo);
@@ -189,6 +193,22 @@ const VistaBuses = {
     const i = lista.indexOf(nombre);
     if (i < 0) throw new Error(nombre + ' no está en la fila ' + fila + ' de ' + seccion);
     return VistaBuses.hoja_().getRange(s[fila], DISENO_BUSES.COL_INICIO + i * DISENO_BUSES.ANCHO_GRUPO);
+  },
+
+  /** Color de fondo de cada uno de los 30 bits, en el orden de COLUMNAS_MICROPALABRA. */
+  coloresBits(palabra) {
+    const bits = MicroPalabra.aBits(palabra);
+    return COLUMNAS_MICROPALABRA.map((senal, i) => {
+      if (!bits[i]) return COLORES_BUSES.BIT_0;
+      return senal.indexOf('En_') === 0 ? COLORES_BUSES.BIT_EN : COLORES_BUSES.BIT_1;
+    });
+  },
+
+  /** Celda del nombre de una señal en la fila de señales de la micro-palabra. */
+  celdaSenal(senal) {
+    const i = COLUMNAS_MICROPALABRA.indexOf(senal);
+    if (i < 0) throw new Error('Señal desconocida: ' + senal);
+    return VistaBuses.hoja_().getRange(DISENO_BUSES.PALABRA.senales, DISENO_BUSES.COL_INICIO + i);
   },
 
   /** Celda del bit de una señal de la micro-palabra ('En_PC', 'ALU_op0', ...). */
@@ -241,12 +261,23 @@ const VistaBuses = {
     VistaBuses.pintarGrupos_(hoja, C.valores, valores, fondos);
   },
 
+  /**
+   * Bits de la micro-palabra del paso. Un bit En_* en 1 se pinta en verde
+   * (ese buffer tri-estado conduce al bus); cualquier otra señal en 1, en
+   * ámbar; los bits en 0 quedan en gris con el texto apagado. La fila de los
+   * nombres de las señales se ilumina igual, para leerla de lejos.
+   */
   pintarPalabra_(hoja, palabra) {
     const D = DISENO_BUSES, P = D.PALABRA;
     const bits = MicroPalabra.aBits(palabra);
+    const colores = VistaBuses.coloresBits(palabra);
     hoja.getRange(P.bits, D.COL_INICIO, 1, D.COLUMNAS)
       .setValues([bits.map(String)])
-      .setBackgrounds([bits.map(b => b ? COLORES_BUSES.BIT_1 : COLORES_BUSES.BIT_0)]);
+      .setBackgrounds([colores])
+      .setFontColors([bits.map(b => b ? COLORES_BUSES.TEXTO_1 : COLORES_BUSES.TEXTO_0)]);
+    hoja.getRange(P.senales, D.COL_INICIO, 1, D.COLUMNAS)
+      .setBackgrounds([colores.map(c => c === COLORES_BUSES.BIT_0 ? COLORES_BUSES.NOMBRE : c)])
+      .setFontColors([bits.map(b => b ? COLORES_BUSES.TEXTO_1 : COLORES_BUSES.TEXTO_0)]);
     hoja.getRange(P.binario, D.COL_INICIO).setValue(MicroPalabra.aBinario(palabra));
     hoja.getRange(P.activas, D.COL_INICIO).setValue(MicroPalabra.describir(palabra));
   },
