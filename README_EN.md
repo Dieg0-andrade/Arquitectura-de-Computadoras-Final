@@ -69,7 +69,6 @@ It is the course's **Final Exam** and an open gift to the community: anyone can 
 4. Reload the page: the **Control Center** opens by itself on the right. If it does not: *Simulador CPU → ▶ Abrir Centro de Control*.
 5. In the Control Center pick **Bucle aritmetico AX-DX → ⤓ CARGAR → ▶ EJECUTAR**. Watch the **CPU** sheet (registers and system dashboard) and the **Buses** sheet; when it finishes, click **✓ VERIFICAR**.
 
-<p align="center"><img src="docs/img/centro-control.png" alt="Control Center and CPU sheet with the system dashboard" width="900"></p>
 
 ---
 
@@ -344,7 +343,6 @@ The simulator itself generated this table (control word and bus state of every s
 - The row of signal names lights up with the same colors, and the current-step header turns amber.
 - If the control unit finds an **unknown opcode**, it stops and paints the IR, the status and the RAM cell holding that byte in red ([section 20](#20-troubleshooting)).
 
-<p align="center"><img src="docs/img/hoja-buses.png" alt="Buses sheet showing the control word of one step" width="900"></p>
 
 ---
 
@@ -927,7 +925,7 @@ src/
 └── pruebas/               automated tests
 cuantica/                  Bell state with Qiskit: bell_state.py, circuito.png, histograma.png
 herramientas/              construir.js (joins src/ into dist/) · probar-local.js (tests in Node)
-docs/                      specifications (control word, buses, memory, cache, quantum) and screenshots in docs/img/
+docs/                      specifications (control word, buses, memory, cache, quantum)
 assets/                    team logo
 ```
 

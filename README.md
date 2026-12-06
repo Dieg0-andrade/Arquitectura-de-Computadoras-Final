@@ -69,7 +69,6 @@ Es el **Examen Final** de la materia y un regalo abierto a la comunidad: cualqui
 4. Recarga la página: el **Centro de Control** se abre solo a la derecha. Si no aparece: *Simulador CPU → ▶ Abrir Centro de Control*.
 5. En el Centro de Control elige **Bucle aritmetico AX-DX → ⤓ CARGAR → ▶ EJECUTAR**. Mira la hoja **CPU** (registros y tablero del sistema) y la hoja **Buses**; cuando termine, toca **✓ VERIFICAR**.
 
-<p align="center"><img src="docs/img/centro-control.png" alt="Centro de Control y hoja CPU con el tablero del sistema" width="900"></p>
 
 ---
 
@@ -344,7 +343,6 @@ La tabla la generó el propio simulador (micro-palabra y estado de los buses de 
 - La fila con los nombres de las señales se ilumina con los mismos colores, y el encabezado del paso actual se pinta de ámbar.
 - Si la Unidad de Control encuentra un **opcode inválido**, se detiene y pinta en rojo el IR, el estado y la celda de RAM con ese byte ([sección 20](#20-problemas-frecuentes)).
 
-<p align="center"><img src="docs/img/hoja-buses.png" alt="Hoja Buses con la micro-palabra de un paso" width="900"></p>
 
 ---
 
@@ -928,7 +926,7 @@ src/
 └── pruebas/               pruebas automáticas
 cuantica/                  estado de Bell con Qiskit: bell_state.py, circuito.png, histograma.png
 herramientas/              construir.js (une src/ en dist/) · probar-local.js (pruebas en Node)
-docs/                      especificaciones (micro-palabra, buses, memoria, caché, cuántica) y capturas en docs/img/
+docs/                      especificaciones (micro-palabra, buses, memoria, caché, cuántica)
 assets/                    logo del equipo
 ```
 
