@@ -1,0 +1,158 @@
+1
+00:00:01,200 --> 00:00:06,360
+Buen día. Soy Diego Andrade.
+En este video voy a mostrar
+
+2
+00:00:06,360 --> 00:00:14,160
+cómo funcionan la entrada y la salida
+en el simulador de nuestro proyecto final.
+
+3
+00:00:14,160 --> 00:00:20,920
+Primero vamos a cargar la demo de E/S.
+
+4
+00:00:23,480 --> 00:00:29,280
+Este programa lee una sola letra
+del teclado
+
+5
+00:00:29,280 --> 00:00:34,360
+y la muestra en esta pantalla LCD.
+Voy a ingresar dos letras
+
+6
+00:00:34,360 --> 00:00:40,720
+para comprobar cuál se lee primero
+y qué pasa con la segunda.
+
+7
+00:00:40,720 --> 00:00:48,880
+La demo ya cargó.
+Primero voy a ingresar la letra A.
+
+8
+00:00:53,360 --> 00:01:01,320
+En la cola FIFO del teclado aparece 41,
+el código hexadecimal de la A.
+
+9
+00:01:01,320 --> 00:01:08,720
+En la vista circular también aparece el 41.
+Esta posición es la cabeza de la cola:
+
+10
+00:01:08,720 --> 00:01:13,920
+es la primera que se va a leer.
+La marca de inserción indica
+
+11
+00:01:13,920 --> 00:01:18,360
+dónde se guardará la siguiente letra.
+Vamos a ingresar la B.
+
+12
+00:01:23,880 --> 00:01:29,680
+Acá vemos que el teclado
+también guardó el código de la B:
+
+13
+00:01:29,680 --> 00:01:35,880
+es 42. También aparece en la vista circular.
+La marca T avanzó un lugar.
+
+14
+00:01:35,880 --> 00:01:43,480
+Si ahora ingresáramos la letra C,
+se guardaría acá, en la posición dos.
+
+15
+00:01:43,480 --> 00:01:49,440
+Acá en la RAM vemos los mismos códigos
+que vimos en la hoja Cache_IO.
+
+16
+00:01:49,440 --> 00:01:58,520
+Estas posiciones de memoria
+están asignadas al teclado.
+
+17
+00:01:58,520 --> 00:02:10,600
+Ahora ejecutamos IN para que el programa
+lea la primera letra de la cola.
+
+18
+00:02:14,400 --> 00:02:21,360
+El 41 ya salió de la cola.
+Ahora solo queda el 42,
+
+19
+00:02:21,360 --> 00:02:26,400
+que corresponde a la letra B.
+La cabeza pasó de la posición cero
+
+20
+00:02:26,400 --> 00:02:34,960
+a la posición uno. Como vimos en el teórico,
+AX guarda el código de la letra que se leyó.
+
+21
+00:02:34,960 --> 00:02:42,920
+El registro muestra 41h, es decir,
+41 en hexadecimal. IN ya leyó la letra A.
+
+22
+00:02:42,920 --> 00:02:50,320
+Si avanzamos otra instrucción,
+se ejecuta OUT.
+
+23
+00:02:50,320 --> 00:02:58,000
+OUT muestra la letra A en el LCD.
+Ahí la vemos en la pantalla.
+
+24
+00:02:58,000 --> 00:03:06,120
+La segunda letra, la B,
+sigue esperando en el teclado.
+
+25
+00:03:06,120 --> 00:03:14,440
+Su código sigue en la cola FIFO
+y también se ve en la vista circular.
+
+26
+00:03:14,440 --> 00:03:23,040
+Si avanzamos una instrucción más,
+el programa llega a HLT y se detiene.
+
+27
+00:03:23,040 --> 00:03:28,320
+Podemos verificar el resultado
+para comprobar el valor que obtuvimos.
+
+28
+00:03:28,320 --> 00:03:36,760
+El programa ya terminó. Presionamos
+«Verificar resultado del programa».
+
+29
+00:03:36,760 --> 00:03:43,240
+Aparece PASS: la verificación fue correcta.
+El valor de AX es 65
+
+30
+00:03:43,240 --> 00:03:52,040
+en decimal, que equivale a 41h
+en hexadecimal.
+
+31
+00:03:52,040 --> 00:03:57,640
+No hubo fallos de página.
+L2 registró dos misses.
+
+32
+00:03:57,640 --> 00:04:03,960
+También lo vemos acá. La caché la explicamos
+en otro video. Eso es todo. Muchas gracias.
