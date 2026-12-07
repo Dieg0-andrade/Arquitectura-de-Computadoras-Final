@@ -80,7 +80,16 @@ function suiteCentroControl_() {
       t.igual(panelIrAHoja(HOJAS.CPU), HOJAS.CPU);
     });
     t.prueba('el editor abre la ventana CRUD si existe o lleva a la hoja Código', () => {
-      t.igual(typeof panelAbrirEditor(), 'string');
+      // En la hoja real abrirEditorCrud muestra una ventana: durante la prueba se reemplaza por un doble.
+      const original = globalThis.abrirEditorCrud;
+      let abierta = false;
+      globalThis.abrirEditorCrud = () => { abierta = true; };
+      try {
+        t.igual(typeof panelAbrirEditor(), 'string');
+        t.igual(abierta, typeof original === 'function');
+      } finally {
+        globalThis.abrirEditorCrud = original;
+      }
     });
   } finally {
     celdaRetardo.setValue(retardoOriginal);

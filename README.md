@@ -9,7 +9,9 @@
 
 Simulador interactivo de una CPU von Neumann de 8 bits construido en **Google Sheets + Google Apps Script**:
 ciclo de instrucción completo con **micro-palabra de control**, **buses con buffers tri-estado**,
-**memoria virtual** con Page Fault, **caché L1I / L1D / L2** y **teclado y LCD** mapeados en memoria.
+**memoria virtual** con Page Fault, **caché L1I / L1D / L2**, **teclado y LCD** mapeados en memoria,
+**editor de programas** (crear, editar, borrar y ejecutar) y un módulo de **computación cuántica** con Qiskit.
+Es el **Examen Final** de la materia y un regalo abierto a la comunidad: cualquiera puede copiar la hoja y usarla.
 
 - **Materia:** Arquitectura de Computadoras (SIS-131) · Universidad Católica Boliviana "San Pablo", Santa Cruz
 - **Docente:** Ing. Paulo César Loayza Carrasco
@@ -21,13 +23,20 @@ ciclo de instrucción completo con **micro-palabra de control**, **buses con buf
 
 > 🔗 **Simulador:** [Hacer una copia de la hoja de cálculo](https://docs.google.com/spreadsheets/d/13oXSHVaRQuWlUSj4PYN13QRjcHq-YjIuygGE0FeFRxw/copy) — el enlace termina en `/copy`: quien lo abre obtiene su propia copia con el script incluido.
 >
-> 📦 **Repositorio:** [https://github.com/Dieg0-andrade/Arquitectura-Computadoras-Parcial-2](https://github.com/Dieg0-andrade/Arquitectura-Computadoras-Parcial-2)
+> 🌐 **Portal web (ES / EN):** [https://dieg0-andrade.github.io/Arquitectura-de-Computadoras-Final/](https://dieg0-andrade.github.io/Arquitectura-de-Computadoras-Final/)
+>
+> 📦 **Repositorio:** [https://github.com/Dieg0-andrade/Arquitectura-de-Computadoras-Final](https://github.com/Dieg0-andrade/Arquitectura-de-Computadoras-Final)
+>
+> 📋 **Tablero Kanban:** [GitHub Projects](https://github.com/Dieg0-andrade/Arquitectura-de-Computadoras-Final/projects)
+>
+> ▶️ **Videos:** [16 cápsulas con subtítulos en español e inglés](#19-videos)
 >
 > 🎞️ **Presentacion:** [Ver diapositivas en Canva](https://canva.link/z34w6gvmg8b2gc3)
 ---
 
 ## Contenido
 
+0. [Inicio rápido](#0-inicio-rápido)
 1. [Descripción](#1-descripción)
 2. [Arquitectura](#2-arquitectura)
 3. [Mapa de memoria](#3-mapa-de-memoria)
@@ -45,6 +54,21 @@ ciclo de instrucción completo con **micro-palabra de control**, **buses con buf
 15. [Estructura del código](#15-estructura-del-código)
 16. [Decisiones de diseño](#16-decisiones-de-diseño)
 17. [Gestión del proyecto y contribuciones](#17-gestión-del-proyecto-y-contribuciones)
+18. [Computación cuántica](#18-computación-cuántica)
+19. [Videos](#19-videos)
+20. [Problemas frecuentes](#20-problemas-frecuentes)
+21. [Glosario](#21-glosario)
+
+---
+
+## 0. Inicio rápido
+
+1. Abre el enlace **Simulador** de arriba y toca **Hacer una copia**. La copia ya trae todo el código.
+2. En tu copia: *Archivo → Configuración → Configuración regional:* **Estados Unidos** (ver [problemas frecuentes](#20-problemas-frecuentes)).
+3. Menú **Simulador CPU → Preparar libro** y acepta los permisos (solo la primera vez).
+4. Recarga la página: el **Centro de Control** se abre solo a la derecha. Si no aparece: *Simulador CPU → ▶ Abrir Centro de Control*.
+5. En el Centro de Control elige **Bucle aritmetico AX-DX → ⤓ CARGAR → ▶ EJECUTAR**. Mira la hoja **CPU** (registros y tablero del sistema) y la hoja **Buses**; cuando termine, toca **✓ VERIFICAR**.
+
 
 ---
 
@@ -70,7 +94,11 @@ alto nivel ──compilador──▶ ensamblador ──ensamblador──▶ cód
 | Caché L1I 8 B, L1D 8 B, L2 32 B con Hit/Miss y contadores | Hoja **Cache_IO** ([sección 9](#9-caché-l1i--l1d--l2)) |
 | Teclado (cola de 8 B) y LCD 8x1 mapeados en memoria, `IN` / `OUT` | Hoja **Cache_IO** ([sección 10](#10-periféricos-de-es)) |
 | Ciclo Fetch → Decode → Execute → Store, paso a paso y continuo | `UnidadControl.gs`, `MicroOperaciones.gs` |
-| STEP / RUN / PAUSE / RESET | Controles de la hoja **CPU** (columna P), menú y panel lateral |
+| STEP / INSTRUCCIÓN / RUN / PAUSE / RESET y velocidad | **Centro de Control** (`Panel.html`, `CentroControl.gs`); también las casillas de la hoja CPU |
+| Todo el sistema en una sola vista | **Tablero del sistema** en la hoja CPU (`VistaTablero.gs`) |
+| Alertas de opcode inválido y de acceso fuera de rango | `AlertasCpu.gs` (IR, estado y celda de RAM en rojo) · `MMU.gs` |
+| Editor de programas: crear, editar, borrar y ejecutar | Ventana del editor (`EditorDialogo.html`, `Editor.gs`) · [sección 13](#13-programas) |
+| Computación cuántica: estado de Bell con Qiskit | Carpeta `cuantica/` · [sección 18](#18-computación-cuántica) |
 | Resaltado visual, log y leyenda de colores | `Resaltado.gs`, hoja **Log**, hojas **Inicio** y **CPU** |
 | Nombre y logo del equipo | Hoja **Inicio** y este README |
 
@@ -251,22 +279,89 @@ El **MDR es el puente**: es el único registro conectado a los dos buses de dato
 `MAR ← PC` en bits: `1001 0000 0000 0000 0000 0000 0000 00`. La hoja **Log** muestra la micro-palabra y sus bits
 en cada paso, y la hoja **Buses** la dibuja con los buffers en verde o gris.
 
+### Micro-palabra bit a bit
+
+Regla para leerla: **`En_` = pone su valor en el bus (su buffer CONDUCE)** y **`Ld_` = carga lo que hay en el bus**.
+Como máximo un `En_` vale 1 en cada paso.
+
+| Bit | Señal | Qué hace | Cuándo vale 1 |
+|---:|---|---|---|
+| 29 | `En_PC` | El PC conduce al bus interno | `MAR ← PC` (búsqueda y operando) |
+| 28 | `Ld_PC` | El PC carga el valor del bus | Salto tomado: `PC ← MDR` |
+| 27 | `Inc_PC` | PC + 1 con su propio incrementador (no usa el bus) | Después de leer cada byte del programa |
+| 26 | `Ld_MAR` | El MAR carga; su salida maneja el bus de direcciones | `MAR ← PC`, `MAR ← MDR` |
+| 25 | `Mem_R` | Línea **Read** del bus de control | Lectura de RAM o del teclado |
+| 24 | `Mem_W` | Línea **Write** del bus de control | `STORE`, `OUT` |
+| 23 | `Ld_MDR` | El MDR carga (del bus interno o del externo) | `MDR ← RAM`, `MDR ← r`, `MDR ← KBD` |
+| 22 | `En_MDR` | El MDR conduce (al interno, o al externo con `Mem_W`) | `IR ← MDR`, `r ← MDR`, `RAM ← MDR`, `LCD ← MDR` |
+| 21 | `En_RAM` | La memoria pone `RAM[MAR]` en el bus externo | Toda lectura de memoria |
+| 20 | `Ld_IR` | El IR carga el opcode | `IR ← MDR` |
+| 19 | `En_IR` | El IR conduce al bus interno | Reservada: ninguna instrucción la usa hoy |
+| 18 | `En_ALU` | El resultado de la ALU conduce al bus interno | `r ← RESULTADO` |
+| 17 | `Ld_REN1` | Carga la entrada A de la ALU | `REN1 ← r` |
+| 16 | `Ld_REN2` | Carga la entrada B de la ALU | `REN2 ← x` |
+| 15 | `Ld_FLAGS` | ZF, CF y SF toman el resultado de la ALU | El paso de la ALU |
+| 14 | `Ld_AX` | AX carga del bus | `AX ← …` |
+| 13 | `En_AX` | AX conduce al bus | `… ← AX` |
+| 12 | `Ld_BX` | BX carga del bus | `BX ← …` |
+| 11 | `En_BX` | BX conduce al bus | `… ← BX` |
+| 10 | `Ld_CX` | CX carga del bus | `CX ← …` |
+| 9 | `En_CX` | CX conduce al bus | `… ← CX` |
+| 8 | `Ld_DX` | DX carga del bus | `DX ← …` |
+| 7 | `En_DX` | DX conduce al bus | `… ← DX` |
+| 6 | `En_KBD` | El teclado entrega el byte más antiguo de su cola | `IN r, [KBD]`: `MDR ← KBD` |
+| 5 | `Ld_LCD` | El LCD carga el byte en su buffer | `OUT [LCD], r`: `LCD ← MDR` |
+| 4 | `IO` | El acceso va a E/S y no a la RAM | `IN`, `OUT` |
+| 3–0 | `ALU_op` | Operación de la ALU (4 bits) | `0000` ninguna · `0001` ADD · `0010` SUB · `0011` INC · `0100` DEC · `0101` CMP · `0110` AND · `0111` OR · `1000` XOR · `1001` NOT |
+
+### Una instrucción completa, micro-paso por micro-paso
+
+Programa: `x DB 7` (en `80h`) y `LOAD AX, [x]` en `00h`, que se ensambla como `14 80`. Son 11 micro-pasos; al terminar, `AX = 07h`.
+La tabla la generó el propio simulador (micro-palabra y estado de los buses de cada paso).
+
+| Paso | Fase | Micro-operación | Señales en 1 | Micro-palabra (30 bits) | Buses |
+|---:|---|---|---|---|---|
+| 1 | BÚSQUEDA | `MAR ← PC` | `En_PC Ld_MAR` | `1001 0000 0000 0000 0000 0000 0000 00` | Bus interno: PC → MAR · Conducen: PC |
+| 2 | BÚSQUEDA | `MDR ← RAM[MAR]` | `Mem_R Ld_MDR En_RAM` | `0000 1010 1000 0000 0000 0000 0000 00` | Bus externo: RAM → MDR · Direcciones: MAR → MEMORIA · Conducen: RAM, MAR |
+| 3 | BÚSQUEDA | `IR ← MDR` | `En_MDR Ld_IR` | `0000 0001 0100 0000 0000 0000 0000 00` | Bus interno: MDR → IR · Conducen: MDR |
+| 4 | BÚSQUEDA | `PC ← PC + 1` | `Inc_PC` | `0010 0000 0000 0000 0000 0000 0000 00` | Bus de datos en HIGH-Z · nadie conduce |
+| 5 | DECODIFICACIÓN | `Decodificar IR` | (ninguna) | `0000 0000 0000 0000 0000 0000 0000 00` | Bus de datos en HIGH-Z · nadie conduce |
+| 6 | DECODIFICACIÓN | `MAR ← PC` | `En_PC Ld_MAR` | `1001 0000 0000 0000 0000 0000 0000 00` | Bus interno: PC → MAR · Conducen: PC |
+| 7 | DECODIFICACIÓN | `MDR ← RAM[MAR]` | `Mem_R Ld_MDR En_RAM` | `0000 1010 1000 0000 0000 0000 0000 00` | Bus externo: RAM → MDR · Direcciones: MAR → MEMORIA · Conducen: RAM, MAR |
+| 8 | DECODIFICACIÓN | `PC ← PC + 1` | `Inc_PC` | `0010 0000 0000 0000 0000 0000 0000 00` | Bus de datos en HIGH-Z · nadie conduce |
+| 9 | EJECUCIÓN | `MAR ← MDR` | `Ld_MAR En_MDR` | `0001 0001 0000 0000 0000 0000 0000 00` | Bus interno: MDR → MAR · Conducen: MDR |
+| 10 | EJECUCIÓN | `MDR ← RAM[MAR]` | `Mem_R Ld_MDR En_RAM` | `0000 1010 1000 0000 0000 0000 0000 00` | Bus externo: RAM → MDR · Direcciones: MAR → MEMORIA · Conducen: RAM, MAR |
+| 11 | ALMACENAMIENTO | `AX ← MDR` | `En_MDR Ld_AX` | `0000 0001 0000 0001 0000 0000 0000 00` | Bus interno: MDR → AX · Conducen: MDR |
+
+- Los pasos **2, 7 y 10** son los tres accesos a memoria por MAR/MDR: buscar el opcode, buscar el operando y leer el dato. Ahí se ve el **cuello de botella de von Neumann**.
+- En los pasos **4, 5 y 8** ningún buffer conduce: el incremento del PC y la decodificación no usan el bus de datos.
+- El **MDR** aparece como puente: recibe del bus externo (pasos 2, 7 y 10) y entrega al interno (pasos 3, 9 y 11).
+
+### Cómo se ve en la hoja Buses
+
+- Bit `En_*` en 1 → **verde**: ese buffer conduce al bus. Cualquier otra señal en 1 → **ámbar**. Bit en 0 → gris con el texto apagado.
+- La fila con los nombres de las señales se ilumina con los mismos colores, y el encabezado del paso actual se pinta de ámbar.
+- Si la Unidad de Control encuentra un **opcode inválido**, se detiene y pinta en rojo el IR, el estado y la celda de RAM con ese byte ([sección 20](#20-problemas-frecuentes)).
+
+
 ---
 
 ## 7. Conjunto de instrucciones (ISA)
 
-- **100 instrucciones** de 1 o 2 bytes: 36 del Parcial 1 (AX, BX), 56 con **CX y DX** y 8 de **E/S**.
+- **101 instrucciones** de 1 o 2 bytes: 37 base (AX, BX y `NOP`), 56 con **CX y DX** y 8 de **E/S**. Cubren los 13 mnemónicos que pide el enunciado: `MOV`, `ADD`, `SUB`, `INC`, `DEC`, `CMP`, `JMP`, `JZ`, `JNZ`, `IN`, `OUT`, `HLT` y `NOP`.
+- **Formato:** byte 1 = opcode; byte 2 (solo en las de 2 bytes) = dato inmediato o dirección.
 - Opcodes: `0x` control · `1x` transferencia · `2x` aritmética · `3x` lógica · `4x` saltos · `5x` **E/S** ·
   `6x` INC/DEC y operaciones con inmediato de CX/DX · `7x`–`Ax` MOV/ADD/SUB/CMP entre registros (`base + 4·destino + origen`, con AX = 0, BX = 1, CX = 2, DX = 3).
 - Modos de direccionamiento: implícito, registro, inmediato (`inm`), directo (`[dir]`), absoluto (`dir`) y E/S.
 - La misma tabla está en la hoja **ISA** (se genera desde `ISA.gs`, que es la única fuente de verdad). Detalle de CX/DX: [`docs/isa-cx-dx.md`](docs/isa-cx-dx.md).
 
 <details>
-<summary><b>Tabla completa (100 instrucciones)</b></summary>
+<summary><b>Tabla completa (101 instrucciones)</b></summary>
 
 | Opcode | Mnemónico | Operandos | Bytes | Modo | Descripción |
 |---|---|---|---|---|---|
 | `00h` | HLT | — | 1 | implícito | Detiene el reloj del CPU |
+| `01h` | NOP | — | 1 | implícito | No hace nada: solo consume un ciclo de instrucción |
 | `10h` | MOV | AX, inm | 2 | inmediato | AX ← dato inmediato |
 | `11h` | MOV | BX, inm | 2 | inmediato | BX ← dato inmediato |
 | `12h` | MOV | AX, BX | 1 | registro | AX ← BX |
@@ -372,6 +467,8 @@ en cada paso, y la hoja **Buses** la dibuja con los buffers en verde o gris.
 
 ## 8. Memoria virtual
 
+<!-- Sección a cargo de Daniel Roca (issue #28): ampliar con mapas de memoria y ejemplos, en este archivo y en README_EN.md. -->
+
 > **Documentación técnica** (Daniel Roca): [Memoria virtual (ES)](docs/memoria-virtual.md) · [Virtual memory (EN)](docs/virtual-memory.md) · [Resultados de pruebas](docs/testing.md).
 
 - **512 B virtuales** (16 páginas de 32 B) sobre **256 B de RAM** (8 marcos de 32 B). La hoja **Swap** guarda las 16 páginas (es el "disco").
@@ -384,6 +481,8 @@ en cada paso, y la hoja **Buses** la dibuja con los buffers en verde o gris.
 ---
 
 ## 9. Caché L1I / L1D / L2
+
+<!-- Sección a cargo de Diego Andrade (issue #29): caché, E/S y editor CRUD con capturas, en este archivo y en README_EN.md. -->
 
 > **Documentación técnica** (Diego Andrade): [Caché, E/S y catálogo](docs/cache-io.md).
 
@@ -420,6 +519,8 @@ HLT
 ---
 
 ## 11. Ensamblador y compilador
+
+> El Examen Final ya no pide el compilador de alto nivel. Se conserva porque es parte del Parcial 1, pero la hoja **Compilador** queda oculta y sus opciones están en *Simulador CPU → Avanzado*.
 
 ```mermaid
 flowchart LR
@@ -496,69 +597,85 @@ nivel** de la instrucción en curso (sigue los saltos).
 ## 12. Manual de usuario
 
 ### Instalación
-1. En la raíz del repo: `node herramientas/construir.js` → genera `dist/SimuladorCompleto.gs` y `dist/Panel.html`.
+1. En la raíz del repo: `node herramientas/construir.js` → genera `dist/SimuladorCompleto.gs` y copia los `.html` (`Panel.html`, `EditorDialogo.html`).
 2. Crear una hoja de Google Sheets (región **Estados Unidos** en *Archivo → Configuración*) → **Extensiones → Apps Script**.
-3. Pegar `dist/SimuladorCompleto.gs`; para el panel lateral, crear un archivo HTML llamado **`Panel`** y pegar `dist/Panel.html`.
+3. Pegar `dist/SimuladorCompleto.gs`. Crear dos archivos HTML con el botón **+ → HTML**, llamados **`Panel`** y **`EditorDialogo`**, y pegar en cada uno su archivo de `dist/`.
 4. Recargar la hoja → menú **Simulador CPU → Preparar libro** → aceptar permisos.
 
 O, más fácil: abrir el **enlace de la hoja** de arriba (termina en `/copy`) y hacer una copia, que ya trae el script.
 
-### Uso con los controles de la hoja CPU
+### Centro de Control
 
-En la hoja **CPU**, columna **P**, cada control es una casilla: al marcarla se ejecuta la acción y la casilla se desmarca sola.
+Es el panel lateral desde el que se maneja todo el simulador. Se abre solo al abrir la hoja.
 
-| Control | Acción |
-|---|---|
-| ★ CARGAR DEMO | Escribe el demo de alto nivel en la hoja Código, lo compila y lo carga |
-| ⚙ COMPILAR (col. B) | Compila el programa de alto nivel de la hoja Código |
-| ⤓ ENSAMBLAR (col. E) | Ensambla el programa en ensamblador de la hoja Código |
-| ▶\| PASO | Ejecuta una micro-operación |
-| ⏭ INSTRUCCIÓN | Ejecuta la instrucción completa |
-| ▶ EJECUTAR | Ejecución continua, instrucción por instrucción, con el **Retardo (ms)** configurable |
-| ❚❚ PAUSA | Detiene EJECUTAR al terminar la instrucción actual (se puede continuar) |
-| ↺ REINICIAR | Registros, banderas, log, colores y buses en cero (la RAM se mantiene) |
+| Sección | Control | Qué hace |
+|---|---|---|
+| 1 · Programa | Selector + **⤓ CARGAR** | Carga uno de los 3 programas del catálogo o el de la hoja Código, en memoria virtual |
+| | **✎ EDITOR** | Abre el editor de programas (crear, editar, borrar y ejecutar) |
+| | Demos | Botones de un clic que cargan cada programa de demostración |
+| 2 · Ejecución | **▶\| PASO** | Una micro-operación |
+| | **⏭ INSTRUCCIÓN** | Las 4 fases de la instrucción actual |
+| | **▶ EJECUTAR** / **❚❚ PAUSA** | Corre hasta HLT; PAUSA la detiene al instante y EJECUTAR continúa desde ahí |
+| | **↺ REINICIAR** | Registros, banderas, log, colores, buses y tablero en cero (la RAM se mantiene) |
+| | Modo | EJECUTAR avanza por micro-paso o por instrucción |
+| | Velocidad | Pausa entre pasos, de 0 a 3000 ms (es la misma celda "Retardo" de la hoja CPU) |
+| 3 · Estado | Fases, registros, banderas | Fetch / Decode / Execute / Store resaltadas, PC, IR, MAR, MDR, AX–DX, ZF, CF, SF, micro-palabra y aviso de Page Fault |
+| 4 · Teclado y resultado | **⌨ ENVIAR** / **✓ VERIFICAR** | Pone un carácter en la cola del teclado · comprueba el resultado del programa del catálogo |
+| 5 · Ver detalle | **IR** | Salta a cualquier hoja (Buses, Cache_IO, TablaMarcos…) |
 
-Los mismos comandos están en el menú **Simulador CPU** y en el panel lateral (**Simulador CPU → Abrir panel de control**).
+EJECUTAR corre en el navegador: cada paso es una llamada corta al servidor, así nunca se llega al límite de 6 minutos de Apps Script.
+
+### Tablero del sistema (hoja CPU)
+
+Debajo de la CPU, el tablero resume en una sola vista lo que pasa en el paso actual, sin cambiar de hoja:
+micro-palabra (señales activas y 30 bits), buses, hits / misses / Hit Rate de L1I, L1D y L2, Page Faults y desalojos,
+texto del LCD y ocupación de la cola del teclado. Las alertas (por ejemplo, un opcode inválido) aparecen en rojo en su primera línea.
+
+### Casillas de la hoja CPU
+
+Siguen disponibles en la columna **P** de la hoja CPU (PASO, INSTRUCCIÓN, EJECUTAR, PAUSA, REINICIAR), con la misma velocidad que el Centro de Control.
+Al marcar una casilla se ejecuta la acción y la casilla se desmarca sola.
 
 ### Hojas del libro
 
 | Hoja | Qué muestra |
 |---|---|
-| **Inicio** | Portada: logo, equipo, guía de controles y leyenda de colores |
-| **CPU** | Registros, fase, micro-operación, últimas 10 micro-operaciones y controles |
+| **Inicio** | Portada: logo, equipo, docente, guía de controles y leyenda de colores |
+| **CPU** | Registros, fases, micro-operación, últimas 10 micro-operaciones, **tablero del sistema** y casillas de control |
 | **Buses** | Buffers tri-estado, buses interno / externo / direcciones / control y los 30 bits de la micro-palabra |
 | **RAM** | Memoria física en 8 marcos de 32 B + inspector |
-| **Código** | Programa en alto nivel (col. B) y en ensamblador (col. E), con la línea en ejecución resaltada |
-| **Compilador** | Tokens, AST, ensamblador generado, símbolos y código máquina |
+| **Código** | Programa en ensamblador (col. E) con la línea en ejecución resaltada |
 | **Log** | `[Paso NN]` · instrucción · fase · micro-operación · detalle · **micro-palabra** · **bits** |
-| **ISA** | Las 100 instrucciones |
+| **ISA** | Las 101 instrucciones |
 | **Cache_IO** | L1I, L1D, L2, contadores y Hit Rate, teclado y LCD |
 | **Swap** | Las 16 páginas virtuales de 32 B |
 | **TablaMarcos** | Tabla de páginas (P, PFN, Dirty, Ref), última traducción, FIFO / LRU y contadores de fallos |
-| **Programas** | Catálogo de los 3 programas: selección, carga y verificación del resultado |
+| **Programas** | Catálogo de los 3 programas y verificación del resultado |
+| Compilador *(oculta)* | Etapas del compilador de alto nivel del Parcial 1 |
+
+Las pestañas tienen color por tema: gris oscuro = CPU y buses, rojo = memoria, azul = caché y E/S, verde = programas, naranja = inicio.
 
 ### Leyenda de colores
-La misma leyenda está en la hoja **Inicio** y, compacta, en la hoja **CPU** debajo de los controles.
+Todos los colores salen de una sola guía de estilo (`ESTILO`, en `Configuracion.gs`). La leyenda está en la hoja **Inicio** y, compacta, en la hoja **CPU**.
 
 | Color | Significado |
 |---|---|
-| 🟨 Ámbar | Destino de la transferencia · componente que carga (`Ld_*`) · bit de la micro-palabra en 1 |
+| 🟨 Ámbar | Destino de la transferencia · componente que carga (`Ld_*`) · señal en 1 · paso actual |
 | 🟦 Celeste | Origen de la transferencia |
-| 🟩 Verde | Buffer tri-estado que **conduce** · bus activo |
-| ⬜ Gris | Buffer en **HIGH-Z** · bus o componente en reposo |
+| 🟩 Verde | Buffer tri-estado que **conduce** · bus activo · bit `En_*` en 1 |
+| ⬜ Gris | Buffer en **HIGH-Z** · bus o componente en reposo · bit en 0 |
 | 🟢 Verde claro | Hit de caché |
-| 🟥 Rojo claro | Miss de caché · Page Fault |
+| 🟥 Rojo claro | Miss de caché · Page Fault · **opcode inválido** |
 | Azul claro / verde menta | Segmento de código / de datos en la RAM |
 | Crema | Celda editable (entrada del usuario) |
 
 ### Menú Simulador CPU
 | Opción | Acción |
 |---|---|
+| ▶ Abrir Centro de Control | Abre el panel lateral |
 | Preparar libro | Construye (o reconstruye) todas las hojas |
-| Cargar programa demo / demo de alto nivel | Escribe el demo en la hoja Código y lo carga |
-| Compilar alto nivel y cargar · Ensamblar y cargar programa | Carga lo que esté escrito en la hoja Código |
-| Paso / Ejecutar instrucción / Ejecutar hasta HLT | Ejecución por micro-operación, por instrucción o completa |
-| Reiniciar CPU · Limpiar RAM | Vuelven el CPU o la RAM a cero |
+| Abrir catálogo de programas · Abrir editor de ensamblador | Van a las hojas Programas y Código |
+| Avanzado | Opciones del Parcial 1 y herramientas: ensamblar, paso a paso desde el menú, demos, compilador, limpiar RAM, tabla ISA |
 | Pruebas → Ejecutar todas | Corre todas las pruebas automáticas ([sección 14](#14-pruebas)) |
 
 ---
@@ -721,7 +838,7 @@ _f1:
 
 ## 14. Pruebas
 
-Menú **Simulador CPU → Pruebas → Ejecutar todas** → **273/273 aprobadas**, y **Pruebas → Integración final** → **12/12** (también en Node: `node herramientas/probar-local.js`). Se ejecutan por separado para que ninguna se acerque al límite de 6 minutos de Apps Script.
+Menú **Simulador CPU → Pruebas → Ejecutar todas** → **308/308 aprobadas**, y **Pruebas → Integración final (caché, E/S, catálogo)** → **12/12** (también en Node: `node herramientas/probar-local.js`). Si se acerca el límite de 6 minutos de Apps Script, "Ejecutar todas" se corta en partes y continúa donde quedó.
 
 | Suite | Pruebas | Qué cubre |
 |---|---|---|
@@ -730,20 +847,30 @@ Menú **Simulador CPU → Pruebas → Ejecutar todas** → **273/273 aprobadas**
 | Registros | 8 | lectura/escritura, validación, banderas, reinicio |
 | Registros CX y DX | 15 | MOV, LOAD, STORE, ADD, SUB, INC, DEC y CMP con CX y DX en el CPU completo |
 | ALU | 18 | operaciones aritméticas y lógicas y sus banderas |
-| ISA | 15 | opcodes únicos, 100 instrucciones, búsqueda, formato |
-| Micro-palabra | 23 | formato de 30 bits, `ALU_op`, regla de un solo emisor, micro-palabra de las 100 instrucciones |
+| ISA | 17 | opcodes únicos, 101 instrucciones, `NOP`, los 13 mnemónicos del enunciado |
+| Micro-palabra | 23 | formato de 30 bits, `ALU_op`, regla de un solo emisor |
 | Bus | 21 | buses interno/externo, CONDUCE/HIGH-Z, conexiones inválidas, transferencias |
-| Vista de buses | 10 | hoja Buses: colores de buffers, línea del bus, bits por micro-paso |
+| Vista de buses | 12 | hoja Buses: buffers, línea del bus, bits `En_*` en verde y otras señales en ámbar |
+| Estilo y tablero | 10 | guía de estilo `ESTILO`, tablero del sistema, alerta de opcode inválido |
+| Centro de Control | 7 | flujo completo desde el panel: cargar, paso, ejecutar hasta HLT, verificar, velocidad, teclado |
 | Identidad y controles | 11 | portada, leyenda, PASO / EJECUTAR / PAUSA / REINICIAR con todos los módulos |
 | Ensamblador | 16 | léxico, dos pasadas, variables, errores, carga |
 | Carga virtual | 9 | ensamblador y cargador en páginas virtuales (código 0–7, datos 8–14) |
-| Unidad de control | 18 | fases, operandos, saltos, HLT, micro-palabra emitida y validada en cada paso |
-| Simulación | 13 | log (con micro-palabra), panel, resaltado, controles |
-| Swap · Tabla de marcos · MMU | 6 · 7 · 7 | almacenamiento virtual, entradas P/PFN/Dirty/Ref, traducción |
-| Page Fault · Reemplazo FIFO/LRU · Visualización | 7 · 7 · 7 | carga desde swap y reintento, víctima, dirty write-back, colores y contadores |
-| Memoria virtual: verificación final | 6 | acceso disperso, desalojo con Dirty, FIFO vs LRU ([`docs/testing.md`](docs/testing.md)) |
+| Unidad de control | 20 | fases, operandos, saltos, HLT, `NOP`, opcode inválido, micro-palabra validada en cada paso |
+| Simulación | 13 | log con micro-palabra, panel, resaltado, controles |
+| Swap | 6 | almacenamiento virtual de 16 páginas |
+| Tabla de marcos | 9 | entradas P / PFN / Dirty / Ref |
+| MMU | 7 | traducción de direcciones virtuales |
+| Page Fault | 7 | carga desde el Swap y reintento de la micro-operación |
+| Reemplazo FIFO/LRU | 8 | víctima FIFO o LRU y dirty write-back |
+| Visualizacion Page Fault | 7 | colores y contadores de fallos |
+| Memoria virtual - verificacion final | 6 | acceso disperso, desalojo con Dirty, FIFO vs LRU ([`docs/testing.md`](docs/testing.md)) |
 | Casos borde | 11 | desbordamiento, negativos, ambas ramas de saltos, demos |
 | Compilador y traza | 11 | léxico, AST, generación de código, errores, traza |
+| Persistencia del editor | 6 | crear, leer, actualizar y borrar programas guardados |
+| Punta a punta 1 - Bucle aritmetico | 1 | programa 1 del catálogo de principio a fin hasta HLT |
+| Punta a punta 2 - Eco teclado y LCD | 1 | programa 2 del catálogo de principio a fin hasta HLT |
+| Punta a punta 3 - Memoria y cache | 1 | programa 3 del catálogo de principio a fin hasta HLT |
 
 **Integración final** (12): jerarquía de caché, integración con memoria, animación hit/miss, teclado FIFO, LCD, `IN`/`OUT`,
 editor, los **3 programas del catálogo hasta HLT** y que ningún paso use dos emisores en el bus.
@@ -755,7 +882,7 @@ editor, los **3 programas del catálogo hasta HLT** y que ningún paso use dos e
 ```
 src/
 ├── appsscript.json        manifiesto (motor V8)
-├── Configuracion.gs       hojas, mapa de memoria, colores
+├── Configuracion.gs       hojas, mapa de memoria y guía de estilo ESTILO
 ├── Identidad.gs           portada "Los Tigris", logo y leyenda de colores
 ├── Memoria.gs             RAM física: leer, escribir, volcar, cargar, limpiar
 ├── VistaRam.gs            RAM en 8 marcos de 32 B, segmentos, inspector
@@ -773,25 +900,33 @@ src/
 ├── ISA.gs                 tabla de instrucciones (única fuente de verdad)
 ├── MicroPalabra.gs        formato de la micro-palabra y reglas tri-estado
 ├── Bus.gs                 buses interno/externo, direcciones y control; buffers
-├── VistaBuses.gs          hoja Buses
+├── VistaBuses.gs          hoja Buses (bits En_* en verde, otras señales en ámbar)
+├── VistaTablero.gs        tablero del sistema en la hoja CPU
+├── AlertasCpu.gs          alerta visible de opcode inválido
 ├── EnsambladorLexico.gs   análisis léxico
 ├── Ensamblador.gs         ensamblador de dos pasadas
-├── Compilador.gs          compilador de alto nivel
+├── Compilador.gs          compilador de alto nivel (Parcial 1)
 ├── VistaCompilador.gs     etapas de compilación en la hoja
-├── Traza.gs               línea de ensamblador y de alto nivel en ejecución
+├── Traza.gs               línea de ensamblador en ejecución
 ├── MicroOperaciones.gs    micro-operaciones y micro-palabra de cada instrucción
 ├── UnidadControl.gs       ciclo de instrucción, una micro-operación por paso
 ├── LogMicroops.gs         hoja Log y panel de la hoja CPU
 ├── Resaltado.gs           colores de origen, destino y fase
-├── Simulacion.gs          fachada para los controles, el menú y el panel lateral
-├── Controles.gs           controles de la hoja CPU (PASO, EJECUTAR, PAUSA…)
-├── ProgramasDemo.gs       programas demostrativos
+├── Simulacion.gs          fachada para el Centro de Control, el menú y las casillas
+├── CentroControl.gs       funciones del servidor del Centro de Control
+├── Controles.gs           casillas de la hoja CPU
+├── ProgramasCatalogo.gs   catálogo de los 3 programas
+├── Editor.gs              guardado de programas (crear, leer, actualizar, borrar)
+├── EditorDialogo.gs       ventana del editor de programas
+├── ProgramasDemo.gs       programas demostrativos del Parcial 1
 ├── Libro.gs               construcción de las hojas y rangos con nombre
 ├── Principal.gs           menú y activadores
-├── Panel.html             panel lateral
+├── Panel.html             Centro de Control (panel lateral)
+├── EditorDialogo.html     ventana del editor CRUD
 └── pruebas/               pruebas automáticas
+cuantica/                  estado de Bell con Qiskit: bell_state.py, circuito.png, histograma.png
 herramientas/              construir.js (une src/ en dist/) · probar-local.js (pruebas en Node)
-docs/                      especificaciones: micro-palabra, buses, acceso a memoria, ISA CX/DX
+docs/                      especificaciones (micro-palabra, buses, memoria, caché, cuántica)
 assets/                    logo del equipo
 ```
 
@@ -825,7 +960,8 @@ atendidas por un activador `onEdit` instalable, y EJECUTAR se detiene antes del 
 - **Tablero Kanban** en GitHub Projects: Backlog → To Do → In Progress → In Review → Done. Cada tarjeta tiene *By · For · Reason · Details · Acceptance criteria*.
 - **Gitflow:** una rama por tarea `feature/<nombre>/<módulo>`, **Pull Request** con `Closes #N` y revisión de otro integrante antes del merge.
 - **Commits convencionales** en español: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`.
-- **Integración** conjunta al final de los días 3, 5 y 7: la hoja del equipo se actualiza con el `dist/` del último `main`.
+- **Integración** conjunta en puntos fijos del plan (en el Final: viernes 4/12 y domingo 6/12, cuando se congela `main`): la hoja del equipo se actualiza con el `dist/` del último `main`.
+- **Repositorio del Final:** se importó el del Parcial 2 **con todo su historial**, así se conservan los commits de cada integrante.
 
 | Integrante | Módulos | Secciones de este README |
 |---|---|---|
@@ -835,6 +971,76 @@ atendidas por un activador `onEdit` instalable, y EJECUTAR se detiene antes del 
 
 Cada integrante completa **su sección en los dos idiomas** (este archivo y [`README_EN.md`](README_EN.md)).
 
-## Computación cuántica
-- [Teoría de qubits, puertas cuánticas y preparación del estado de Bell](docs/cuantica.md#teoría)
-- [Cómo ejecutar el circuito del equipo con Qiskit](cuantica/README.md)
+## 18. Computación cuántica
+
+El módulo cuántico prepara el **estado de Bell** |Φ⁺⟩ = (|00⟩ + |11⟩)/√2 con una puerta **H** y una **CNOT**, lo mide 1024 veces en **AerSimulator** y obtiene 00 y 11 con alrededor de 50 % cada uno, y 01 y 10 con 0 %.
+
+- [Teoría: qubits, esfera de Bloch, puertas y estado de Bell](docs/cuantica.md#teoría)
+- [Hardware: transmones, iones atrapados, T₁ y T₂, criogenia y arquitectura híbrida CPU + QPU](docs/cuantica.md#hardware-cuántico)
+- [Código del circuito](cuantica/bell_state.py) · [Cómo ejecutarlo](cuantica/README.md)
+
+<p align="center">
+  <img src="cuantica/circuito.png" alt="Circuito del estado de Bell" width="420">
+  <img src="cuantica/histograma.png" alt="Histograma de 1024 mediciones" width="420">
+</p>
+
+---
+
+## 19. Videos
+
+16 cápsulas de 5 minutos como máximo, en 8 pares de **teoría + práctica**, con subtítulos en español e inglés.
+
+<!-- Los enlaces se completan al subir cada video al canal del equipo (issues #20 a #26, #31 y #42). -->
+
+| Par | Tema | Teórico | Práctico |
+|---|---|---|---|
+| 1 | Von Neumann, registros y ciclo de instrucción | *pendiente* | *pendiente* |
+| 2 | Buses, buffers tri-estado y micro-palabra | *pendiente* | *pendiente* |
+| 3 | Jerarquía de caché L1I / L1D / L2 | *pendiente* | *pendiente* |
+| 4 | Memoria virtual y Page Fault | *pendiente* | *pendiente* |
+| 5 | E/S mapeada: teclado y LCD | *pendiente* | *pendiente* |
+| 6 | ISA y editor CRUD | *pendiente* | *pendiente* |
+| 7 | Kanban y Gitflow | *pendiente* | *pendiente* |
+| 8 | Computación cuántica y Qiskit | *pendiente* | *pendiente* |
+
+---
+
+## 20. Problemas frecuentes
+
+| Problema | Causa y solución |
+|---|---|
+| Error con `REGEXMATCH` o fórmulas que no calculan | La hoja está en una región en español. *Archivo → Configuración → Configuración regional:* **Estados Unidos** y recarga. |
+| "No existe el rango con nombre…" | El libro no está construido o se borró una hoja. *Simulador CPU → Preparar libro*. |
+| El Centro de Control no se abre solo | El activador se crea al preparar el libro. Ábrelo con *Simulador CPU → ▶ Abrir Centro de Control* o vuelve a *Preparar libro*. |
+| Pide permisos | Es normal la primera vez: el script necesita editar la hoja y crear sus activadores. |
+| "Pruebas: parte terminada" | Apps Script corta cada ejecución a los 6 minutos. Vuelve a elegir *Pruebas → Ejecutar todas* y continúa donde quedó. |
+| La CPU se detiene con "Opcode inválido" | El byte en la dirección indicada no es una instrucción de la ISA. La celda de RAM, el IR y el estado quedan en rojo: corrige el programa y usa REINICIAR. |
+| Aparece "PAGE FAULT" | No es un error: la página no estaba en RAM. La MMU la trae del Swap y la micro-operación se repite (decisión D-7). |
+| El eco del programa 2 no muestra nada | La cola del teclado está vacía: escribe una letra en el Centro de Control (**⌨ ENVIAR**) antes de ejecutar. El LCD muestra los códigos ASCII 32–126. |
+| Arreglé código en Apps Script y se perdió | El código vive en `src/` del repositorio; Apps Script solo es para probar. Corrige en `src/`, ejecuta `node herramientas/construir.js` y vuelve a pegar. |
+
+---
+
+## 21. Glosario
+
+| Término | Significado |
+|---|---|
+| **Von Neumann** | Arquitectura en la que código y datos comparten una sola memoria y un solo camino hacia la CPU. |
+| **Micro-operación** | Paso elemental de una instrucción (por ejemplo, `MAR ← PC`); dura un ciclo de reloj. |
+| **Micro-palabra** | Vector de 30 bits que emite la Unidad de Control en cada micro-operación: dice qué señales están activas. |
+| **Buffer tri-estado** | Compuerta con salida 0, 1 o **alta impedancia (High-Z)**, que desconecta al componente del bus. |
+| **High-Z** | Estado de alta impedancia: el componente no maneja el bus. |
+| **Bus** | Conjunto de líneas compartidas: datos (interno y externo), direcciones y control. |
+| **MAR / MDR** | Registros de dirección y de dato de memoria: la única puerta de la CPU hacia la memoria. |
+| **Opcode** | Primer byte de una instrucción: identifica la operación. |
+| **Caché L1I / L1D / L2** | Memorias pequeñas y rápidas entre la CPU y la RAM, para instrucciones (L1I), datos (L1D) y ambas (L2). |
+| **Hit / Miss / Hit Rate** | Dato encontrado o no en la caché, y porcentaje de aciertos. |
+| **Página / marco** | Bloque de 32 B de la memoria virtual / de la RAM física. |
+| **MMU** | Unidad que traduce direcciones virtuales a físicas con la tabla de marcos. |
+| **Page Fault** | Acceso a una página que no está en RAM; se trae desde el Swap. |
+| **Dirty bit** | Indica que la página se modificó y hay que guardarla en el Swap antes de reemplazarla. |
+| **FIFO / LRU** | Políticas de reemplazo: la página más antigua / la menos usada recientemente. |
+| **E/S mapeada en memoria** | Los periféricos se usan leyendo y escribiendo direcciones de memoria reservadas. |
+| **Qubit** | Unidad de información cuántica: superposición α\|0⟩ + β\|1⟩. |
+| **Estado de Bell** | Estado entrelazado de dos qubits; al medirlos siempre coinciden. |
+| **Gitflow / Kanban** | Forma de trabajo con ramas por tarea y Pull Requests / tablero de tarjetas por estado. |
