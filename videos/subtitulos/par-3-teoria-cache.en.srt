@@ -1,0 +1,104 @@
+1
+00:00:02,160 --> 00:00:06,280
+Hi, I'm Diego Andrade from Los Tigris.
+In this video, I'll explain
+
+2
+00:00:06,280 --> 00:00:11,480
+how the cache works in our simulator.
+To see why it's useful,
+
+3
+00:00:11,480 --> 00:00:18,760
+imagine the CPU is running a loop.
+On each iteration, it needs to fetch
+
+4
+00:00:18,760 --> 00:00:25,480
+the same instructions again.
+The cache keeps a copy of those bytes
+
+5
+00:00:25,480 --> 00:00:31,280
+so the CPU can reuse them
+without accessing RAM every time,
+
+6
+00:00:31,280 --> 00:00:37,600
+because accessing RAM takes longer.
+Here we can see the different cache levels.
+
+7
+00:00:37,600 --> 00:00:45,200
+We have L1 and L2.
+This is L1I, and it holds 8 bytes.
+
+8
+00:00:45,200 --> 00:00:53,160
+L1I stores instructions at the first level.
+Here on the right is L1D,
+
+9
+00:00:53,160 --> 00:00:58,440
+which stores data. Each cache holds 8 bytes.
+For example, when the CPU fetches
+
+10
+00:00:58,440 --> 00:01:05,000
+a LOAD instruction, it first looks up
+the instruction bytes in L1I. Then,
+
+11
+00:01:05,000 --> 00:01:13,760
+when it executes LOAD, it needs a value
+from memory and looks for that data in L1D.
+
+12
+00:01:13,760 --> 00:01:20,800
+What happens when the CPU looks for a byte?
+If it finds the byte in L1,
+
+13
+00:01:20,800 --> 00:01:28,520
+that's a hit. If the byte is missing,
+that's an L1 miss, so the CPU checks
+
+14
+00:01:28,520 --> 00:01:34,120
+the second level, shown here.
+L2 holds 32 bytes and stores both
+
+15
+00:01:34,120 --> 00:01:39,400
+instructions and data.
+That's why we call it a shared cache.
+
+16
+00:01:39,400 --> 00:01:45,080
+If the block we need is in L2,
+we retrieve it and bring it into L1.
+
+17
+00:01:45,080 --> 00:01:53,960
+If it's also missing from L2,
+that's an L2 miss, so the CPU accesses RAM.
+
+18
+00:01:53,960 --> 00:02:00,240
+Here are the hit and miss statistics.
+This table summarizes
+
+19
+00:02:00,240 --> 00:02:06,840
+what happened in L1I, L1D, and L2.
+The first counter shows the hits
+
+20
+00:02:06,840 --> 00:02:16,720
+and the second shows the misses. The hit rate
+is the percentage of accesses that were hits.
+
+21
+00:02:17,600 --> 00:02:26,280
+Four hits and one miss make five accesses.
+That's an 80% hit rate. Thanks for watching.

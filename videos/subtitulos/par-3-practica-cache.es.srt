@@ -1,0 +1,124 @@
+1
+00:00:00,800 --> 00:00:05,900
+Soy Diego Andrade, del grupo Los Tigris.
+En este video vamos a ver
+
+2
+00:00:05,900 --> 00:00:13,300
+qué pasa en la caché
+cuando la CPU ejecuta un bucle.
+
+3
+00:00:13,300 --> 00:00:21,500
+Primero, desde el Centro de Control,
+cargamos la demo «Ciclo/Bucle».
+
+4
+00:00:39,100 --> 00:00:47,200
+Ahí vemos que ya cargó.
+Lo que va a hacer este bucle es
+
+5
+00:00:47,200 --> 00:00:54,100
+sumar cuatro tres veces
+hasta que AX llegue a 12.
+
+6
+00:00:54,100 --> 00:01:01,700
+Vamos a avanzar por micropasos
+para ver cómo funciona.
+
+7
+00:01:05,200 --> 00:01:12,100
+Ahí avanzamos un paso y luego el siguiente.
+Ahora vemos el primer
+
+8
+00:01:12,100 --> 00:01:22,200
+miss. Aparece acá abajo,
+en la fila de L1I.
+
+9
+00:01:22,200 --> 00:01:30,200
+La CPU buscó la primera instrucción en L1I.
+Como no la encontró, consultó L2.
+
+10
+00:01:30,200 --> 00:01:37,900
+Tampoco la encontró en L2.
+Por eso acá también aparece un miss.
+
+11
+00:01:37,900 --> 00:01:44,200
+Hubo que traer el bloque completo desde la RAM.
+Es el bloque que vemos acá.
+
+12
+00:01:44,200 --> 00:01:53,300
+Después, la caché de instrucciones L1I
+recibió de L2 el bloque que necesitaba.
+
+13
+00:01:53,300 --> 00:02:00,393
+El hit rate está en 0 %
+porque todavía no tuvimos ningún acierto.
+
+14
+00:02:00,393 --> 00:02:06,593
+Vamos a avanzar paso a paso hasta ver un hit
+y observar cómo cambia el porcentaje.
+
+15
+00:02:21,393 --> 00:02:30,693
+Acá vemos que hubo un hit.
+Ahora el hit rate de L1I es del 50 %.
+
+16
+00:02:30,693 --> 00:02:38,993
+Un acierto y un fallo suman dos accesos.
+Por eso el porcentaje pasó de 0 % a 50 %.
+
+17
+00:02:39,693 --> 00:02:45,893
+Ahora voy a ejecutar el resto del bucle
+hasta que AX llegue a 12.
+
+18
+00:02:45,893 --> 00:02:49,993
+Para ir más rápido, reduzco la pausa
+entre micropasos y avanzo por instrucción.
+
+19
+00:03:08,193 --> 00:03:16,293
+Acá vemos que el programa
+ya terminó de ejecutar el bucle.
+
+20
+00:03:16,293 --> 00:03:23,993
+AX terminó en 0Ch.
+En decimal, ese valor es 12.
+
+21
+00:03:23,993 --> 00:03:31,693
+Ese es el resultado esperado.
+Vamos a verificarlo desde el panel.
+
+22
+00:03:31,693 --> 00:03:41,193
+La verificación dio PASS. AX terminó en 12.
+Hubo cero fallos de página y cero misses en L1D.
+
+23
+00:03:41,193 --> 00:03:48,493
+L2 tuvo un miss. Acá vemos que L1I
+terminó con un hit rate del 70 %:
+
+24
+00:03:48,493 --> 00:03:58,893
+seis misses y catorce hits.
+L1D registró cero hits y cero misses.
+
+25
+00:03:58,893 --> 00:04:08,194
+L2 tuvo cinco hits y un miss:
+un hit rate del 83,3 %. Muchas gracias.
