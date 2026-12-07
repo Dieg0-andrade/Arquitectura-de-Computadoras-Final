@@ -1,0 +1,124 @@
+1
+00:00:00,800 --> 00:00:05,900
+I'm Diego Andrade from Los Tigris.
+In this video, we'll see
+
+2
+00:00:05,900 --> 00:00:13,300
+what happens in the cache
+when the CPU runs a loop.
+
+3
+00:00:13,300 --> 00:00:21,500
+First, we open the Control Center
+and load the “Ciclo/Bucle” demo.
+
+4
+00:00:39,100 --> 00:00:47,200
+The demo has loaded.
+Here's what the loop does.
+
+5
+00:00:47,200 --> 00:00:54,100
+It adds four three times
+until AX reaches 12.
+
+6
+00:00:54,100 --> 00:01:01,700
+We'll advance one micro-operation at a time
+to see how it works.
+
+7
+00:01:05,200 --> 00:01:12,100
+We take one step, then the next.
+Now we can see our first
+
+8
+00:01:12,100 --> 00:01:22,200
+cache miss. It appears down here
+in the L1I row.
+
+9
+00:01:22,200 --> 00:01:30,200
+The CPU looked for the first instruction
+in L1I. It missed, so it checked L2.
+
+10
+00:01:30,200 --> 00:01:37,900
+The instruction wasn't in L2 either.
+That's why we see a miss here as well.
+
+11
+00:01:37,900 --> 00:01:44,200
+The entire block had to be fetched from RAM.
+That's the block we see here.
+
+12
+00:01:44,200 --> 00:01:53,300
+L1I, the instruction cache,
+then received the block it needed from L2.
+
+13
+00:01:53,300 --> 00:02:00,393
+The hit rate is 0%
+because we haven't had a hit yet.
+
+14
+00:02:00,393 --> 00:02:06,593
+Let's keep stepping until we see a hit
+and watch how the hit rate changes.
+
+15
+00:02:21,393 --> 00:02:30,693
+There's our first hit.
+The L1I hit rate is now 50%.
+
+16
+00:02:30,693 --> 00:02:38,993
+One hit and one miss make two accesses.
+That's why the rate went from 0% to 50%.
+
+17
+00:02:39,693 --> 00:02:45,893
+I'll run the rest of the loop
+until AX reaches 12.
+
+18
+00:02:45,893 --> 00:02:49,993
+To speed it up, I'll shorten the delay
+and advance one instruction at a time.
+
+19
+00:03:08,193 --> 00:03:16,293
+We can see that the program
+has finished running the loop.
+
+20
+00:03:16,293 --> 00:03:23,993
+AX ended at 0Ch.
+That's 12 in decimal.
+
+21
+00:03:23,993 --> 00:03:31,693
+That's the expected result.
+Let's verify it from the panel.
+
+22
+00:03:31,693 --> 00:03:41,193
+The check passed. AX ended at 12.
+There were no page faults or L1D misses.
+
+23
+00:03:41,193 --> 00:03:48,493
+L2 had one miss. Here we can see
+that L1I finished with a 70% hit rate:
+
+24
+00:03:48,493 --> 00:03:58,893
+six misses and fourteen hits.
+L1D recorded zero hits and zero misses.
+
+25
+00:03:58,893 --> 00:04:08,194
+L2 had five hits and one miss.
+That's an 83.3% hit rate. Thank you.

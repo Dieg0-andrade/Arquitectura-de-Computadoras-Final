@@ -1,0 +1,104 @@
+1
+00:00:02,160 --> 00:00:06,280
+Hola, soy Diego Andrade, de Los Tigris.
+En este video voy a explicar
+
+2
+00:00:06,280 --> 00:00:11,480
+cómo funciona la caché de nuestro simulador.
+Para entender para qué sirve,
+
+3
+00:00:11,480 --> 00:00:18,760
+imaginemos que la CPU ejecuta un bucle.
+En cada vuelta necesita volver a consultar
+
+4
+00:00:18,760 --> 00:00:25,480
+las mismas instrucciones.
+La caché guarda una copia de esos bytes
+
+5
+00:00:25,480 --> 00:00:31,280
+para que la CPU pueda reutilizarlos
+sin consultar la RAM todo el tiempo,
+
+6
+00:00:31,280 --> 00:00:37,600
+porque acceder a la RAM lleva más tiempo.
+Acá vemos los distintos niveles de caché.
+
+7
+00:00:37,600 --> 00:00:45,200
+Tenemos L1 y L2.
+Esta de acá es L1I y tiene 8 bytes.
+
+8
+00:00:45,200 --> 00:00:53,160
+L1I guarda las instrucciones en el primer nivel.
+Acá a la derecha tenemos L1D,
+
+9
+00:00:53,160 --> 00:00:58,440
+que guarda los datos. Cada una tiene 8 bytes.
+Por ejemplo, cuando la CPU busca
+
+10
+00:00:58,440 --> 00:01:05,000
+la instrucción LOAD, primero busca sus bytes
+en L1I. Después, al ejecutar la instrucción,
+
+11
+00:01:05,000 --> 00:01:13,760
+necesita leer el valor guardado en memoria
+y busca ese dato en L1D.
+
+12
+00:01:13,760 --> 00:01:20,800
+¿Qué pasa cuando la CPU busca un byte concreto?
+Si lo encuentra en L1, tenemos un acierto,
+
+13
+00:01:20,800 --> 00:01:28,520
+que se llama hit. Si el byte falta,
+tenemos un miss en L1 y se consulta
+
+14
+00:01:28,520 --> 00:01:34,120
+el segundo nivel, que vemos acá.
+L2 tiene 32 bytes y sirve tanto
+
+15
+00:01:34,120 --> 00:01:39,400
+para instrucciones como para datos.
+Es una caché compartida.
+
+16
+00:01:39,400 --> 00:01:45,080
+Si el bloque que buscamos está en L2,
+lo recuperamos de ahí y lo llevamos a L1.
+
+17
+00:01:45,080 --> 00:01:53,960
+Si también falta en L2, tenemos un miss
+en ese nivel y consultamos la RAM.
+
+18
+00:01:53,960 --> 00:02:00,240
+Acá vemos las estadísticas de hits y misses.
+Esta tabla resume
+
+19
+00:02:00,240 --> 00:02:06,840
+lo que pasó en L1I, L1D y L2.
+El primer contador muestra los aciertos
+
+20
+00:02:06,840 --> 00:02:16,720
+y el segundo, los fallos. El hit rate indica
+el porcentaje de aciertos. Por ejemplo, 4 hits
+
+21
+00:02:17,600 --> 00:02:26,280
+y 1 miss son 5 accesos en total.
+Eso da un hit rate del 80 %. Gracias.
