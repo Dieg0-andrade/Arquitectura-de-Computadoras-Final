@@ -1044,3 +1044,14 @@ El módulo cuántico prepara el **estado de Bell** |Φ⁺⟩ = (|00⟩ + |11⟩)
 | **Qubit** | Unidad de información cuántica: superposición α\|0⟩ + β\|1⟩. |
 | **Estado de Bell** | Estado entrelazado de dos qubits; al medirlos siempre coinciden. |
 | **Gitflow / Kanban** | Forma de trabajo con ramas por tarea y Pull Requests / tablero de tarjetas por estado. |
+
+
+## Guía práctica de caché, teclado, LCD y editor
+
+L1I y L1D tienen una línea de 8 bytes cada una. L2 comparte 32 bytes entre instrucciones y datos. La etiqueta identifica la dirección física inicial de la línea. Con la caché vacía, buscar una instrucción en `00h` produce un miss en L1I y L2. Buscar después en `01h` produce un hit en L1I. Las escrituras usan write-through para actualizar la RAM y las copias en caché.
+
+El teclado ocupa `1F0h–1F7h` y el LCD ocupa `1F8h–1FFh`. En **Demo E/S**, `IN AX, [KBD]` lee la primera letra de la cola y `OUT [LCD], AX` la muestra en el LCD.
+
+Para crear un programa, abrí **Centro de Control → Editor → Nuevo**, escribí el código y tocá **Guardar → Ensamblar y ejecutar**. Cuando se cierre el editor, tocá **Ejecutar**.
+
+[Ver el manual en español con capturas y ejemplos](docs/cache-io.md#guía-práctica-en-español)

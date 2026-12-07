@@ -1043,3 +1043,13 @@ The quantum module prepares the **Bell state** |Φ⁺⟩ = (|00⟩ + |11⟩)/√
 | **Qubit** | Unit of quantum information: superposition α\|0⟩ + β\|1⟩. |
 | **Bell state** | Entangled state of two qubits; when measured they always agree. |
 | **Gitflow / Kanban** | Way of working with one branch per task and pull requests / a board of cards by status. |
+
+## Hands-on guide to the cache, keyboard, LCD and editor
+
+L1I and L1D each hold one 8-byte line. L2 shares 32 bytes between instructions and data. The tag identifies the starting physical address of a line. With an empty cache, fetching an instruction at `00h` causes a miss in L1I and L2. Fetching `01h` next hits in L1I. Writes use write-through to update RAM and any cached copies.
+
+The keyboard occupies `1F0h–1F7h` and the LCD occupies `1F8h–1FFh`. In **Demo E/S**, `IN AX, [KBD]` reads the first character in the queue and `OUT [LCD], AX` displays it on the LCD.
+
+To create a program, open **Centro de Control → Editor → Nuevo**, enter the code and click **Guardar → Ensamblar y ejecutar**. When the editor closes, click **Ejecutar**.
+
+[Read the English manual with screenshots and examples](docs/cache-io.md#hands-on-guide-in-english)
