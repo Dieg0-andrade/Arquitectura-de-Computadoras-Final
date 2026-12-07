@@ -1,0 +1,103 @@
+1
+00:00:01,000 --> 00:00:07,080
+Buen día. Soy Diego Andrade, de Los Tigris.
+En este video voy a mostrarles
+
+2
+00:00:07,080 --> 00:00:17,720
+cómo funcionan dos periféricos del simulador:
+el teclado y la pantalla LCD.
+
+3
+00:00:17,720 --> 00:00:25,520
+Primero, ¿qué es una cola FIFO?
+FIFO significa «first in, first out».
+
+4
+00:00:25,520 --> 00:00:31,040
+El primero que entra es el primero que sale.
+Cuando escribimos una letra acá,
+
+5
+00:00:31,040 --> 00:00:36,760
+en el campo de entrada del teclado,
+el teclado guarda su código
+
+6
+00:00:36,760 --> 00:00:45,120
+en esta cola de 8 bytes, en la sección Keyboard.
+Por ejemplo, si escribo la A
+
+7
+00:00:45,120 --> 00:00:51,840
+y después la B, la A sale primero de la cola
+y es la primera que se muestra en el LCD.
+
+8
+00:00:51,840 --> 00:01:00,920
+Acá abajo vemos los 8 bytes de la cola circular
+del teclado, con las marcas C y T.
+
+9
+00:01:00,920 --> 00:01:06,600
+C marca la cabeza de la cola y T indica
+dónde se insertará la siguiente letra.
+
+10
+00:01:07,560 --> 00:01:16,160
+Ahora veamos la pestaña RAM.
+
+11
+00:01:16,160 --> 00:01:23,560
+Cada periférico tiene direcciones asignadas.
+Empecemos por el teclado.
+
+12
+00:01:23,560 --> 00:01:32,800
+Las primeras ocho posiciones de esta fila,
+de F0 a F7, corresponden al teclado.
+
+13
+00:01:32,800 --> 00:01:43,360
+Las ocho siguientes, de F8 a FF,
+corresponden a la pantalla LCD.
+
+14
+00:01:43,360 --> 00:01:50,080
+Acá, en Cache_IO, voy a explicar
+cómo funcionan IN y OUT.
+
+15
+00:01:50,080 --> 00:01:57,200
+Para leer el código de la letra,
+usamos IN AX, [KBD].
+
+16
+00:01:57,200 --> 00:02:05,680
+El código se muestra en hexadecimal.
+IN saca el primer carácter de la cola
+
+17
+00:02:05,680 --> 00:02:14,440
+y guarda su código en el registro AX.
+Después usamos OUT [LCD], AX.
+
+18
+00:02:14,440 --> 00:02:22,000
+OUT copia el código que está en AX
+a la primera posición del LCD.
+
+19
+00:02:22,000 --> 00:02:29,240
+El LCD tiene ocho posiciones de un byte.
+Por ejemplo, si recibe el valor hexadecimal 41,
+
+20
+00:02:29,240 --> 00:02:37,200
+muestra la letra A.
+Eso sería todo. Muchas gracias.
+
+21
+00:02:37,200 --> 00:02:46,960
+En el video práctico voy a probar el teclado
+con las dos letras. Gracias.
