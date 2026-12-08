@@ -495,7 +495,7 @@ La tabla la generó el propio simulador (micro-palabra y estado de los buses de 
 
 **FIFO/LRU y Dirty:** con VPN 0–6 ocupando los siete marcos, releer VPN 0 antes de solicitar VPN 8 expulsa VPN 0 en **FIFO** pero VPN 1 en **LRU**. Una víctima Dirty guarda sus 32 bytes en Swap; una página limpia no requiere ese respaldo.
 
-**Reproducibilidad y pruebas:** el ejemplo de ensamblador, las capturas necesarias y el procedimiento paso a paso aparecen en [la guía técnica](docs/memoria-virtual.md#12-reproducción-visual-en-google-sheets-evidencia-de-un-page-fault-real). En la copia de Google Sheets se observó **6/6 aprobadas** en **Simulador CPU → Pruebas → Memoria virtual final**. Los PNG originales de capturas aún deben adjuntarse al repositorio.
+**Reproducibilidad y pruebas:** el ejemplo de ensamblador, las capturas necesarias y el procedimiento paso a paso aparecen en [la guía técnica](docs/memoria-virtual.md#12-reproducción-visual-en-google-sheets-evidencia-de-un-page-fault-real). En la copia de Google Sheets se observó **6/6 aprobadas** en **Simulador CPU → Pruebas → Memoria virtual final**. Las **tres capturas reales en PNG**, recortadas y con contraste mejorado, están disponibles en [estado inicial](docs/imagenes/estado-inicial.png), [Page Fault de VPN 9](docs/imagenes/page-fault-vpn9.png) y [reporte 6/6](docs/imagenes/pruebas-6-de-6.png); también están integradas en la guía técnica.
 
 ---
 
