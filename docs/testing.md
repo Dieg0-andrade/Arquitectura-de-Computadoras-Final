@@ -46,3 +46,24 @@ Se deben conservar las pruebas previas de `PruebasSwap.gs`, `PruebasTablaMarcos.
 La ejecución en Google Apps Script confirmó los casos VM-01 a VM-06, incluyendo accesos dispersos, políticas FIFO/LRU, escritura de páginas Dirty a Swap, conservación de páginas limpias y la página de E/S reservada. La regresión completa en Node.js sigue pendiente de registrar; no se considera validada hasta obtener una ejecución con todas las pruebas aprobadas. / The Google Apps Script execution confirmed test cases VM-01 through VM-06, covering scattered accesses, FIFO/LRU policies, dirty-page write-back to Swap, clean-page handling, and the reserved I/O page. The full Node.js regression remains to be recorded and is not claimed as validated until all tests pass.
 
 Documentación: [Español](memoria-virtual.md) · [English](virtual-memory.md)
+
+---
+
+## 6. Evidencia adicional — 2026-12-08 / Additional evidence — 2026-12-08
+
+**Contexto / Context:** ejecución manual en una copia de Google Sheets con el programa `MOV AX, 05h` → `STORE [20h], AX` → `LOAD BX, [20h]` → `HLT`, cargado mediante **Simulador CPU → Avanzado → Ensamblar en memoria virtual** y ejecutado hasta HLT. / Manual run in a Google Sheets copy using the same four-instruction program, assembled in virtual mode and executed until HLT.
+
+| Verificación / Check | Resultado observado / Observed result |
+|---|---|
+| Cargador / Loader | `Programa cargado en memoria virtual y Swap` |
+| Acceso virtual / Virtual address | `120h` = VPN 9, desplazamiento/offset `00h` |
+| Tabla de páginas / Page table | VPN 9: `P=1, PFN=1, Dirty=1, Ref=1` |
+| Panel de fallo / Fault panel | `PAGE FAULT: VPN 9`; `Marco asignado: PFN 1`; `Víctima: Ninguna` |
+| Estadísticas / Statistics | **1 Page Fault**, **0 desalojos / evictions**, último marco / last frame **PFN 1** |
+| Suite Apps Script / Apps Script suite | **6/6 aprobadas / passed** (`Memoria virtual final`) |
+| Regresión Node.js / Node.js regression | **No ejecutada en esta sesión / Not run in this session** |
+
+Las capturas reales de la tabla después de la ejecución y del diálogo de pruebas 6/6 se observaron durante la sesión de validación. **Sus PNG todavía no forman parte del repositorio**; la tarea documental #28 conserva ese pendiente. El archivo SVG de la documentación es un esquema construido a partir de los rangos de memoria, no una captura del simulador. / The actual post-execution page-table screenshot and the 6/6 test dialog were observed during validation. **The original PNG files have not yet been committed to the repository**; this remains an outstanding item in documentation issue #28. The SVG is an explanatory schematic rather than a simulator screenshot.
+
+Reproducción paso a paso / Step-by-step reproduction: [Español](memoria-virtual.md#12-reproducción-visual-en-google-sheets-evidencia-de-un-page-fault-real) · [English](virtual-memory.md#12-reproduce-and-record-a-real-page-fault-in-google-sheets).
+

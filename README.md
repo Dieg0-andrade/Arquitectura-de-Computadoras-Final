@@ -467,7 +467,7 @@ La tabla la generó el propio simulador (micro-palabra y estado de los buses de 
 
 ## 8. Memoria virtual
 
-<!-- Sección a cargo de Daniel Roca (issue #28): ampliar con mapas de memoria y ejemplos, en este archivo y en README_EN.md. -->
+<!-- Issue #28: mapas y ejemplos ampliados en ambos README y en docs/memoria-virtual.md / docs/virtual-memory.md. -->
 
 > **Documentación técnica** (Daniel Roca): [Memoria virtual (ES)](docs/memoria-virtual.md) · [Virtual memory (EN)](docs/virtual-memory.md) · [Resultados de pruebas](docs/testing.md).
 
@@ -477,6 +477,25 @@ La tabla la generó el propio simulador (micro-palabra y estado de los buses de 
 - **Page Fault:** si `P = 0`, la entrada se resalta en rojo, se busca un marco libre (o una víctima), se copian 32 B desde el Swap, se pone `P = 1` y se **repite la micro-operación** (decisión D-7).
 - **Reemplazo FIFO o LRU** (seleccionable en la hoja TablaMarcos). Si la víctima tiene `Dirty = 1`, se escribe en el Swap antes de reemplazarla, y se invalida su caché. La página 15 (E/S) nunca se desaloja.
 - **Contadores** de fallos y desalojos.
+
+
+![Mapa de 16 páginas virtuales y 8 marcos físicos](docs/imagenes/mapa-memoria-virtual-es.svg)
+
+**Mapa y campos explicados:** el espacio virtual tiene **16 páginas × 32 B = 512 B** y la RAM **8 marcos × 32 B = 256 B**. Las páginas VPN 0–7 corresponden al código, VPN 8–14 a datos y VPN 15 a E/S. Los marcos PFN 0–6 son reemplazables; **VPN 15 permanece fijada a PFN 7** (E/S). Una dirección virtual consta de **VPN de 4 bits + offset de 5 bits**; la física, de **PFN de 3 bits + offset de 5 bits**.
+
+| Campo | Interpretación |
+|---|---|
+| VPN | Número de página virtual (0–15) |
+| Present (P) | 1: cargada; 0: ausente, ocasiona un Page Fault al acceder |
+| PFN | Marco físico asignado (0–7) o vacío si P=0 |
+| Dirty | 1: modificada; se escribe a Swap si es desalojada |
+| Ref | 1: referenciada por lectura/escritura; LRU usa historial temporal |
+
+**Traducción calculada:** si VPN 8 está en PFN 1, `103h` → VPN 8, offset 03h → **`023h`**. En el ejercicio real, `STORE [20h], AX` accedió a la dirección virtual `120h` (VPN 9), provocó **1 Page Fault** y asignó **PFN 1**, con **Dirty=1, Ref=1 y 0 desalojos**.
+
+**FIFO/LRU y Dirty:** con VPN 0–6 ocupando los siete marcos, releer VPN 0 antes de solicitar VPN 8 expulsa VPN 0 en **FIFO** pero VPN 1 en **LRU**. Una víctima Dirty guarda sus 32 bytes en Swap; una página limpia no requiere ese respaldo.
+
+**Reproducibilidad y pruebas:** el ejemplo de ensamblador, las capturas necesarias y el procedimiento paso a paso aparecen en [la guía técnica](docs/memoria-virtual.md#12-reproducción-visual-en-google-sheets-evidencia-de-un-page-fault-real). En la copia de Google Sheets se observó **6/6 aprobadas** en **Simulador CPU → Pruebas → Memoria virtual final**. Los PNG originales de capturas aún deben adjuntarse al repositorio.
 
 ---
 

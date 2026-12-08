@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="813" viewBox="0 0 1120 813" role="img" aria-label="Virtual and physical memory map">
+<rect width="1120" height="813" rx="16" fill="#ffffff"/><rect x="0" y="0" width="1120" height="74" fill="#142c46"/>
+<text x="40" y="33" font-family="Arial, sans-serif" font-weight="700" fill="#ffffff" font-size="23">CPU SIMULATOR · MEMORY MAP</text>
+<text x="40" y="56" font-family="Arial, sans-serif" fill="#d6e6f8" font-size="15">16 virtual pages × 32 B = 512 B   |   8 physical frames × 32 B = 256 B</text>
+<text x="40" y="106" font-family="Arial" font-size="18" fill="#142c46" font-weight="700">VIRTUAL · 9 bits (VPN: 4 + offset: 5)</text>
+<text x="630" y="106" font-family="Arial" font-size="18" fill="#142c46" font-weight="700">PHYSICAL RAM · 8 bits (PFN: 3 + offset: 5)</text>
+<rect x="40" y="119.0" width="455" height="28.4" rx="4" fill="#e9f1fa" stroke="#a4bed6"/>
+<text x="55" y="139.0" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 00</text>
+<text x="185" y="139.0" font-size="14" font-family="monospace" fill="#243748">000h–01Fh</text>
+<text x="420" y="139.0" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">code</text>
+<rect x="40" y="150.5" width="455" height="28.4" rx="4" fill="#e9f1fa" stroke="#a4bed6"/>
+<text x="55" y="170.5" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 01</text>
+<text x="185" y="170.5" font-size="14" font-family="monospace" fill="#243748">020h–03Fh</text>
+<text x="420" y="170.5" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">code</text>
+<rect x="40" y="182.0" width="455" height="28.4" rx="4" fill="#e9f1fa" stroke="#a4bed6"/>
+<text x="55" y="202.0" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 02</text>
+<text x="185" y="202.0" font-size="14" font-family="monospace" fill="#243748">040h–05Fh</text>
+<text x="420" y="202.0" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">code</text>
+<rect x="40" y="213.5" width="455" height="28.4" rx="4" fill="#e9f1fa" stroke="#a4bed6"/>
+<text x="55" y="233.5" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 03</text>
+<text x="185" y="233.5" font-size="14" font-family="monospace" fill="#243748">060h–07Fh</text>
+<text x="420" y="233.5" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">code</text>
+<rect x="40" y="245.0" width="455" height="28.4" rx="4" fill="#e9f1fa" stroke="#a4bed6"/>
+<text x="55" y="265.0" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 04</text>
+<text x="185" y="265.0" font-size="14" font-family="monospace" fill="#243748">080h–09Fh</text>
+<text x="420" y="265.0" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">code</text>
+<rect x="40" y="276.5" width="455" height="28.4" rx="4" fill="#e9f1fa" stroke="#a4bed6"/>
+<text x="55" y="296.5" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 05</text>
+<text x="185" y="296.5" font-size="14" font-family="monospace" fill="#243748">0A0h–0BFh</text>
+<text x="420" y="296.5" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">code</text>
+<rect x="40" y="308.0" width="455" height="28.4" rx="4" fill="#e9f1fa" stroke="#a4bed6"/>
+<text x="55" y="328.0" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 06</text>
+<text x="185" y="328.0" font-size="14" font-family="monospace" fill="#243748">0C0h–0DFh</text>
+<text x="420" y="328.0" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">code</text>
+<rect x="40" y="339.5" width="455" height="28.4" rx="4" fill="#e9f1fa" stroke="#a4bed6"/>
+<text x="55" y="359.5" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 07</text>
+<text x="185" y="359.5" font-size="14" font-family="monospace" fill="#243748">0E0h–0FFh</text>
+<text x="420" y="359.5" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">code</text>
+<rect x="40" y="371.0" width="455" height="28.4" rx="4" fill="#e7f1eb" stroke="#a9cab5"/>
+<text x="55" y="391.0" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 08</text>
+<text x="185" y="391.0" font-size="14" font-family="monospace" fill="#243748">100h–11Fh</text>
+<text x="420" y="391.0" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">data</text>
+<rect x="40" y="402.5" width="455" height="28.4" rx="4" fill="#e7f1eb" stroke="#a9cab5"/>
+<text x="55" y="422.5" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 09</text>
+<text x="185" y="422.5" font-size="14" font-family="monospace" fill="#243748">120h–13Fh</text>
+<text x="420" y="422.5" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">data</text>
+<rect x="40" y="434.0" width="455" height="28.4" rx="4" fill="#e7f1eb" stroke="#a9cab5"/>
+<text x="55" y="454.0" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 10</text>
+<text x="185" y="454.0" font-size="14" font-family="monospace" fill="#243748">140h–15Fh</text>
+<text x="420" y="454.0" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">data</text>
+<rect x="40" y="465.5" width="455" height="28.4" rx="4" fill="#e7f1eb" stroke="#a9cab5"/>
+<text x="55" y="485.5" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 11</text>
+<text x="185" y="485.5" font-size="14" font-family="monospace" fill="#243748">160h–17Fh</text>
+<text x="420" y="485.5" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">data</text>
+<rect x="40" y="497.0" width="455" height="28.4" rx="4" fill="#e7f1eb" stroke="#a9cab5"/>
+<text x="55" y="517.0" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 12</text>
+<text x="185" y="517.0" font-size="14" font-family="monospace" fill="#243748">180h–19Fh</text>
+<text x="420" y="517.0" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">data</text>
+<rect x="40" y="528.5" width="455" height="28.4" rx="4" fill="#e7f1eb" stroke="#a9cab5"/>
+<text x="55" y="548.5" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 13</text>
+<text x="185" y="548.5" font-size="14" font-family="monospace" fill="#243748">1A0h–1BFh</text>
+<text x="420" y="548.5" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">data</text>
+<rect x="40" y="560.0" width="455" height="28.4" rx="4" fill="#e7f1eb" stroke="#a9cab5"/>
+<text x="55" y="580.0" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 14</text>
+<text x="185" y="580.0" font-size="14" font-family="monospace" fill="#243748">1C0h–1DFh</text>
+<text x="420" y="580.0" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">data</text>
+<rect x="40" y="591.5" width="455" height="28.4" rx="4" fill="#fff1db" stroke="#d79b41"/>
+<text x="55" y="611.5" font-size="15" font-family="Arial" font-weight="700" fill="#243748">VPN 15</text>
+<text x="185" y="611.5" font-size="14" font-family="monospace" fill="#243748">1E0h–1FFh</text>
+<text x="420" y="611.5" text-anchor="end" font-family="Arial" font-size="13" fill="#344e5b">E/S</text>
+<rect x="630" y="119" width="420" height="59" rx="5" fill="#eef2f6" stroke="#bdc9d3"/>
+<text x="650" y="145" font-size="17" font-family="Arial" fill="#213b51" font-weight="700">PFN 0</text>
+<text x="760" y="145" font-size="15" font-family="monospace" fill="#213b51">00h–1Fh</text>
+<text x="654" y="164" font-family="Arial" font-size="13" fill="#446074">Dynamic page assignment</text>
+<rect x="630" y="182" width="420" height="59" rx="5" fill="#eef2f6" stroke="#bdc9d3"/>
+<text x="650" y="208" font-size="17" font-family="Arial" fill="#213b51" font-weight="700">PFN 1</text>
+<text x="760" y="208" font-size="15" font-family="monospace" fill="#213b51">20h–3Fh</text>
+<text x="654" y="227" font-family="Arial" font-size="13" fill="#446074">Dynamic page assignment</text>
+<rect x="630" y="245" width="420" height="59" rx="5" fill="#eef2f6" stroke="#bdc9d3"/>
+<text x="650" y="271" font-size="17" font-family="Arial" fill="#213b51" font-weight="700">PFN 2</text>
+<text x="760" y="271" font-size="15" font-family="monospace" fill="#213b51">40h–5Fh</text>
+<text x="654" y="290" font-family="Arial" font-size="13" fill="#446074">Dynamic page assignment</text>
+<rect x="630" y="308" width="420" height="59" rx="5" fill="#eef2f6" stroke="#bdc9d3"/>
+<text x="650" y="334" font-size="17" font-family="Arial" fill="#213b51" font-weight="700">PFN 3</text>
+<text x="760" y="334" font-size="15" font-family="monospace" fill="#213b51">60h–7Fh</text>
+<text x="654" y="353" font-family="Arial" font-size="13" fill="#446074">Dynamic page assignment</text>
+<rect x="630" y="371" width="420" height="59" rx="5" fill="#eef2f6" stroke="#bdc9d3"/>
+<text x="650" y="397" font-size="17" font-family="Arial" fill="#213b51" font-weight="700">PFN 4</text>
+<text x="760" y="397" font-size="15" font-family="monospace" fill="#213b51">80h–9Fh</text>
+<text x="654" y="416" font-family="Arial" font-size="13" fill="#446074">Dynamic page assignment</text>
+<rect x="630" y="434" width="420" height="59" rx="5" fill="#eef2f6" stroke="#bdc9d3"/>
+<text x="650" y="460" font-size="17" font-family="Arial" fill="#213b51" font-weight="700">PFN 5</text>
+<text x="760" y="460" font-size="15" font-family="monospace" fill="#213b51">A0h–BFh</text>
+<text x="654" y="479" font-family="Arial" font-size="13" fill="#446074">Dynamic page assignment</text>
+<rect x="630" y="497" width="420" height="59" rx="5" fill="#eef2f6" stroke="#bdc9d3"/>
+<text x="650" y="523" font-size="17" font-family="Arial" fill="#213b51" font-weight="700">PFN 6</text>
+<text x="760" y="523" font-size="15" font-family="monospace" fill="#213b51">C0h–DFh</text>
+<text x="654" y="542" font-family="Arial" font-size="13" fill="#446074">Dynamic page assignment</text>
+<rect x="630" y="560" width="420" height="59" rx="5" fill="#fff1db" stroke="#d79b41"/>
+<text x="650" y="586" font-size="17" font-family="Arial" fill="#213b51" font-weight="700">PFN 7</text>
+<text x="760" y="586" font-size="15" font-family="monospace" fill="#213b51">E0h–FFh</text>
+<text x="654" y="605" font-family="Arial" font-size="13" fill="#446074">PINNED: VPN 15 · I/O</text>
+<path d="M 496 605.5 C 558 605.5,560 590,628 590" fill="none" stroke="#b47724" stroke-width="3" stroke-dasharray="6 5"/>
+<circle cx="628" cy="590" r="5" fill="#b47724"/>
+<rect x="40" y="661" width="1010" height="93" rx="10" fill="#f5f8fb" stroke="#dce5ed"/>
+<text x="58" y="685" font-family="Arial" font-size="16" font-weight="700" fill="#142c46">ADDRESS TRANSLATION EXAMPLE (HYPOTHETICAL)</text>
+<text x="58" y="708" font-family="monospace" font-size="15" fill="#213b51">103h → VPN 8 + offset 03h;  if VPN 8 is in PFN 1 → 1 × 32 + 3 = 023h</text>
+<text x="58" y="737" font-family="Arial" font-size="13.5" fill="#4a6074">VPN 15 → PFN 7 is the only fixed mapping; the others change under FIFO/LRU.</text>
+<text x="40" y="787" font-family="Arial" font-size="13" fill="#526b7c">Source: src/TablaMarcos.gs and src/MMU.gs · Diagram, not a Sheets screenshot</text>
+</svg>
