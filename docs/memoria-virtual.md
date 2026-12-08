@@ -1,7 +1,7 @@
 # Memoria virtual — módulo y verificación (español)
 
 **Proyecto:** Simulador de CPU de 8 bits, Los Tigris — Arquitectura de Computadoras.  
-**Tarea:** 26, Issue #27.  
+**Tarea:** Implementación 26, Issue #27; documentación ampliada Issue #28.  
 **Implementación:** Google Sheets y Apps Script.
 
 ## 1. Organización de memoria
@@ -81,3 +81,117 @@ En una **copia personal** de Google Sheets, pegar `dist/SimuladorCompleto.gs`, r
 La suite incluye accesos dispersos, FIFO, LRU, Dirty Write-Back, ausencia de write-back en páginas limpias y protección de la página 15. El simulador de Node no verifica colores ni interacción real de Sheets; por eso el resultado de Apps Script debe comprobarse aparte. Los resultados efectivamente obtenidos se registran en [`testing.md`](testing.md).
 
 **English:** [`virtual-memory.md`](virtual-memory.md).
+---
+
+## 9. Mapas completos de memoria (Issue #28)
+
+![Esquema del mapa virtual de 16 páginas y de la RAM física de 8 marcos](imagenes/mapa-memoria-virtual-es.svg)
+
+> El gráfico muestra **rangos y capacidades**, no una asignación de páginas inmutable. Las VPN 0–14 pueden cambiar de PFN; solo VPN 15 está fijada a PFN 7.
+
+### Mapa de las 16 páginas virtuales
+
+Cada VPN ocupa 32 bytes (20h); la dirección virtual tiene **9 bits**, separados en **VPN de 4 bits + desplazamiento de 5 bits**.
+
+| VPN | Rango virtual | Segmento | VPN | Rango virtual | Segmento |
+|---:|---|---|---:|---|---|
+| 0 | 000h–01Fh | Código | 8 | 100h–11Fh | Datos |
+| 1 | 020h–03Fh | Código | 9 | 120h–13Fh | Datos |
+| 2 | 040h–05Fh | Código | 10 | 140h–15Fh | Datos |
+| 3 | 060h–07Fh | Código | 11 | 160h–17Fh | Datos |
+| 4 | 080h–09Fh | Código | 12 | 180h–19Fh | Datos |
+| 5 | 0A0h–0BFh | Código | 13 | 1A0h–1BFh | Datos |
+| 6 | 0C0h–0DFh | Código | 14 | 1C0h–1DFh | Datos |
+| 7 | 0E0h–0FFh | Código | 15 | 1E0h–1FFh | E/S fija |
+
+### Mapa de los 8 marcos físicos
+
+La dirección física tiene **8 bits: PFN de 3 bits + desplazamiento de 5 bits**.
+
+| PFN | Rango físico | Uso |
+|---:|---|---|
+| 0 | 00h–1Fh | Reemplazable |
+| 1 | 20h–3Fh | Reemplazable |
+| 2 | 40h–5Fh | Reemplazable |
+| 3 | 60h–7Fh | Reemplazable |
+| 4 | 80h–9Fh | Reemplazable |
+| 5 | A0h–BFh | Reemplazable |
+| 6 | C0h–DFh | Reemplazable |
+| 7 | E0h–FFh | **Reservado: VPN 15, E/S** |
+
+Los siete marcos reemplazables proporcionan **224 B** para páginas de código/datos; los otros **32 B** corresponden a E/S.
+
+## 10. Tabla de páginas, bit por bit, y traducciones calculadas
+
+| Campo de `TablaMarcos` | Significado de sus valores | Comportamiento |
+|---|---|---|
+| `VPN` | 0 a 15 (4 bits) | Índice de página virtual, no se modifica al ejecutar. |
+| `Present (P)` | 1 = en RAM; 0 = ausente | Si `P=0`, el acceso requiere Page Fault; no hay PFN válido. |
+| `PFN` | 0 a 7 (3 bits), o vacío | Identifica el marco residente; PFN 7 solo para VPN 15. |
+| `Dirty` | 1 = página escrita; 0 = sin escrituras pendientes | Una víctima con Dirty=1 se guarda en Swap antes de desalojarla. |
+| `Ref` | 1 = página accedida; 0 = no accedida desde su carga | Se activa al leer o escribir; LRU se decide por el historial de accesos, **no solo por Ref**. |
+
+**Ejemplo numérico A — `103h → 023h` (asignación hipotética):**
+
+1. `103h` = 259 decimal = `1 0000 0011` en 9 bits.
+2. `VPN = 259 >> 5 = 8`, y `offset = 259 & 31 = 3` (`03h`).
+3. Supongamos que `TablaMarcos` tiene para **VPN 8**: `P=1, PFN=1`.
+4. `dirección física = 1 × 32 + 3 = 35 = 023h` (bits: `001 00011`).
+5. Si `P=0`, no se puede calcular una dirección física vigente hasta que el manejador cargue la página.
+
+**Ejemplo numérico B — resultado observado en Google Sheets, 8 de diciembre de 2026:**
+
+El ensamblador virtual codifica `STORE [20h], AX` con un desplazamiento de datos `20h`. El acceso de datos se resuelve como virtual **`120h` = VPN 9, offset `00h`**. Como VPN 9 estaba ausente, se produjo un fallo: **VPN 9 → PFN 1**. La dirección física fue **`020h`** (`1 × 32 + 0`). La tabla terminó con **`P=1, PFN=1, Dirty=1, Ref=1`** en VPN 9, **1 Page Fault** y **0 desalojos**. VPN 0 permaneció en PFN 0, y VPN 15 en PFN 7.
+
+## 11. FIFO frente a LRU: ejemplo y desalojo Dirty
+
+Se parte de los **siete marcos reemplazables ocupados**: VPN 0, 1, 2, 3, 4, 5 y 6 en PFN 0–6, cargadas en ese orden. Se accede de nuevo a VPN 0, y finalmente se solicita VPN 8 (ausente).
+
+| Política | Orden que importa | Víctima al pedir VPN 8 | Motivo |
+|---|---|---|---|
+| **FIFO** | Instante de **carga** | **VPN 0** (PFN 0) | Fue la primera cargada; leerla de nuevo no cambia su antigüedad FIFO. |
+| **LRU** | Instante del **último acceso** | **VPN 1** (PFN 1) | VPN 0 acaba de utilizarse y se conserva; VPN 1 es la menos reciente. |
+
+**Dirty Write-Back comprobado (caso VM-04):**
+
+1. La prueba llena Swap para VPN 0 con `11h`, carga VPN 0–6 y escribe `ABh` en la dirección virtual `003h`, marcando **Dirty=1** en VPN 0.
+2. Al pedir VPN 8 con FIFO y sin marcos libres, la víctima es VPN 0. El manejador copia los **32 bytes del PFN 0 a Swap de VPN 0**, incluida la posición `003h = ABh`.
+3. VPN 0 pasa a `P=0`, se invalida su caché y VPN 8 ocupa el PFN 0. Aumentan Page Faults y desalojos.
+4. Si se solicita nuevamente `003h`, otro fallo recarga VPN 0 desde Swap y recupera **`ABh`**.
+
+**Caso de control VM-05:** si una página tiene **Dirty=0**, el desalojo no sobrescribe su contenido previo de Swap. *Write-through* de caché hacia RAM no sustituye el *write-back* de la página RAM → Swap.
+
+## 12. Reproducción visual en Google Sheets (evidencia de un Page Fault real)
+
+**Preparación segura:** usa **Archivo → Hacer una copia** del libro. En esa copia, no edites manualmente `P/PFN/Dirty/Ref` ni vuelvas a ejecutar `Preparar libro` una vez iniciada la prueba.
+
+1. Abre la hoja **Código** y limpia exclusivamente las celdas **E4:E103**. Escribe una línea por celda comenzando en E4:
+
+   ```asm
+   .code
+   MOV AX, 05h
+   STORE [20h], AX
+   LOAD BX, [20h]
+   HLT
+   ```
+
+2. En el menú **Simulador CPU → Avanzado → Ensamblar en memoria virtual**, confirma el aviso **«Programa cargado en memoria virtual y Swap»**. La VPN 0 puede aparecer precargada en PFN 0; el contador de fallos todavía es 0.
+3. Ejecuta **Simulador CPU → Avanzado → Ejecutar hasta HLT**. La escritura a la dirección virtual `120h` provoca el fallo de VPN 9 y la ejecución continúa con la lectura posterior.
+4. Inspecciona **TablaMarcos**: en la fila **VPN 9** deben verse `P=1, PFN=1, Dirty=1, Ref=1`; en **G16:H18** aparecerán `PAGE FAULT / VPN 9`, `Marco asignado / PFN 1` y `Víctima / Ninguna`; en **H23:H25** deben constar `1 / 0 / PFN 1`.
+5. Comprueba el evento registrado en la hoja **Log** (columnas G–J, fila 17). Si observas un estado distinto, conserva la captura y revisa que realmente se ejecutó *hasta HLT* después de ensamblar.
+6. Para comprobar las políticas sin alterar permanentemente el escenario, ejecuta **Simulador CPU → Pruebas → Memoria virtual final**. El cuadro de resultados debe mostrar **6/6 aprobadas**: VM-01 a VM-06. La suite restaura el estado original al terminar; no se espera ver sus reemplazos reflejados permanentemente en la tabla.
+
+**Capturas que deben guardarse para acompañar la entrega** (son capturas **reales de Sheets**, distintas del esquema SVG de la sección 9):
+
+- `estado-inicial.png`: `TablaMarcos`, VPN 0 y 15 residentes, `FIFO`, 0 fallos y 0 desalojos.
+- `page-fault-vpn9.png`: VPN 9 en PFN 1, bits Dirty/Ref activos, panel del fallo, contador 1 y 0 desalojos.
+- `pruebas-6-de-6.png`: ventana «Pruebas: 6/6 aprobados» con FIFO, LRU, Dirty, página limpia y VPN 15.
+
+En la sesión del **08/12/2026** se observaron los tres estados anteriores. **Los PNG originales aún deben copiarse al repositorio**; no se consideran adjuntos solo por estar descritos aquí. El esquema SVG es un **mapa explicativo, no una captura de pantalla**.
+
+## 13. Trazabilidad
+
+- Implementación: [`MMU.gs`](../src/MMU.gs), [`TablaMarcos.gs`](../src/TablaMarcos.gs), [`ManejadorFallos.gs`](../src/ManejadorFallos.gs), [`Ensamblador.gs`](../src/Ensamblador.gs).
+- Pruebas automatizadas en Apps Script: [`PruebasMemoriaVirtualFinal.gs`](../src/pruebas/PruebasMemoriaVirtualFinal.gs).
+- Resultado documentado en ambos idiomas: [`testing.md`](testing.md).
+- Documentación equivalente en inglés: [`virtual-memory.md`](virtual-memory.md).
