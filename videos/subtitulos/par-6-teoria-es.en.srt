@@ -1,0 +1,200 @@
+1
+00:00:00,560 --> 00:00:05,120
+Hello, I'm Daniel from the Los Tigris team. In this
+video, we'll explain how
+
+2
+00:00:05,120 --> 00:00:12,040
+the ISA of our 8-bit CPU simulator works, and how our
+two-pass
+
+3
+00:00:12,040 --> 00:00:19,280
+assembler converts instructions written in assembly
+language into machine code
+
+4
+00:00:19,280 --> 00:00:25,120
+that the processor can interpret. ISA stands for
+Instruction Set
+
+5
+00:00:25,120 --> 00:00:33,520
+Architecture. It defines which operations our processor
+can execute,
+
+6
+00:00:33,520 --> 00:00:39,000
+how they are encoded in machine code, and which operands
+they use. Our simulator supports
+
+7
+00:00:39,000 --> 00:00:45,080
+data transfer instructions, arithmetic operations, logic
+operations,
+
+8
+00:00:45,080 --> 00:00:51,600
+conditional and unconditional jumps, as well as input and
+output. All these operations
+
+9
+00:00:51,600 --> 00:00:58,560
+are defined in a table that maps each instruction to its
+operation code,
+
+10
+00:00:58,560 --> 00:01:07,560
+also called an opcode. In our system, each instruction
+occupies one or two bytes. The first
+
+11
+00:01:07,560 --> 00:01:13,600
+byte is the opcode, which identifies the operation the
+processor must perform.
+
+12
+00:01:13,600 --> 00:01:19,000
+The second byte, when present, contains an immediate
+value or a memory address.
+
+13
+00:01:19,000 --> 00:01:29,520
+For example, MOV AX, 05h uses opcode 10h and operand 05h,
+
+14
+00:01:29,520 --> 00:01:36,200
+so its machine-code representation is 10 05. By contrast,
+
+15
+00:01:36,200 --> 00:01:43,080
+MOV AX, BX uses only opcode 12h because the registers are
+already
+
+16
+00:01:43,080 --> 00:01:46,320
+identified within that same byte.
+
+17
+00:01:47,360 --> 00:01:54,320
+To explain the assembler, we'll use the Arithmetic Loop
+AX-DX program,
+
+18
+00:01:54,320 --> 00:02:00,240
+which repeatedly performs addition using registers AX,
+BX,
+
+19
+00:02:00,240 --> 00:02:14,280
+CX, and DX. As you can see here, we'll load the program
+from the catalog.
+
+20
+00:02:14,280 --> 00:02:18,800
+When we load it, our system processes the assembly code
+and determines the address of each
+
+21
+00:02:18,800 --> 00:02:26,400
+instruction, then generates its byte representation. Our
+assembler uses two passes.
+
+22
+00:02:26,400 --> 00:02:31,560
+During the first pass, it analyzes the instructions and
+calculates how many bytes
+
+23
+00:02:31,560 --> 00:02:38,000
+each one occupies. It builds a symbol table with the
+addresses of labels and variables. In this
+
+24
+00:02:38,000 --> 00:02:45,600
+program, there's a label called bucle, which marks the
+start of the repeated addition. Since the
+
+25
+00:02:45,600 --> 00:02:53,600
+first three MOV instructions take two bytes each, the
+bucle label is
+
+26
+00:02:53,600 --> 00:03:00,080
+located at address 06h. This first pass is necessary
+because some jump
+
+27
+00:03:00,080 --> 00:03:11,160
+instructions refer to labels whose addresses must be
+known before generating machine code.
+
+28
+00:03:11,160 --> 00:03:15,400
+During the second pass, the assembler uses the symbol
+table and the ISA table to convert
+
+29
+00:03:15,400 --> 00:03:22,160
+each instruction into its binary or hexadecimal
+representation. On this sheet, we can see
+
+30
+00:03:22,160 --> 00:03:30,440
+the token analysis, symbol table, and generated
+machine-code listing. For
+
+31
+00:03:30,440 --> 00:03:40,120
+example, MOV AX, 0 becomes the bytes 10 00. The
+instruction ADD AX, BX uses
+
+32
+00:03:40,120 --> 00:03:50,920
+opcode 21h and occupies just one byte. And JNZ bucle
+becomes 42 06,
+
+33
+00:03:50,920 --> 00:03:56,280
+where 42 is the conditional jump opcode and 06 is the
+address obtained during the
+
+34
+00:03:56,280 --> 00:04:02,640
+first pass. This way, the labels we write to make
+
+35
+00:04:02,640 --> 00:04:06,760
+programming easier become numerical addresses that the
+processor can
+
+36
+00:04:06,760 --> 00:04:11,840
+use. Once the machine code is generated, the instructions
+are loaded into memory and are
+
+37
+00:04:11,840 --> 00:04:16,840
+ready to execute. During execution, the processor fetches
+the opcode and stores it in
+
+38
+00:04:16,840 --> 00:04:21,680
+the IR register, and the control unit consults the ISA to
+determine which operation
+
+39
+00:04:21,680 --> 00:04:26,760
+to perform. In conclusion, our two-pass assembler
+identifies labels,
+
+40
+00:04:26,760 --> 00:04:31,160
+calculates addresses, and translates instructions into
+machine code. Meanwhile, the ISA defines
+
+41
+00:04:31,160 --> 00:04:35,960
+how to interpret those bytes so the CPU executes each
+operation correctly. Thank you.
