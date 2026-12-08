@@ -997,11 +997,13 @@ El módulo cuántico prepara el **estado de Bell** |Φ⁺⟩ = (|00⟩ + |11⟩)
 | 1 | Von Neumann, registros y ciclo de instrucción | *pendiente* | *pendiente* |
 | 2 | Buses, buffers tri-estado y micro-palabra | *pendiente* | *pendiente* |
 | 3 | Jerarquía de caché L1I / L1D / L2 | *pendiente* | *pendiente* |
-| 4 | Memoria virtual y Page Fault | *pendiente* | *pendiente* |
+| 4 | Memoria virtual y Page Fault | [Ver teoría](https://youtu.be/wI_SuY3cmk8) | [Ver práctica](https://youtu.be/OCP_KuqJXXw) |
 | 5 | E/S mapeada: teclado y LCD | *pendiente* | *pendiente* |
 | 6 | ISA y editor CRUD | *pendiente* | *pendiente* |
 | 7 | Kanban y Gitflow | *pendiente* | *pendiente* |
 | 8 | Computación cuántica y Qiskit | *pendiente* | *pendiente* |
+
+**Par 4 — Subtítulos:** [Teoría ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-4-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-4-practica-es.en.srt).
 
 ---
 

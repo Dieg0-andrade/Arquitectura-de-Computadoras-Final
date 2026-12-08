@@ -1,0 +1,208 @@
+1
+00:00:01,120 --> 00:00:05,560
+Hola, soy Daniel, del equipo Los Tigris. En este
+video vamos a demostrar cómo funciona nuestro
+
+2
+00:00:05,560 --> 00:00:10,920
+sistema de memoria virtual, provocando un Page
+Fault y observando cómo el procesador recupera
+
+3
+00:00:10,920 --> 00:00:17,200
+páginas desde Swap mediante el algoritmo
+de reemplazo FIFO. Para esta demostración
+
+4
+00:00:17,200 --> 00:00:22,400
+utilizaremos el programa Accesos dispersos,
+que trabaja con datos almacenados en diferentes
+
+5
+00:00:22,400 --> 00:00:27,440
+páginas virtuales. Como algunas de estas páginas
+inicialmente no están cargadas en RAM, durante
+
+6
+00:00:27,440 --> 00:00:36,760
+la ejecución se producirán fallos de página que
+nuestro sistema deberá resolver automáticamente.
+
+7
+00:00:36,760 --> 00:00:40,160
+Esta es nuestra tabla de páginas. Aquí
+podemos observar cuáles están presentes
+
+8
+00:00:40,160 --> 00:00:45,880
+en RAM y cuáles todavía están ausentes. Cada
+entrada tiene un número de página virtual,
+
+9
+00:00:45,880 --> 00:00:53,320
+un bit Present, un marco físico y los
+bits Dirty y Ref, que registran modificaciones
+
+10
+00:00:53,320 --> 00:00:59,400
+y accesos. También podemos observar que el
+algoritmo de reemplazo seleccionado es FIFO,
+
+11
+00:00:59,400 --> 00:01:05,120
+que reemplaza la página que lleva más tiempo
+cargada en la memoria. Ahora vamos a comenzar
+
+12
+00:01:05,120 --> 00:01:26,400
+con la ejecución del programa. Primero
+inicializaremos el registro AX en cero.
+
+13
+00:01:26,400 --> 00:01:34,560
+Como vemos, aquí ya se está ejecutando el
+programa. Como podemos observar, la primera
+
+14
+00:01:34,560 --> 00:01:39,240
+instrucción se ejecutó correctamente y
+el procesador está preparado para realizar
+
+15
+00:01:39,240 --> 00:01:46,040
+el acceso a memoria. Ahora, la siguiente
+instrucción intenta recuperar
+
+16
+00:01:46,040 --> 00:01:56,480
+un dato almacenado en una página virtual que
+todavía no se encuentra cargada en la RAM.
+
+17
+00:02:02,800 --> 00:02:10,040
+Como podemos ver, se está ejecutando esa
+instrucción y, al ejecutarla, la MMU detecta
+
+18
+00:02:10,040 --> 00:02:17,000
+que la página solicitada está ausente y
+genera un Page Fault. El manejador de fallos
+
+19
+00:02:17,000 --> 00:02:24,560
+busca los datos de la página en Swap y determina
+qué marco físico utilizará para cargarla.
+
+20
+00:02:27,000 --> 00:02:32,280
+Bueno, ahora podemos comprobar que
+el sistema registró el fallo de página
+
+21
+00:02:32,280 --> 00:02:38,160
+y asignó un marco físico a la página solicitada.
+Cuando no existen marcos libres, el algoritmo FIFO
+
+22
+00:02:38,160 --> 00:02:43,960
+selecciona la página víctima para desalojarla
+y utilizar su espacio. Después de cargar la nueva
+
+23
+00:02:43,960 --> 00:02:49,560
+página, actualizamos la tabla para que la MMU
+pueda acceder correctamente a la información.
+
+24
+00:02:50,800 --> 00:03:00,840
+Importante: si en el campo Víctima aparece
+«Ninguna», significa que se utiliza un marco libre.
+
+25
+00:03:00,840 --> 00:03:06,560
+En este primer fallo todavía había un marco
+disponible, por lo que no fue necesario
+
+26
+00:03:06,560 --> 00:03:13,760
+desalojar ninguna página. El sistema cargó
+directamente la página solicitada. En nuestra RAM
+
+27
+00:03:13,760 --> 00:03:20,120
+se encuentran los datos correspondientes a
+las páginas actualmente cargadas. Cada marco
+
+28
+00:03:20,120 --> 00:03:27,240
+contiene 32 bytes y puede reutilizarse cuando el
+sistema necesita incorporar otra página virtual.
+
+29
+00:03:28,040 --> 00:03:33,200
+Por otro lado, Swap representa nuestro
+almacenamiento secundario. Aquí se conservan
+
+30
+00:03:33,200 --> 00:03:38,080
+los datos de las páginas virtuales. Cuando
+ocurre un Page Fault, el sistema recupera
+
+31
+00:03:38,080 --> 00:03:45,680
+32 bytes de la página solicitada y los
+carga en el marco físico correspondiente.
+
+32
+00:03:45,680 --> 00:03:49,320
+Ahora vamos a continuar con la ejecución
+completa del programa para verificar que
+
+33
+00:03:49,320 --> 00:03:55,000
+el procesador puede finalizar correctamente
+después de resolver esos fallos de página.
+
+34
+00:03:56,080 --> 00:04:11,320
+Entonces, aquí vamos a ejecutar hasta HLT.
+
+35
+00:04:29,040 --> 00:04:36,400
+Bueno, como podemos ver, el procesador finaliza
+su ejecución con la instrucción HLT.
+
+36
+00:04:36,960 --> 00:04:42,920
+El registro AX contiene 1C en hexadecimal,
+equivalente a 28 en decimal, que es el resultado
+
+37
+00:04:42,920 --> 00:04:54,440
+esperado en nuestro programa. Bueno, continuando,
+vamos a verificar el resultado del catálogo.
+
+38
+00:04:54,440 --> 00:05:00,960
+Finalmente, verificamos que el programa se
+ejecutó correctamente. Eso demuestra que
+
+39
+00:05:00,960 --> 00:05:05,760
+nuestro sistema puede detectar fallos de página,
+recuperar información desde Swap, administrar
+
+40
+00:05:05,760 --> 00:05:10,680
+los marcos físicos y continuar ejecutando
+instrucciones sin perder los datos necesarios.
+
+41
+00:05:11,200 --> 00:05:16,280
+Con esta demostración comprobamos el
+funcionamiento integrado de nuestra MMU, la tabla
+
+42
+00:05:16,280 --> 00:05:23,800
+de páginas, Swap y el mecanismo de reemplazo FIFO
+dentro de nuestro simulador de CPU de 8 bits. Gracias.
