@@ -466,7 +466,7 @@ The simulator itself generated this table (control word and bus state of every s
 
 ## 8. Virtual memory
 
-<!-- Section owned by Daniel Roca (issue #28): extend with memory maps and examples, in this file and in README.md. -->
+<!-- Issue #28: expanded maps and examples in both READMEs and docs/virtual-memory.md / docs/memoria-virtual.md. -->
 
 > **Technical documentation:** [Virtual memory (EN)](docs/virtual-memory.md) · [Memoria virtual (ES)](docs/memoria-virtual.md) · [Test results](docs/testing.md).
 
@@ -476,6 +476,25 @@ The simulator itself generated this table (control word and bus state of every s
 - **Page fault:** if `P = 0`, the entry is highlighted in red, a free frame (or a victim) is chosen, 32 B are copied from the Swap, `P` is set to 1 and the **micro-operation is retried** (decision D-7).
 - **FIFO or LRU replacement** (selectable on the TablaMarcos sheet). If the victim has `Dirty = 1`, it is written back to the Swap before being replaced, and its cache lines are invalidated. Page 15 (I/O) is never evicted.
 - **Counters** for faults and evictions.
+
+
+![Map of 16 virtual pages and 8 physical frames](docs/imagenes/virtual-memory-map-en.svg)
+
+**Memory map and fields:** virtual memory has **16 pages × 32 B = 512 B** and physical RAM has **8 frames × 32 B = 256 B**. VPN 0–7 hold code, VPN 8–14 data, and VPN 15 memory-mapped I/O. PFN 0–6 are replaceable; **VPN 15 is permanently pinned to PFN 7**. A virtual address consists of a **4-bit VPN plus a 5-bit offset**; physical addresses use a **3-bit PFN plus the same 5-bit offset**.
+
+| Field | Meaning |
+|---|---|
+| VPN | Virtual page number (0–15) |
+| Present (P) | 1: resident; 0: absent and requires a page fault on access |
+| PFN | Assigned physical frame (0–7), blank when P=0 |
+| Dirty | 1: modified; write the page to Swap if evicted |
+| Ref | 1: referenced by a read/write; LRU uses access history |
+
+**Worked translation:** assuming VPN 8 is loaded in PFN 1, `103h` → VPN 8, offset 03h → **`023h`**. In the actual exercise, `STORE [20h], AX` accessed virtual address `120h` (VPN 9), triggering **1 page fault** and loading **PFN 1**, with **Dirty=1, Ref=1 and 0 evictions**.
+
+**FIFO/LRU and Dirty:** with VPN 0–6 occupying the seven replaceable frames, rereading VPN 0 before requesting VPN 8 evicts VPN 0 under **FIFO**, but VPN 1 under **LRU**. Dirty victims write their 32 RAM bytes to Swap; clean victims do not.
+
+**Reproduction and tests:** the assembly example, required real screenshots and step-by-step procedure appear in the [technical guide](docs/virtual-memory.md#12-reproduce-and-record-a-real-page-fault-in-google-sheets). The Google Sheets copy returned **6/6 passed** under **Simulador CPU → Pruebas → Memoria virtual final**. The original PNG screenshots still need to be attached to the repository.
 
 ---
 
