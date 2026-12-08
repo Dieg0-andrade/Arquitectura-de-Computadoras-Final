@@ -1,0 +1,204 @@
+1
+00:00:01,040 --> 00:00:05,040
+Hola, soy Daniel, del equipo Los Tigris.
+En este video vamos a explicar los conceptos
+
+2
+00:00:05,040 --> 00:00:09,320
+fundamentales de la computación cuántica
+y cómo los aplicamos en nuestro proyecto de
+
+3
+00:00:09,320 --> 00:00:13,720
+Arquitectura de Computadoras. Hablaremos
+de qubits, superposición, entrelazamiento,
+
+4
+00:00:13,720 --> 00:00:18,600
+puertas cuánticas y del funcionamiento de
+nuestro circuito de Bell creado con Qiskit.
+
+5
+00:00:19,360 --> 00:00:25,000
+En la computación clásica, la unidad básica
+de información es el bit, que solamente puede
+
+6
+00:00:25,000 --> 00:00:30,080
+tomar el valor de cero o uno. En cambio,
+en computación cuántica usamos qubits,
+
+7
+00:00:30,080 --> 00:00:36,320
+que pueden estar en superposición de los
+estados cero y uno. Esta superposición
+
+8
+00:00:36,320 --> 00:00:41,800
+se representa con dos amplitudes, alfa y
+beta, cuyos módulos al cuadrado determinan las
+
+9
+00:00:41,800 --> 00:00:48,320
+probabilidades de medición. Al medir
+un qubit, obtenemos un resultado clásico:
+
+10
+00:00:48,320 --> 00:00:54,880
+cero o uno. Aunque su estado pueda ser
+una superposición, la medición produce un
+
+11
+00:00:54,880 --> 00:01:00,520
+valor definido. Para modificar los estados
+de los qubits utilizamos puertas cuánticas,
+
+12
+00:01:00,520 --> 00:01:05,000
+que cumplen una función parecida a las
+operaciones lógicas de las computadoras clásicas,
+
+13
+00:01:05,000 --> 00:01:11,760
+pero actúan sobre estados cuánticos.
+Entre ellas están las puertas de Pauli. X
+
+14
+00:01:11,760 --> 00:01:18,520
+intercambia los estados cero y uno, Z modifica
+la fase y Y combina una inversión con un
+
+15
+00:01:18,520 --> 00:01:26,640
+cambio de fase. Otra puerta es Hadamard,
+representada por H, que transforma el cero
+
+16
+00:01:26,640 --> 00:01:34,080
+en una superposición con igual probabilidad
+de obtener cero o uno. También tenemos CNOT,
+
+17
+00:01:34,080 --> 00:01:40,240
+una puerta de dos qubits que invierte el
+objetivo cuando el qubit de control vale uno.
+
+18
+00:01:40,240 --> 00:01:47,800
+En nuestro proyecto utilizamos Hadamard
+y CNOT para generar entrelazamiento cuántico.
+
+19
+00:01:47,800 --> 00:01:53,520
+Este es el circuito cuántico que implementamos
+con Qiskit. Inicialmente tenemos dos qubits
+
+20
+00:01:53,520 --> 00:02:00,320
+en el estado 00. Primero aplicamos Hadamard
+al qubit cero, creando una superposición.
+
+21
+00:02:00,320 --> 00:02:06,600
+Después aplicamos CNOT, con el qubit cero
+como control y el qubit uno como objetivo.
+
+22
+00:02:06,600 --> 00:02:13,440
+Así obtenemos el estado de Bell Phi positivo,
+que matemáticamente se representa como la suma
+
+23
+00:02:13,440 --> 00:02:22,920
+de los estados 00 y 11, dividida entre
+la raíz cuadrada de dos. Está entrelazado,
+
+24
+00:02:22,920 --> 00:02:28,440
+lo que significa que los resultados de
+medir ambos qubits están correlacionados.
+
+25
+00:02:28,440 --> 00:02:36,600
+Al medirlos en la base computacional,
+obtenemos 00 u 11, cada uno con cerca del 50 %
+
+26
+00:02:36,600 --> 00:02:44,920
+de probabilidad. Uno de los mayores retos
+de la computación cuántica es la decoherencia.
+
+27
+00:02:44,920 --> 00:02:50,200
+Este fenómeno ocurre cuando los qubits
+interactúan con su entorno y pierden las propiedades
+
+28
+00:02:50,200 --> 00:02:54,880
+cuánticas necesarias para calcular. Para
+estudiarlo se utilizan parámetros como
+
+29
+00:02:54,880 --> 00:03:03,360
+T1, que representa la relajación de energía,
+y T2, que describe la pérdida de coherencia de fase.
+
+30
+00:03:03,360 --> 00:03:09,320
+En los procesadores cuánticos superconductores
+se utiliza criogenia para mantener los qubits
+
+31
+00:03:09,320 --> 00:03:15,440
+a temperaturas extremadamente bajas, cercanas
+al cero absoluto. Esto reduce la excitación
+
+32
+00:03:15,440 --> 00:03:20,720
+térmica y permite controlar mejor sus estados.
+Sin embargo, hay otras tecnologías, como los
+
+33
+00:03:20,720 --> 00:03:27,160
+iones atrapados, que utilizan vacío y
+técnicas de enfriamiento láser. Es importante
+
+34
+00:03:27,160 --> 00:03:31,480
+entender que una computadora cuántica no
+reemplaza necesariamente a una clásica.
+
+35
+00:03:31,480 --> 00:03:36,720
+En una arquitectura híbrida, la CPU prepara
+las instrucciones y administra la
+
+36
+00:03:36,720 --> 00:03:43,080
+ejecución y los resultados, mientras
+la QPU realiza operaciones sobre los
+
+37
+00:03:43,080 --> 00:03:49,680
+qubits. En nuestro proyecto usamos Python
+y Qiskit para simular estas operaciones sin
+
+38
+00:03:49,680 --> 00:03:55,520
+necesitar un procesador cuántico físico.
+En conclusión, la computación cuántica utiliza
+
+39
+00:03:55,520 --> 00:04:00,640
+superposición, entrelazamiento y puertas
+cuánticas para procesar información de otro modo
+
+40
+00:04:00,640 --> 00:04:05,120
+al de la arquitectura clásica. En el siguiente
+video ejecutaremos nuestro circuito de Bell
+
+41
+00:04:05,120 --> 00:04:09,440
+con Qiskit y analizaremos los resultados
+de sus 1024 mediciones. Muchas gracias.

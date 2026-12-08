@@ -1,0 +1,139 @@
+1
+00:00:00,600 --> 00:00:05,040
+Hello, I'm Daniel from the Los Tigris team.
+In this video, we'll demonstrate the execution of our
+
+2
+00:00:05,040 --> 00:00:13,560
+Bell-state quantum circuit, developed with Python
+and Qiskit AerSimulator. We'll see how the quantum state is prepared,
+
+3
+00:00:13,560 --> 00:00:16,480
+how the measurements are performed
+and how we interpret the results
+
+4
+00:00:16,480 --> 00:00:22,960
+obtained. In our file, we can see
+the implementation of the quantum circuit.
+
+5
+00:00:22,960 --> 00:00:28,560
+First, we create a circuit with two qubits
+and two classical bits using QuantumCircuit.
+
+6
+00:00:31,080 --> 00:00:38,240
+Next, we apply a Hadamard gate to qubit
+zero, placing it in a superposition.
+
+7
+00:00:38,240 --> 00:00:43,760
+Then we use a CNOT gate, with
+qubit zero as the control and qubit
+
+8
+00:00:43,760 --> 00:00:50,080
+one as the target. Finally, we measure both
+qubits to obtain classical results.
+
+9
+00:00:50,760 --> 00:00:55,600
+Now, to run our experiment,
+we use Qiskit Aer, which lets us
+
+10
+00:00:55,600 --> 00:01:01,720
+simulate a quantum processor without
+physical quantum hardware. We
+
+11
+00:01:01,720 --> 00:01:11,920
+run it, and as we can see, the program performs
+1,024 measurements of the quantum circuit and displays
+
+12
+00:01:11,920 --> 00:01:15,880
+the counts and percentages for
+the four possible outcomes: 00,
+
+13
+00:01:15,880 --> 00:01:22,480
+01, 10 and 11. In the results, we observe
+that only the combinations 00
+
+14
+00:01:22,480 --> 00:01:32,160
+and 11 appear, each close to 50%.
+By contrast, the combinations 01 and 10 have
+
+15
+00:01:32,160 --> 00:01:38,360
+zero measurements. This happens because the
+Hadamard and CNOT gates prepared an entangled state in which both
+
+16
+00:01:38,360 --> 00:01:43,800
+qubits produce correlated results.
+The counts may vary slightly because each
+
+17
+00:01:43,800 --> 00:01:51,760
+measurement is probabilistic, although the ideal
+circuit maintains the same probabilities.
+
+18
+00:01:51,760 --> 00:01:56,840
+Here we see the histogram generated from
+the 1,024 measurements. The bars corresponding
+
+19
+00:01:56,840 --> 00:02:04,000
+to 00 and 11 have approximately equal
+frequencies. The combinations 01 and 10 have a frequency of
+
+20
+00:02:04,000 --> 00:02:08,120
+zero in this ideal simulation. This shows
+that our circuit correctly prepared
+
+21
+00:02:08,120 --> 00:02:14,200
+the Bell state and that the measurements follow
+the expected correlations. Our program also
+
+22
+00:02:14,200 --> 00:02:18,680
+performs automatic validation: it checks
+that all 1,024 measurements were completed,
+
+23
+00:02:18,680 --> 00:02:24,680
+that both expected outcomes appear and that
+the combinations 01 and 10 never occurred. In this
+
+24
+00:02:24,680 --> 00:02:30,000
+way, we verify both the execution of the circuit
+and the consistency of the data obtained.
+
+25
+00:02:30,000 --> 00:02:34,840
+In conclusion, we've demonstrated how to build
+and simulate a Bell-state quantum circuit using
+
+26
+00:02:34,840 --> 00:02:41,360
+Qiskit. We applied Hadamard and CNOT gates,
+ran 1,024 measurements, and verified the
+
+27
+00:02:41,360 --> 00:02:45,920
+entanglement through the histogram and
+automatic validation. This concludes
+
+28
+00:02:45,920 --> 00:02:50,000
+the Los Tigris team's practical demonstration
+of quantum computing. Thank you.

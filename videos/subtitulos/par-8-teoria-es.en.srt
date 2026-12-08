@@ -1,0 +1,204 @@
+1
+00:00:01,040 --> 00:00:05,040
+Hello, I'm Daniel from the Los Tigris team.
+In this video, we'll explain the fundamental
+
+2
+00:00:05,040 --> 00:00:09,320
+concepts of quantum computing and how
+we apply them in our Computer Architecture
+
+3
+00:00:09,320 --> 00:00:13,720
+project. We'll cover qubits, superposition,
+entanglement, quantum gates, and
+
+4
+00:00:13,720 --> 00:00:18,600
+how our Bell-state circuit works,
+implemented using Qiskit.
+
+5
+00:00:19,360 --> 00:00:25,000
+In classical computing, the basic unit
+of information is a bit, which can only
+
+6
+00:00:25,000 --> 00:00:30,080
+have a value of zero or one. In contrast,
+quantum computing uses qubits,
+
+7
+00:00:30,080 --> 00:00:36,320
+which can be in a superposition of the
+zero and one states. This superposition
+
+8
+00:00:36,320 --> 00:00:41,800
+is represented by two amplitudes, alpha
+and beta, whose squared magnitudes determine
+
+9
+00:00:41,800 --> 00:00:48,320
+measurement probabilities. When we measure
+a qubit, we get a classical result:
+
+10
+00:00:48,320 --> 00:00:54,880
+zero or one. Although its state can be
+a superposition, measurement produces a
+
+11
+00:00:54,880 --> 00:01:00,520
+definite value. To change the states
+of qubits, we use quantum gates,
+
+12
+00:01:00,520 --> 00:01:05,000
+which have a role similar to the logical
+operations of classical computers,
+
+13
+00:01:05,000 --> 00:01:11,760
+but operate on quantum states. Among them
+are the Pauli gates. The X gate
+
+14
+00:01:11,760 --> 00:01:18,520
+switches zero and one, Z changes the phase,
+and Y combines a state flip with a
+
+15
+00:01:18,520 --> 00:01:26,640
+phase change. Another gate is Hadamard,
+represented by H, which transforms zero
+
+16
+00:01:26,640 --> 00:01:34,080
+into a superposition with equal chances
+of measuring zero or one. We also have CNOT,
+
+17
+00:01:34,080 --> 00:01:40,240
+a two-qubit gate that flips the target
+when the control qubit is one.
+
+18
+00:01:40,240 --> 00:01:47,800
+In our project, we use Hadamard
+and CNOT to generate quantum entanglement.
+
+19
+00:01:47,800 --> 00:01:53,520
+This is the quantum circuit we implemented
+with Qiskit. Initially, we have two qubits
+
+20
+00:01:53,520 --> 00:02:00,320
+in state 00. First, we apply Hadamard
+to qubit zero, creating a superposition.
+
+21
+00:02:00,320 --> 00:02:06,600
+Then we apply CNOT, using qubit zero
+as the control and qubit one as the target.
+
+22
+00:02:06,600 --> 00:02:13,440
+This produces the positive Phi Bell state,
+mathematically represented as the sum
+
+23
+00:02:13,440 --> 00:02:22,920
+of states 00 and 11, divided by
+the square root of two. It is entangled,
+
+24
+00:02:22,920 --> 00:02:28,440
+meaning that the results of measuring
+the two qubits are correlated.
+
+25
+00:02:28,440 --> 00:02:36,600
+Measuring them in the computational basis
+gives 00 or 11, each with about a 50% chance.
+
+26
+00:02:36,600 --> 00:02:44,920
+One of the greatest challenges in
+quantum computing is decoherence.
+
+27
+00:02:44,920 --> 00:02:50,200
+It happens when qubits interact
+with their environment and lose the quantum
+
+28
+00:02:50,200 --> 00:02:54,880
+properties needed for computation.
+To study it, we use parameters such as
+
+29
+00:02:54,880 --> 00:03:03,360
+T1, which describes energy relaxation,
+and T2, which describes loss of phase coherence.
+
+30
+00:03:03,360 --> 00:03:09,320
+Superconducting quantum processors use
+cryogenics to keep their qubits
+
+31
+00:03:09,320 --> 00:03:15,440
+at extremely low temperatures, near
+absolute zero. This reduces thermal
+
+32
+00:03:15,440 --> 00:03:20,720
+excitation and helps control their states.
+However, there are other technologies, such as
+
+33
+00:03:20,720 --> 00:03:27,160
+trapped ions, which use vacuum and
+laser-cooling techniques. It's important
+
+34
+00:03:27,160 --> 00:03:31,480
+to understand that a quantum computer
+does not necessarily replace a classical one.
+
+35
+00:03:31,480 --> 00:03:36,720
+In a hybrid architecture, the CPU prepares
+instructions and manages
+
+36
+00:03:36,720 --> 00:03:43,080
+execution and results, while the QPU
+performs operations on the
+
+37
+00:03:43,080 --> 00:03:49,680
+qubits. In our project, we use Python
+and Qiskit to simulate these operations
+
+38
+00:03:49,680 --> 00:03:55,520
+without needing a physical quantum processor.
+In conclusion, quantum computing uses
+
+39
+00:03:55,520 --> 00:04:00,640
+superposition, entanglement, and quantum
+gates to process information differently
+
+40
+00:04:00,640 --> 00:04:05,120
+from classical architecture. In the next
+video, we'll run our Bell-state circuit
+
+41
+00:04:05,120 --> 00:04:09,440
+using Qiskit and analyze the results
+of its 1,024 measurements. Thank you.

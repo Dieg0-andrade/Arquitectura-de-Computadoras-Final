@@ -1,0 +1,139 @@
+1
+00:00:00,600 --> 00:00:05,040
+Hola, soy Daniel, del equipo Los Tigris.
+En este video vamos a demostrar la ejecución de nuestro
+
+2
+00:00:05,040 --> 00:00:13,560
+circuito cuántico de Bell, desarrollado con Python
+y Qiskit AerSimulator. Veremos cómo se prepara el estado cuántico,
+
+3
+00:00:13,560 --> 00:00:16,480
+cómo se ejecutan las mediciones
+y cómo interpretamos los resultados
+
+4
+00:00:16,480 --> 00:00:22,960
+obtenidos. En nuestro archivo encontramos
+la implementación del circuito cuántico.
+
+5
+00:00:22,960 --> 00:00:28,560
+Primero creamos un circuito con dos qubits
+y dos bits clásicos utilizando QuantumCircuit.
+
+6
+00:00:31,080 --> 00:00:38,240
+Después aplicamos una puerta Hadamard al qubit
+cero, colocándolo en una superposición.
+
+7
+00:00:38,240 --> 00:00:43,760
+Seguidamente utilizamos una puerta CNOT, con
+el qubit cero como control y el qubit
+
+8
+00:00:43,760 --> 00:00:50,080
+uno como objetivo. Finalmente, medimos ambos
+qubits para obtener los resultados clásicos.
+
+9
+00:00:50,760 --> 00:00:55,600
+Ahora, para ejecutar nuestro experimento,
+utilizamos Qiskit Aer, que permite
+
+10
+00:00:55,600 --> 00:01:01,720
+simular un procesador cuántico sin contar
+con hardware físico. Lo
+
+11
+00:01:01,720 --> 00:01:11,920
+ejecutamos y, como vemos, el programa realiza
+1024 mediciones del circuito cuántico y muestra
+
+12
+00:01:11,920 --> 00:01:15,880
+los conteos y porcentajes correspondientes
+a los cuatro resultados posibles: 00,
+
+13
+00:01:15,880 --> 00:01:22,480
+01, 10 y 11. En los resultados observamos
+que solamente aparecen las combinaciones 00
+
+14
+00:01:22,480 --> 00:01:32,160
+y 11, con cantidades cercanas al 50 % cada una.
+En cambio, las combinaciones 01 y 10 tienen
+
+15
+00:01:32,160 --> 00:01:38,360
+cero mediciones. Esto sucede porque las puertas
+Hadamard y CNOT prepararon un estado entrelazado en el que ambos
+
+16
+00:01:38,360 --> 00:01:43,800
+qubits presentan resultados correlacionados.
+Los conteos pueden variar ligeramente porque cada
+
+17
+00:01:43,800 --> 00:01:51,760
+medición es probabilística, aunque el circuito
+ideal mantiene las mismas probabilidades.
+
+18
+00:01:51,760 --> 00:01:56,840
+Aquí vemos el histograma generado a partir de
+las 1024 mediciones. Las barras correspondientes
+
+19
+00:01:56,840 --> 00:02:04,000
+a 00 y 11 tienen una frecuencia aproximadamente
+igual. Las combinaciones 01 y 10 tienen frecuencia
+
+20
+00:02:04,000 --> 00:02:08,120
+cero en esta simulación ideal. Esto demuestra
+que nuestro circuito preparó correctamente
+
+21
+00:02:08,120 --> 00:02:14,200
+el estado de Bell y que las mediciones respetan
+las correlaciones esperadas. Nuestro programa también
+
+22
+00:02:14,200 --> 00:02:18,680
+realiza una validación automática: verifica
+que se hayan completado las 1024 mediciones,
+
+23
+00:02:18,680 --> 00:02:24,680
+que aparezcan ambos resultados esperados y que
+las combinaciones 01 y 10 no se hayan producido. De esta
+
+24
+00:02:24,680 --> 00:02:30,000
+manera, comprobamos tanto la ejecución del circuito
+como la coherencia de los datos obtenidos.
+
+25
+00:02:30,000 --> 00:02:34,840
+En conclusión, hemos demostrado cómo construir
+y simular un circuito cuántico de Bell utilizando
+
+26
+00:02:34,840 --> 00:02:41,360
+Qiskit. Aplicamos las puertas Hadamard y CNOT,
+ejecutamos 1024 mediciones y comprobamos el
+
+27
+00:02:41,360 --> 00:02:45,920
+entrelazamiento mediante el histograma y la
+validación automática. Con esto finalizamos
+
+28
+00:02:45,920 --> 00:02:50,000
+la demostración práctica de computación cuántica
+del equipo Los Tigris. Muchas gracias.
