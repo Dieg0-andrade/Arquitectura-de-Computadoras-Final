@@ -1,0 +1,170 @@
+{
+  "pageTitle": "Los Tigris | Arquitectura de Computadoras",
+  "ui": {
+    "skip": "Saltar al contenido"
+  },
+  "nav": {
+    "team": "Equipo",
+    "simulator": "Simulador",
+    "videos": "Videos",
+    "quantum": "Cuántica",
+    "links": "Enlaces"
+  },
+  "hero": {
+    "eyebrow": "Universidad Católica Boliviana · SIS-131",
+    "title": "Una CPU clásica, de principio a fin.",
+    "description": "Explora nuestro simulador de CPU de 8 bits en Google Sheets, su memoria virtual, buses, caché, editor de programas y experimento cuántico de Bell.",
+    "openSimulator": "Crear copia del simulador",
+    "watchVideos": "Explorar videos",
+    "teacherLabel": "Docente:",
+    "statPages": "páginas virtuales",
+    "statFrames": "marcos físicos",
+    "statShots": "mediciones Qiskit"
+  },
+  "team": {
+    "eyebrow": "Nuestro equipo",
+    "title": "Tres integrantes, un simulador.",
+    "description": "Responsabilidades documentadas en el repositorio. Las fotografías formales se añadirán cuando el equipo las proporcione.",
+    "pendingPhoto": "Fotografía formal pendiente",
+    "members": [
+      {
+        "name": "Adrian Rada",
+        "initials": "AR",
+        "role": "Arquitectura CPU y control",
+        "bio": "Responsable de registros, ISA, buses tri-estado, micro-palabra, Unidad de Control y panel de ejecución. Participa en la identidad visual y la documentación técnica."
+      },
+      {
+        "name": "Daniel Roca",
+        "initials": "DR",
+        "role": "Memoria virtual, Qiskit y portal",
+        "bio": "Desarrolla MMU, marcos, Swap, Page Fault, FIFO/LRU y cargador virtual. Aporta pruebas, el circuito cuántico de Bell y este portal."
+      },
+      {
+        "name": "Diego Andrade",
+        "initials": "DA",
+        "role": "Caché, entrada/salida y editor",
+        "bio": "Trabaja en las cachés L1/L2, teclado, LCD, integración de periféricos y editor CRUD de programas. Coordina el repositorio y el tablero del equipo."
+      }
+    ]
+  },
+  "simulator": {
+    "eyebrow": "Arquitectura de computadoras",
+    "title": "Simulador CPU de 8 bits",
+    "description": "El sistema integra ciclo de instrucción, registros, buses tri-estado, micro-palabra, memoria virtual, caché, teclado, LCD y ensamblador de dos pasadas.",
+    "copyTitle": "Prueba el simulador",
+    "copyNote": "El enlace /copy crea una hoja independiente. No modifica la hoja del equipo.",
+    "copyButton": "Abrir copia de Google Sheets",
+    "features": [
+      {
+        "title": "CPU y micro-operaciones",
+        "description": "Registros AX, BX, CX y DX, Fetch/Decode/Execute, micro-palabra y señales sobre buses."
+      },
+      {
+        "title": "Memoria virtual",
+        "description": "16 páginas, 8 marcos, Page Fault, Swap y reemplazo FIFO/LRU con Dirty Write-Back."
+      },
+      {
+        "title": "Jerarquía de caché",
+        "description": "L1I, L1D y L2, hits/misses y acceso a RAM mediante la MMU."
+      },
+      {
+        "title": "Entrada/salida",
+        "description": "Teclado y LCD mapeados en memoria, lectura IN y escritura OUT."
+      },
+      {
+        "title": "Ensamblador y CRUD",
+        "description": "Traducción en dos pasadas, catálogo y editor para crear, editar, guardar y eliminar programas."
+      },
+      {
+        "title": "Ejecución y pruebas",
+        "description": "Centro de Control, ejecución paso a paso, registros, Log y pruebas integradas."
+      }
+    ]
+  },
+  "docs": {
+    "eyebrow": "Guías técnicas",
+    "title": "Documentación para explorar y reproducir",
+    "description": "Consulta la arquitectura, los mapas de memoria, las pruebas y la implementación cuántica en el repositorio.",
+    "open": "Abrir documento",
+    "items": [
+      {
+        "title": "README técnico (ES)",
+        "description": "Arquitectura, ISA, micro-palabra y guía de uso."
+      },
+      {
+        "title": "Memoria virtual",
+        "description": "Mapas bilingües, Page Fault, FIFO/LRU y capturas reales."
+      },
+      {
+        "title": "Caché, E/S y editor",
+        "description": "Jerarquía de caché, teclado/LCD y editor CRUD."
+      },
+      {
+        "title": "Pruebas del simulador",
+        "description": "Casos de verificación y evidencias registradas."
+      }
+    ]
+  },
+  "videos": {
+    "eyebrow": "Videoteca bilingüe",
+    "title": "8 pares: teoría y práctica",
+    "description": "Los videos publicados se reproducen aquí. Los que aún faltan figuran explícitamente como pendientes.",
+    "progress": "videos con enlace confirmado",
+    "pair": "PAR",
+    "theory": "Teoría",
+    "practice": "Práctica",
+    "pending": "Video pendiente de publicación",
+    "play": "Reproducir aquí",
+    "youtube": "Ver en YouTube",
+    "captions": "Subtítulos en GitHub",
+    "topics": [
+      "Von Neumann, registros y ciclo de instrucción",
+      "Buses, tri-estado y micro-palabra",
+      "Caché L1I / L1D / L2",
+      "Memoria virtual y Page Fault",
+      "E/S mapeada: teclado y LCD",
+      "ISA y editor CRUD",
+      "Kanban y Gitflow",
+      "Computación cuántica y Qiskit"
+    ]
+  },
+  "quantum": {
+    "eyebrow": "Computación cuántica",
+    "title": "Entrelazamiento en dos qubits",
+    "description": "El script bell_state.py aplica Hadamard al qubit 0, CNOT entre ambos qubits y 1024 mediciones con Qiskit AerSimulator.",
+    "circuitAlt": "Circuito Qiskit con puertas H, CNOT y medición",
+    "chartAlt": "Histograma de resultados 00, 01, 10 y 11",
+    "circuitCaption": "Circuito: superposición con H, entrelazamiento con CNOT y medición de dos qubits.",
+    "chartCaption": "Histograma de 1024 mediciones: aproximadamente la mitad 00 y la mitad 11; 01 y 10 no aparecen en la simulación ideal.",
+    "disclaimer": "Los conteos exactos de 00 y 11 dependen del muestreo; las probabilidades teóricas son 50 % y 50 %.",
+    "codeLink": "Consultar código Python y reproducir experimento"
+  },
+  "links": {
+    "eyebrow": "Material de entrega",
+    "title": "Enlaces importantes",
+    "description": "Todos los enlaces disponibles proceden del repositorio del equipo. La presentación final se agregará después.",
+    "pending": "Enlace pendiente",
+    "items": [
+      {
+        "title": "Repositorio GitHub",
+        "description": "Código fuente, documentación y Pull Requests."
+      },
+      {
+        "title": "Tablero Kanban",
+        "description": "Issues y seguimiento del proyecto en GitHub."
+      },
+      {
+        "title": "Simulador /copy",
+        "description": "Crea una copia individual de Google Sheets."
+      },
+      {
+        "title": "Diapositivas finales",
+        "description": "Se agregarán al preparar la defensa."
+      }
+    ]
+  },
+  "footer": {
+    "text": "Proyecto académico · Arquitectura de Computadoras · UCB",
+    "top": "Volver arriba ↑"
+  }
+}
