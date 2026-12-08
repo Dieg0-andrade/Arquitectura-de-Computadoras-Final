@@ -1001,11 +1001,13 @@ El módulo cuántico prepara el **estado de Bell** |Φ⁺⟩ = (|00⟩ + |11⟩)
 | 5 | E/S mapeada: teclado y LCD | *pendiente* | *pendiente* |
 | 6 | ISA y editor CRUD | [Ver teoría](https://youtu.be/YDxlzXyss4w) | [Ver práctica](https://youtu.be/onc4G956Z5o) |
 | 7 | Kanban y Gitflow | *pendiente* | *pendiente* |
-| 8 | Computación cuántica y Qiskit | *pendiente* | *pendiente* |
+| 8 | Computación cuántica y Qiskit | [Ver teoría](https://youtu.be/m3I_KXxxWBY) | [Ver práctica](https://youtu.be/bf6NK4VNCW0) |
 
 **Par 4 — Subtítulos:** [Teoría ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-4-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-4-practica-es.en.srt).
 
 **Par 6 — Subtítulos:** [Teoría ES](videos/subtitulos/par-6-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-6-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-6-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-6-practica-es.en.srt).
+
+**Par 8 — Subtítulos:** [Teoría ES](videos/subtitulos/par-8-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-8-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-8-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-8-practica-es.en.srt).
 
 ---
 
