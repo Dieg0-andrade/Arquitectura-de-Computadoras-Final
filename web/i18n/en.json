@@ -1,0 +1,170 @@
+{
+  "pageTitle": "Los Tigris | Computer Architecture",
+  "ui": {
+    "skip": "Skip to content"
+  },
+  "nav": {
+    "team": "Team",
+    "simulator": "Simulator",
+    "videos": "Videos",
+    "quantum": "Quantum",
+    "links": "Links"
+  },
+  "hero": {
+    "eyebrow": "Universidad Católica Boliviana · SIS-131",
+    "title": "A classical CPU, from end to end.",
+    "description": "Explore our 8-bit CPU simulator in Google Sheets, including virtual memory, buses, cache, the program editor, and our Bell-state quantum experiment.",
+    "openSimulator": "Make a simulator copy",
+    "watchVideos": "Browse videos",
+    "teacherLabel": "Instructor:",
+    "statPages": "virtual pages",
+    "statFrames": "physical frames",
+    "statShots": "Qiskit measurements"
+  },
+  "team": {
+    "eyebrow": "Our team",
+    "title": "Three members, one simulator.",
+    "description": "Roles are based on responsibilities documented in the repository. Formal portraits will be added when team members provide them.",
+    "pendingPhoto": "Formal portrait pending",
+    "members": [
+      {
+        "name": "Adrian Rada",
+        "initials": "AR",
+        "role": "CPU architecture and control",
+        "bio": "Responsible for registers, ISA, tri-state buses, control word, control unit, and execution panel. Also contributes to visual identity and technical documentation."
+      },
+      {
+        "name": "Daniel Roca",
+        "initials": "DR",
+        "role": "Virtual memory, Qiskit and portal",
+        "bio": "Develops the MMU, page frames, Swap, page faults, FIFO/LRU, and virtual loader. Also contributes test cases, the Bell-state circuit, and this portal."
+      },
+      {
+        "name": "Diego Andrade",
+        "initials": "DA",
+        "role": "Cache, I/O and program editor",
+        "bio": "Works on L1/L2 caches, keyboard, LCD, peripheral integration, and the CRUD program editor. Coordinates the repository and the team's project board."
+      }
+    ]
+  },
+  "simulator": {
+    "eyebrow": "Computer architecture",
+    "title": "8-bit CPU simulator",
+    "description": "The system integrates the instruction cycle, registers, tri-state buses, control word, virtual memory, cache, keyboard, LCD and two-pass assembler.",
+    "copyTitle": "Try the simulator",
+    "copyNote": "The /copy link creates an independent spreadsheet. It does not modify the team's original sheet.",
+    "copyButton": "Open Google Sheets copy",
+    "features": [
+      {
+        "title": "CPU and micro-operations",
+        "description": "AX, BX, CX and DX registers, Fetch/Decode/Execute, control word, and bus signals."
+      },
+      {
+        "title": "Virtual memory",
+        "description": "16 pages, 8 frames, page faults, Swap, and FIFO/LRU replacement with dirty write-back."
+      },
+      {
+        "title": "Cache hierarchy",
+        "description": "L1I, L1D and L2, hit/miss behavior, and RAM access through the MMU."
+      },
+      {
+        "title": "Input/output",
+        "description": "Memory-mapped keyboard and LCD, IN reads and OUT writes."
+      },
+      {
+        "title": "Assembler and CRUD",
+        "description": "Two-pass translation, program catalog, and an editor to create, edit, save and delete programs."
+      },
+      {
+        "title": "Execution and tests",
+        "description": "Control Center, step-by-step execution, registers, logs, and integrated test suites."
+      }
+    ]
+  },
+  "docs": {
+    "eyebrow": "Technical guides",
+    "title": "Documentation to explore and reproduce",
+    "description": "Consult the architecture, memory maps, test evidence, and quantum implementation in the repository.",
+    "open": "Open document",
+    "items": [
+      {
+        "title": "Technical README (EN)",
+        "description": "Architecture, ISA, control word and user guide."
+      },
+      {
+        "title": "Virtual memory",
+        "description": "Bilingual maps, page faults, FIFO/LRU, and real screenshots."
+      },
+      {
+        "title": "Cache, I/O and editor",
+        "description": "Cache hierarchy, keyboard/LCD and CRUD editor."
+      },
+      {
+        "title": "Simulator tests",
+        "description": "Recorded verification cases and evidence."
+      }
+    ]
+  },
+  "videos": {
+    "eyebrow": "Bilingual video gallery",
+    "title": "8 pairs: theory and practice",
+    "description": "Published videos play here. Missing videos are clearly marked as pending.",
+    "progress": "videos with confirmed links",
+    "pair": "PAIR",
+    "theory": "Theory",
+    "practice": "Practice",
+    "pending": "Video not published yet",
+    "play": "Play here",
+    "youtube": "Watch on YouTube",
+    "captions": "Captions on GitHub",
+    "topics": [
+      "Von Neumann, registers and instruction cycle",
+      "Buses, tri-state buffers and control word",
+      "L1I / L1D / L2 cache",
+      "Virtual memory and page faults",
+      "Memory-mapped I/O: keyboard and LCD",
+      "ISA and CRUD program editor",
+      "Kanban and Gitflow",
+      "Quantum computing and Qiskit"
+    ]
+  },
+  "quantum": {
+    "eyebrow": "Quantum computing",
+    "title": "Entanglement with two qubits",
+    "description": "The bell_state.py script applies Hadamard to qubit 0, CNOT between the two qubits, and 1,024 measurements with Qiskit AerSimulator.",
+    "circuitAlt": "Qiskit circuit with H, CNOT and measurement gates",
+    "chartAlt": "Histogram of 00, 01, 10 and 11 measurement outcomes",
+    "circuitCaption": "Circuit: H produces superposition, CNOT creates entanglement, and both qubits are measured.",
+    "chartCaption": "Histogram of 1,024 measurements: roughly half 00 and half 11; 01 and 10 do not occur in the ideal simulation.",
+    "disclaimer": "Exact 00/11 counts depend on sampling; theoretical probabilities are 50% and 50%.",
+    "codeLink": "View the Python code and reproduce the experiment"
+  },
+  "links": {
+    "eyebrow": "Submission resources",
+    "title": "Important links",
+    "description": "Available links are sourced from the team's repository. The final presentation will be linked later.",
+    "pending": "Link pending",
+    "items": [
+      {
+        "title": "GitHub repository",
+        "description": "Source code, documentation and pull requests."
+      },
+      {
+        "title": "Kanban board",
+        "description": "GitHub issues and project tracking."
+      },
+      {
+        "title": "Simulator /copy",
+        "description": "Create your own Google Sheets copy."
+      },
+      {
+        "title": "Final slides",
+        "description": "Will be added when the defense deck is ready."
+      }
+    ]
+  },
+  "footer": {
+    "text": "Academic project · Computer Architecture · UCB",
+    "top": "Back to top ↑"
+  }
+}

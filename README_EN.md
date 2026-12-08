@@ -1014,12 +1014,16 @@ The quantum module prepares the **Bell state** |Φ⁺⟩ = (|00⟩ + |11⟩)/√
 |---|---|---|---|
 | 1 | Von Neumann, registers and instruction cycle | *pending* | *pending* |
 | 2 | Buses, tri-state buffers and control word | *pending* | *pending* |
-| 3 | L1I / L1D / L2 cache hierarchy | *pending* | *pending* |
+| 3 | L1I / L1D / L2 cache hierarchy | [Watch theory](https://youtu.be/1gSlGeEeCpo) | [Watch practice](https://youtu.be/UJ8YOMhJy3s) |
 | 4 | Virtual memory and page faults | [Watch theory](https://youtu.be/wI_SuY3cmk8) | [Watch practice](https://youtu.be/OCP_KuqJXXw) |
-| 5 | Memory-mapped I/O: keyboard and LCD | *pending* | *pending* |
+| 5 | Memory-mapped I/O: keyboard and LCD | [Watch theory](https://youtu.be/whX2i6e634Y) | [Watch practice](https://youtu.be/Vo1PL_1NlZQ) |
 | 6 | ISA and CRUD editor | [Watch theory](https://youtu.be/YDxlzXyss4w) | [Watch practice](https://youtu.be/onc4G956Z5o) |
 | 7 | Kanban and Gitflow | *pending* | *pending* |
 | 8 | Quantum computing and Qiskit | [Watch theory](https://youtu.be/m3I_KXxxWBY) | [Watch practice](https://youtu.be/bf6NK4VNCW0) |
+
+**Pair 3 — Captions:** [Theory ES](videos/subtitulos/par-3-teoria-cache.es.srt) · [Theory EN](videos/subtitulos/par-3-teoria-cache.en.srt) · [Practice ES](videos/subtitulos/par-3-practica-cache.es.srt) · [Practice EN](videos/subtitulos/par-3-practica-cache.en.srt).
+
+**Pair 5 — Captions:** [Theory ES](videos/subtitulos/par-5-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-5-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-5-practica-es.es.srt) · *Practice EN pending: SRT is empty on main*.
 
 **Pair 4 — Captions:** [Theory ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-4-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-4-practica-es.en.srt).
 
