@@ -1,7 +1,7 @@
 # Virtual memory — module and verification (English)
 
 **Project:** 8-bit CPU Simulator, Los Tigris — Computer Architecture.  
-**Task:** 26, Issue #27.  
+**Task:** Implementation 26, Issue #27; expanded documentation Issue #28.  
 **Implementation:** Google Sheets and Apps Script.
 
 ## 1. Memory organization
@@ -81,3 +81,117 @@ In a **personal copy** of Google Sheets, paste `dist/SimuladorCompleto.gs`, refr
 The suite checks scattered accesses, FIFO, LRU, dirty write-back, no write-back for clean pages, and protection of VPN 15. The Node-based emulator does not check actual spreadsheet rendering or colors; therefore the real Apps Script results must be checked separately. Record actual execution results in [`testing.md`](testing.md).
 
 **Español:** [`memoria-virtual.md`](memoria-virtual.md).
+---
+
+## 9. Complete memory maps (Issue #28)
+
+![Schematic showing 16 virtual pages and 8 physical RAM frames](imagenes/virtual-memory-map-en.svg)
+
+> This is a map of **address ranges and capacities**, not a fixed runtime mapping. VPN 0–14 can move between physical frames; only VPN 15 is permanently pinned to PFN 7.
+
+### All 16 virtual pages
+
+Each page holds 32 bytes (20h). A virtual address is **9 bits: a 4-bit VPN plus a 5-bit offset**.
+
+| VPN | Virtual range | Segment | VPN | Virtual range | Segment |
+|---:|---|---|---:|---|---|
+| 0 | 000h–01Fh | Code | 8 | 100h–11Fh | Data |
+| 1 | 020h–03Fh | Code | 9 | 120h–13Fh | Data |
+| 2 | 040h–05Fh | Code | 10 | 140h–15Fh | Data |
+| 3 | 060h–07Fh | Code | 11 | 160h–17Fh | Data |
+| 4 | 080h–09Fh | Code | 12 | 180h–19Fh | Data |
+| 5 | 0A0h–0BFh | Code | 13 | 1A0h–1BFh | Data |
+| 6 | 0C0h–0DFh | Code | 14 | 1C0h–1DFh | Data |
+| 7 | 0E0h–0FFh | Code | 15 | 1E0h–1FFh | Pinned I/O |
+
+### All 8 physical frames
+
+A physical address is **8 bits: a 3-bit PFN plus a 5-bit offset**.
+
+| PFN | Physical range | Purpose |
+|---:|---|---|
+| 0 | 00h–1Fh | Replaceable |
+| 1 | 20h–3Fh | Replaceable |
+| 2 | 40h–5Fh | Replaceable |
+| 3 | 60h–7Fh | Replaceable |
+| 4 | 80h–9Fh | Replaceable |
+| 5 | A0h–BFh | Replaceable |
+| 6 | C0h–DFh | Replaceable |
+| 7 | E0h–FFh | **Reserved: VPN 15, I/O** |
+
+Seven replaceable frames hold **224 B** of program code/data. The remaining **32 B** belong to memory-mapped I/O.
+
+## 10. Page table, bit-by-bit, and calculated translations
+
+| `TablaMarcos` field | Values | Behavior |
+|---|---|---|
+| `VPN` | 0–15 (4 bits) | Virtual page index; it is not modified by execution. |
+| `Present (P)` | 1 = in RAM; 0 = absent | A `P=0` reference causes a page fault; the PFN is blank. |
+| `PFN` | 0–7 (3 bits), or blank | Physical resident frame; PFN 7 is reserved for VPN 15. |
+| `Dirty` | 1 = written; 0 = no pending writes | A dirty victim is written back to Swap before eviction. |
+| `Ref` | 1 = referenced; 0 = not accessed after loading | Reads and writes set it; LRU uses **access timestamps**, not just this one-bit flag. |
+
+**Worked example A — `103h → 023h` (hypothetical mapping):**
+
+1. `103h` = decimal 259 = 9-bit binary `1 0000 0011`.
+2. `VPN = 259 >> 5 = 8`; `offset = 259 & 31 = 3` (`03h`).
+3. Assume the page table contains **VPN 8 → P=1, PFN=1**.
+4. `physical address = 1 × 32 + 3 = decimal 35 = 023h` (bits: `001 00011`).
+5. If `P=0`, there is no current physical address until the page-fault handler loads the page.
+
+**Worked example B — actual Google Sheets observation, December 8, 2026:**
+
+In virtual mode, the data operand `[20h]` in `STORE [20h], AX` becomes virtual address **`120h` = VPN 9, offset `00h`**. VPN 9 was missing, so a page fault loaded **VPN 9 into PFN 1**. The physical address became **`020h`** (`1 × 32 + 0`). The final VPN 9 entry showed **`P=1, PFN=1, Dirty=1, Ref=1`**, with **1 page fault**, **0 evictions**, and the I/O page still pinned at VPN 15 → PFN 7.
+
+## 11. FIFO versus LRU: eviction and dirty-page write-back
+
+Assume the **seven replaceable frames are full**: VPN 0–6 loaded into PFN 0–6 in that order. VPN 0 is accessed once more, and then missing VPN 8 is requested.
+
+| Policy | What determines priority | Victim when loading VPN 8 | Why |
+|---|---|---|---|
+| **FIFO** | Earliest **load** | **VPN 0**, PFN 0 | It was loaded first; recent use does not refresh FIFO order. |
+| **LRU** | Oldest **last access** | **VPN 1**, PFN 1 | VPN 0 was just accessed; VPN 1 is now least recently used. |
+
+**Verified dirty write-back (test VM-04):**
+
+1. The test fills VPN 0's Swap page with `11h`, loads VPN 0–6, and writes `ABh` to virtual address `003h`, setting VPN 0 **Dirty=1**.
+2. Requesting VPN 8 with FIFO and no free frames evicts VPN 0. The handler writes its **32 RAM bytes to VPN 0 in Swap**, including `003h = ABh`.
+3. VPN 0 becomes nonresident (`P=0`), its cache lines are invalidated, and VPN 8 takes PFN 0. Page-fault and eviction counters increase.
+4. Accessing `003h` again causes another fault; VPN 0 reloads from Swap and **`ABh`** is recovered.
+
+**Clean-page control test VM-05:** `Dirty=0` means the eviction does **not** overwrite the previous Swap contents. Cache *write-through* into RAM and page-level *write-back* from RAM to Swap are separate operations.
+
+## 12. Reproduce and record a real page fault in Google Sheets
+
+**Safety:** use **File → Make a copy** first. Do not hand-edit `P/PFN/Dirty/Ref`, and do not rerun `Preparar libro` once the experiment starts.
+
+1. Open the **Código** sheet. Clear **E4:E103 only** and enter one assembly line per cell, starting at E4:
+
+   ```asm
+   .code
+   MOV AX, 05h
+   STORE [20h], AX
+   LOAD BX, [20h]
+   HLT
+   ```
+
+2. Choose **Simulador CPU → Avanzado → Ensamblar en memoria virtual**. Confirm the message **“Programa cargado en memoria virtual y Swap”**. VPN 0 may be preloaded into PFN 0, and page faults initially stay at 0.
+3. Choose **Simulador CPU → Avanzado → Ejecutar hasta HLT**. The write to virtual address `120h` causes a VPN 9 page fault, then the CPU executes the subsequent read.
+4. In **TablaMarcos**, inspect the **VPN 9** row: `P=1, PFN=1, Dirty=1, Ref=1`. The **G16:H18** panel should read `PAGE FAULT / VPN 9`, `Marco asignado / PFN 1`, and `Víctima / Ninguna`. The **H23:H25** counters show `1 / 0 / PFN 1`.
+5. Check the **Log** sheet's G–J columns, row 17, for the latest `PAGE FAULT` event. If your values differ, preserve your screenshot and verify that you ran **until HLT** after virtual assembly.
+6. For an automated check of replacement algorithms, choose **Simulador CPU → Pruebas → Memoria virtual final**. The report should show **6/6 passed** (VM-01 through VM-06). The suite restores its original state after finishing, so temporary evictions may not remain visible.
+
+**Real Google Sheets screenshots to include with the hand-in** (the SVG in section 9 is a schematic **not** a screenshot):
+
+- `estado-inicial.png`: initial `TablaMarcos` showing VPN 0 and 15 present, FIFO, and 0 faults/0 evictions.
+- `page-fault-vpn9.png`: VPN 9 in PFN 1, Dirty and Ref set, page-fault panel, 1 fault and 0 evictions.
+- `pruebas-6-de-6.png`: test dialog displaying **“Pruebas: 6/6 aprobados”** with FIFO, LRU, dirty/clean pages, and fixed VPN 15 cases.
+
+These states were visually confirmed in the **December 8, 2026** exercise. **The original PNG screenshots still need to be added to the repository**; describing them here does not mean they are attached.
+
+## 13. Traceability
+
+- Implementation: [`MMU.gs`](../src/MMU.gs), [`TablaMarcos.gs`](../src/TablaMarcos.gs), [`ManejadorFallos.gs`](../src/ManejadorFallos.gs), [`Ensamblador.gs`](../src/Ensamblador.gs).
+- Apps Script regression suite: [`PruebasMemoriaVirtualFinal.gs`](../src/pruebas/PruebasMemoriaVirtualFinal.gs).
+- Bilingual test results: [`testing.md`](testing.md).
+- Spanish equivalent: [`memoria-virtual.md`](memoria-virtual.md).
