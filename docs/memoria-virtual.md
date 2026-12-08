@@ -181,13 +181,21 @@ Se parte de los **siete marcos reemplazables ocupados**: VPN 0, 1, 2, 3, 4, 5 y 
 5. Comprueba el evento registrado en la hoja **Log** (columnas G–J, fila 17). Si observas un estado distinto, conserva la captura y revisa que realmente se ejecutó *hasta HLT* después de ensamblar.
 6. Para comprobar las políticas sin alterar permanentemente el escenario, ejecuta **Simulador CPU → Pruebas → Memoria virtual final**. El cuadro de resultados debe mostrar **6/6 aprobadas**: VM-01 a VM-06. La suite restaura el estado original al terminar; no se espera ver sus reemplazos reflejados permanentemente en la tabla.
 
-**Capturas que deben guardarse para acompañar la entrega** (son capturas **reales de Sheets**, distintas del esquema SVG de la sección 9):
+**Evidencia gráfica real de Google Sheets — 08/12/2026:** los siguientes PNG son **recortes de las capturas de pantalla proporcionadas durante la validación**, convertidos a alto contraste para leer los valores; no son datos inventados ni representaciones generadas del simulador.
 
-- `estado-inicial.png`: `TablaMarcos`, VPN 0 y 15 residentes, `FIFO`, 0 fallos y 0 desalojos.
-- `page-fault-vpn9.png`: VPN 9 en PFN 1, bits Dirty/Ref activos, panel del fallo, contador 1 y 0 desalojos.
-- `pruebas-6-de-6.png`: ventana «Pruebas: 6/6 aprobados» con FIFO, LRU, Dirty, página limpia y VPN 15.
+**Estado inicial — VPN 0 y 15 presentes, FIFO, 0 fallos / 0 desalojos**
 
-En la sesión del **08/12/2026** se observaron los tres estados anteriores. **Los PNG originales aún deben copiarse al repositorio**; no se consideran adjuntos solo por estar descritos aquí. El esquema SVG es un **mapa explicativo, no una captura de pantalla**.
+![Estado inicial de TablaMarcos, antes de ejecutar instrucciones](imagenes/estado-inicial.png)
+
+**Page Fault reproducido — VPN 9 → PFN 1; P/Dirty/Ref = 1; un fallo, sin desalojo**
+
+![Page Fault real registrado en TablaMarcos al ejecutar STORE](imagenes/page-fault-vpn9.png)
+
+**Verificación final — 6 de 6 pruebas aprobadas**
+
+![Resultados de la suite de memoria virtual: 6 de 6 aprobadas](imagenes/pruebas-6-de-6.png)
+
+Los **tres PNG están versionados** en `docs/imagenes/`. El diagrama SVG de la sección 9 es un **mapa didáctico independiente**, no una captura real. El caso de reemplazo FIFO/LRU y Dirty Write-Back se comprueba mediante el resultado 6/6 y el código de prueba; el fallo visual individual presentado aquí no necesitó reemplazar ninguna página.
 
 ## 13. Trazabilidad
 

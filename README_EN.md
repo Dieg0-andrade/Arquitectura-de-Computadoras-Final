@@ -494,7 +494,7 @@ The simulator itself generated this table (control word and bus state of every s
 
 **FIFO/LRU and Dirty:** with VPN 0–6 occupying the seven replaceable frames, rereading VPN 0 before requesting VPN 8 evicts VPN 0 under **FIFO**, but VPN 1 under **LRU**. Dirty victims write their 32 RAM bytes to Swap; clean victims do not.
 
-**Reproduction and tests:** the assembly example, required real screenshots and step-by-step procedure appear in the [technical guide](docs/virtual-memory.md#12-reproduce-and-record-a-real-page-fault-in-google-sheets). The Google Sheets copy returned **6/6 passed** under **Simulador CPU → Pruebas → Memoria virtual final**. The original PNG screenshots still need to be attached to the repository.
+**Reproduction and tests:** the assembly example, required real screenshots and step-by-step procedure appear in the [technical guide](docs/virtual-memory.md#12-reproduce-and-record-a-real-page-fault-in-google-sheets). The Google Sheets copy returned **6/6 passed** under **Simulador CPU → Pruebas → Memoria virtual final**. The **three cropped, high-contrast PNG screenshots** are now available: [initial state](docs/imagenes/estado-inicial.png), [VPN 9 page fault](docs/imagenes/page-fault-vpn9.png), and [6/6 test report](docs/imagenes/pruebas-6-de-6.png). All are also embedded in the bilingual technical guide.
 
 ---
 
