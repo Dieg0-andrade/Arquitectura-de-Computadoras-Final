@@ -1,0 +1,141 @@
+1
+00:00:01,280 --> 00:00:03,400
+Buenos días. Mi nombre es Diego Andrade.
+
+2
+00:00:03,400 --> 00:00:09,160
+Soy del grupo Los Tigris y en este video
+voy a crear, para nuestra CPU
+
+3
+00:00:09,160 --> 00:00:15,320
+de 8 bits, un programa que voy a guardar.
+Después voy a cambiar una instrucción para
+
+4
+00:00:15,320 --> 00:00:23,360
+ver el resultado en nuestro simulador.
+Primero abrimos el Centro de Control.
+
+5
+00:00:23,360 --> 00:00:28,240
+Aquí abrimos el Editor
+para crear nuestro programa.
+
+6
+00:00:28,240 --> 00:00:36,960
+El programa va a cargar el valor 10
+en el acumulador AX
+
+7
+00:00:36,960 --> 00:00:48,720
+y se va a detener en HLT. Pulsamos «Nuevo»
+y le ponemos de nombre «Demo 10».
+
+8
+00:00:48,720 --> 00:00:57,320
+Aquí indicamos que se cargue el número 10
+en el acumulador AX. Guardamos el programa.
+
+9
+00:01:04,400 --> 00:01:23,680
+Aparece «Programa guardado».
+Pulsamos «Ensamblar y ejecutar».
+
+10
+00:01:23,680 --> 00:01:29,000
+Ahora tenemos el programa cargado en memoria.
+Para que la ejecución sea más rápida,
+
+11
+00:01:29,000 --> 00:01:34,480
+elegimos avanzar por instrucción
+y ajustamos la velocidad.
+
+12
+00:01:34,480 --> 00:01:40,440
+Pulsamos «Ejecutar» y el programa
+empieza a correr. Vamos a ver cómo
+
+13
+00:01:40,440 --> 00:01:48,800
+el acumulador AX termina con el valor 0A,
+que en decimal equivale a 10.
+
+14
+00:01:48,800 --> 00:02:00,840
+También veremos cómo la CPU pasa de
+«Ejecutando» a «Detenido» al llegar a HLT.
+
+15
+00:02:00,840 --> 00:02:05,680
+Como podemos ver, el programa ya terminó.
+Se detuvo en HLT.
+
+16
+00:02:05,680 --> 00:02:11,080
+También podemos editar el programa
+que acabamos de crear. Por ejemplo,
+
+17
+00:02:11,080 --> 00:02:17,520
+vamos a cambiar el resultado de 10 a 12.
+Aquí elegimos «Demo 10»,
+
+18
+00:02:17,520 --> 00:02:33,160
+el programa que creamos antes. Cambiamos
+el 10 por un 12 y pulsamos «Guardar».
+
+19
+00:02:33,160 --> 00:02:39,840
+Se guarda el programa. Pulsamos «Ensamblar
+y ejecutar» para cargarlo en memoria.
+
+20
+00:02:51,160 --> 00:02:58,480
+La CPU y sus registros se reiniciaron.
+Ya tenemos nuevamente
+
+21
+00:02:58,480 --> 00:03:05,600
+el programa cargado en memoria.
+Para ponerlo en marcha, pulsamos «Ejecutar».
+
+22
+00:03:05,600 --> 00:03:09,560
+El programa está corriendo. Vamos a ver
+cómo el acumulador AX
+
+23
+00:03:09,560 --> 00:03:23,160
+termina con el valor 0C.
+También lo podemos ver aquí abajo.
+
+24
+00:03:23,160 --> 00:03:32,760
+Ahí está: 0Ch, que equivale a 12 en decimal.
+El programa se va a detener en HLT.
+
+25
+00:03:34,480 --> 00:03:39,440
+El estado de la CPU pasa a «Detenido».
+También podemos eliminar
+
+26
+00:03:39,440 --> 00:03:48,040
+el programa. Para eso, abrimos el Editor.
+
+27
+00:03:48,040 --> 00:03:50,440
+Seleccionamos el programa que creamos
+
+28
+00:03:50,440 --> 00:03:59,240
+y pulsamos «Borrar». Nos pregunta si
+queremos borrarlo. Confirmamos que sí.
+
+29
+00:03:59,240 --> 00:04:07,360
+El programa se elimina. Como pueden ver,
+ya no aparece en la lista. Muchas gracias.

@@ -1,0 +1,141 @@
+1
+00:00:01,280 --> 00:00:03,400
+Good morning. My name is Diego Andrade.
+
+2
+00:00:03,400 --> 00:00:09,160
+I'm part of Los Tigris. In this video,
+I'll create a program for our
+
+3
+00:00:09,160 --> 00:00:15,320
+8-bit CPU. I'll save the program
+and then change one instruction
+
+4
+00:00:15,320 --> 00:00:23,360
+to see the result in our simulator.
+First, we open the Control Center.
+
+5
+00:00:23,360 --> 00:00:28,240
+Here we open the Editor
+to create our program.
+
+6
+00:00:28,240 --> 00:00:36,960
+The program will load the value 10
+into the AX accumulator
+
+7
+00:00:36,960 --> 00:00:48,720
+and stop at HLT. We click “Nuevo”
+and name the program “Demo 10.”
+
+8
+00:00:48,720 --> 00:00:57,320
+Here we tell the CPU to load 10 into AX.
+Then we save the program.
+
+9
+00:01:04,400 --> 00:01:23,680
+“Programa guardado” confirms it was saved.
+We click “Ensamblar y ejecutar.”
+
+10
+00:01:23,680 --> 00:01:29,000
+The program is now in memory.
+To make it run faster,
+
+11
+00:01:29,000 --> 00:01:34,480
+we select instruction mode
+and adjust the execution speed.
+
+12
+00:01:34,480 --> 00:01:40,440
+We click “Ejecutar” and the program
+starts running. We'll see the value
+
+13
+00:01:40,440 --> 00:01:48,800
+in the AX accumulator reach 0A,
+which equals 10 in decimal.
+
+14
+00:01:48,800 --> 00:02:00,840
+We'll also see the CPU go from running
+to stopped when it reaches HLT.
+
+15
+00:02:00,840 --> 00:02:05,680
+As you can see, the program has finished.
+It stopped at HLT.
+
+16
+00:02:05,680 --> 00:02:11,080
+We can also edit the program
+we just created. For example,
+
+17
+00:02:11,080 --> 00:02:17,520
+let's change the result from 10 to 12.
+Here we select “Demo 10,”
+
+18
+00:02:17,520 --> 00:02:33,160
+the program we created earlier. We change
+10 to 12 and click “Guardar.”
+
+19
+00:02:33,160 --> 00:02:39,840
+The program is saved. We click “Ensamblar
+y ejecutar” to load it into memory.
+
+20
+00:02:51,160 --> 00:02:58,480
+The CPU and its registers have been reset.
+Once again, we have
+
+21
+00:02:58,480 --> 00:03:05,600
+the program loaded into memory.
+To run it, we click “Ejecutar.”
+
+22
+00:03:05,600 --> 00:03:09,560
+The program is running. We'll see
+the AX accumulator
+
+23
+00:03:09,560 --> 00:03:23,160
+reach the value 0C.
+We can also see it down here.
+
+24
+00:03:23,160 --> 00:03:32,760
+There it is: 0Ch, which is 12 in decimal.
+The program will stop at HLT.
+
+25
+00:03:34,480 --> 00:03:39,440
+The CPU status changes to “Detenido.”
+We can also delete
+
+26
+00:03:39,440 --> 00:03:48,040
+the program. To do that, we open the Editor.
+
+27
+00:03:48,040 --> 00:03:50,440
+We select the program we created
+
+28
+00:03:50,440 --> 00:03:59,240
+and click “Borrar.” The editor asks
+if we want to delete it. We confirm.
+
+29
+00:03:59,240 --> 00:04:07,360
+The program is deleted. As you can see,
+it's gone from the list. Thank you.
