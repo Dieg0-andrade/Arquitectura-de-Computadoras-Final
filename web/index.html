@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142a3e">
+  <meta name="description" content="Los Tigris · Arquitectura de Computadoras · simulador de CPU de 8 bits, videos bilingües y circuito cuántico de Bell.">
+  <title>Los Tigris | Arquitectura de Computadoras</title>
+  <link rel="icon" href="img/logo-los-tigris.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#inicio" data-i18n="ui.skip">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Los Tigris — Inicio">
+        <img src="img/logo-los-tigris.jpg" alt="Los Tigris" width="44" height="44">
+        <span><strong>LOS TIGRIS</strong><small>UCB · SIS-131</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#equipo" data-i18n="nav.team">Equipo</a>
+        <a href="#simulador" data-i18n="nav.simulator">Simulador</a>
+        <a href="#videos" data-i18n="nav.videos">Videos</a>
+        <a href="#cuantica" data-i18n="nav.quantum">Cuántica</a>
+        <a href="#enlaces" data-i18n="nav.links">Enlaces</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button id="lang-es" type="button" lang="es" aria-pressed="true">ES</button>
+        <button id="lang-en" type="button" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Universidad Católica Boliviana · SIS-131</p>
+          <h1 data-i18n="hero.title">Una CPU clásica, de principio a fin.</h1>
+          <p class="hero-lead" data-i18n="hero.description">Explora nuestro simulador de CPU de 8 bits en Google Sheets, su memoria virtual, buses, caché, editor de programas y experimento cuántico de Bell.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://docs.google.com/spreadsheets/d/13oXSHVaRQuWlUSj4PYN13QRjcHq-YjIuygGE0FeFRxw/copy" target="_blank" rel="noopener noreferrer" data-i18n="hero.openSimulator">Crear copia del simulador</a>
+            <a class="button button-ghost" href="#videos" data-i18n="hero.watchVideos">Explorar videos</a>
+          </div>
+          <p class="hero-instructor"><span data-i18n="hero.teacherLabel">Docente:</span> <strong>Ing. Paulo César Loayza Carrasco</strong></p>
+        </div>
+        <div class="hero-visual" aria-label="Resumen de arquitectura">
+          <div class="chip"><span>CPU</span><strong>8 BIT</strong><small>AX · BX · CX · DX</small></div>
+          <div class="pipeline" aria-hidden="true">
+            <span>CPU</span><b>→</b><span>MMU</span><b>→</b><span>L1/L2</span><b>→</b><span>RAM</span>
+          </div>
+          <div class="hero-stats">
+            <div><strong>16</strong><span data-i18n="hero.statPages">páginas virtuales</span></div>
+            <div><strong>8</strong><span data-i18n="hero.statFrames">marcos físicos</span></div>
+            <div><strong>1024</strong><span data-i18n="hero.statShots">mediciones Qiskit</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipo" class="section">
+      <div class="container">
+        <p class="eyebrow" data-i18n="team.eyebrow">Nuestro equipo</p>
+        <h2 data-i18n="team.title">Tres integrantes, un simulador.</h2>
+        <p class="section-intro" data-i18n="team.description">Responsabilidades documentadas en el repositorio. Las fotos formales se añadirán cuando el equipo las proporcione.</p>
+        <div id="team-grid" class="card-grid team-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="simulador" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow" data-i18n="simulator.eyebrow">Arquitectura de computadoras</p>
+        <h2 data-i18n="simulator.title">Simulador CPU de 8 bits</h2>
+        <p class="section-intro" data-i18n="simulator.description">El sistema integra ciclo de instrucción, registros, buses tri-estado, micro-palabra, memoria virtual, caché, teclado, LCD y ensamblador de dos pasadas.</p>
+        <div id="feature-grid" class="feature-grid"></div>
+        <div class="resource-bar">
+          <div><strong data-i18n="simulator.copyTitle">Prueba el simulador</strong><p data-i18n="simulator.copyNote">El enlace /copy crea una hoja independiente. No modifica la hoja del equipo.</p></div>
+          <a class="button button-primary" href="https://docs.google.com/spreadsheets/d/13oXSHVaRQuWlUSj4PYN13QRjcHq-YjIuygGE0FeFRxw/copy" target="_blank" rel="noopener noreferrer" data-i18n="simulator.copyButton">Abrir copia de Google Sheets</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="documentacion" class="section">
+      <div class="container">
+        <p class="eyebrow" data-i18n="docs.eyebrow">Guías técnicas</p>
+        <h2 data-i18n="docs.title">Documentación para explorar y reproducir</h2>
+        <p class="section-intro" data-i18n="docs.description">Consulta la arquitectura, los mapas de memoria, las pruebas y la implementación cuántica en el repositorio.</p>
+        <div id="docs-grid" class="card-grid docs-grid"></div>
+      </div>
+    </section>
+
+    <section id="videos" class="section section-alt">
+      <div class="container">
+        <div class="section-heading-inline">
+          <div>
+            <p class="eyebrow" data-i18n="videos.eyebrow">Videoteca bilingüe</p>
+            <h2 data-i18n="videos.title">8 pares: teoría y práctica</h2>
+            <p class="section-intro" data-i18n="videos.description">Los videos publicados se reproducen aquí. Los que aún faltan figuran explícitamente como pendientes.</p>
+          </div>
+          <div id="video-progress" class="progress-stat" aria-live="polite">10 / 16</div>
+        </div>
+        <div id="video-gallery" class="video-gallery" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="cuantica" class="section">
+      <div class="container">
+        <p class="eyebrow" data-i18n="quantum.eyebrow">Computación cuántica</p>
+        <h2 data-i18n="quantum.title">Entrelazamiento en dos qubits</h2>
+        <p class="section-intro" data-i18n="quantum.description">El script bell_state.py aplica Hadamard al qubit 0, CNOT entre ambos qubits y 1024 mediciones con Qiskit AerSimulator.</p>
+        <div class="formula" aria-label="Estado de Bell Phi positivo">|Φ⁺⟩ = (|00⟩ + |11⟩) / √2</div>
+        <div class="quantum-grid">
+          <figure class="quantum-figure">
+            <img src="img/circuito.png" alt="Circuito Qiskit con puertas H, CNOT y medición" data-i18n-alt="quantum.circuitAlt" loading="lazy">
+            <figcaption data-i18n="quantum.circuitCaption">Circuito: superposición con H, entrelazamiento con CNOT y medición de dos qubits.</figcaption>
+          </figure>
+          <figure class="quantum-figure">
+            <img src="img/histograma.png" alt="Histograma de resultados 00, 01, 10 y 11" data-i18n-alt="quantum.chartAlt" loading="lazy">
+            <figcaption data-i18n="quantum.chartCaption">Histograma de 1024 mediciones: aproximadamente la mitad 00 y la mitad 11; 01 y 10 no aparecen en la simulación ideal.</figcaption>
+          </figure>
+        </div>
+        <p class="quantum-note" data-i18n="quantum.disclaimer">Los conteos exactos de 00 y 11 dependen del muestreo; las probabilidades teóricas son 50 % y 50 %.</p>
+        <a class="text-link" href="https://github.com/Dieg0-andrade/Arquitectura-de-Computadoras-Final/blob/main/cuantica/bell_state.py" target="_blank" rel="noopener noreferrer" data-i18n="quantum.codeLink">Consultar código Python y reproducir experimento</a>
+      </div>
+    </section>
+
+    <section id="enlaces" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow" data-i18n="links.eyebrow">Material de entrega</p>
+        <h2 data-i18n="links.title">Enlaces importantes</h2>
+        <p class="section-intro" data-i18n="links.description">Todos los enlaces disponibles proceden del repositorio del equipo. La presentación final se agregará después.</p>
+        <div id="links-grid" class="card-grid links-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>LOS TIGRIS</strong><span data-i18n="footer.text">Proyecto académico · Arquitectura de Computadoras · UCB</span></div>
+      <a href="#inicio" data-i18n="footer.top">Volver arriba ↑</a>
+    </div>
+  </footer>
+  <noscript><p class="noscript">Activa JavaScript / Enable JavaScript para usar el selector de idioma y la videoteca interactiva.</p></noscript>
+</body>
+</html>
