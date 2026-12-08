@@ -1,0 +1,209 @@
+1
+00:00:01,120 --> 00:00:05,560
+Hello, I'm Daniel from the Los Tigris team. In this
+video, we'll demonstrate how our
+
+2
+00:00:05,560 --> 00:00:10,920
+virtual memory system works by triggering a Page
+Fault and showing how the processor retrieves
+
+3
+00:00:10,920 --> 00:00:17,200
+pages from Swap using the FIFO page
+replacement algorithm. For this demonstration,
+
+4
+00:00:17,200 --> 00:00:22,400
+we'll use the Scattered Accesses program,
+which works with data stored across different
+
+5
+00:00:22,400 --> 00:00:27,440
+virtual pages. Since some of these pages
+are not initially loaded into RAM,
+
+6
+00:00:27,440 --> 00:00:36,760
+page faults will occur during execution,
+and our system will resolve them automatically.
+
+7
+00:00:36,760 --> 00:00:40,160
+This is our page table. Here,
+we can see which pages are present
+
+8
+00:00:40,160 --> 00:00:45,880
+in RAM and which are still absent. Each
+entry contains a virtual page number,
+
+9
+00:00:45,880 --> 00:00:53,320
+a Present bit, a physical frame number,
+and the Dirty and Ref bits, which track changes
+
+10
+00:00:53,320 --> 00:00:59,400
+and accesses. We can also see that the
+selected page replacement algorithm is FIFO,
+
+11
+00:00:59,400 --> 00:01:05,120
+which replaces the page that has been
+in memory the longest. Now let's begin
+
+12
+00:01:05,120 --> 00:01:26,400
+executing the program. First,
+we'll initialize the AX register to zero.
+
+13
+00:01:26,400 --> 00:01:34,560
+As we can see, the program is now
+running. The first
+
+14
+00:01:34,560 --> 00:01:39,240
+instruction has executed successfully, and
+the processor is ready to perform
+
+15
+00:01:39,240 --> 00:01:46,040
+the memory access. Now, the next
+instruction attempts to retrieve
+
+16
+00:01:46,040 --> 00:01:56,480
+data stored on a virtual page
+that has not yet been loaded into RAM.
+
+17
+00:02:02,800 --> 00:02:10,040
+As we can see, that instruction
+is executing, and the MMU detects
+
+18
+00:02:10,040 --> 00:02:17,000
+that the requested page is absent and
+triggers a Page Fault. The fault handler
+
+19
+00:02:17,000 --> 00:02:24,560
+looks up the page's data in Swap and determines
+which physical frame will hold it.
+
+20
+00:02:27,000 --> 00:02:32,280
+Now we can verify that
+the system recorded the page fault
+
+21
+00:02:32,280 --> 00:02:38,160
+and assigned a physical frame to the requested page.
+When no free frames remain, FIFO
+
+22
+00:02:38,160 --> 00:02:43,960
+selects a victim page to evict it
+and reuse its space. After loading the new
+
+23
+00:02:43,960 --> 00:02:49,560
+page, we update the table so the MMU
+can access the information correctly.
+
+24
+00:02:50,800 --> 00:03:00,840
+Important: if the Victim field shows
+'None', it means a free frame was used.
+
+25
+00:03:00,840 --> 00:03:06,560
+For this first fault, a frame was still
+available, so there was no need
+
+26
+00:03:06,560 --> 00:03:13,760
+to evict any page. The system loaded
+the requested page directly. In our RAM,
+
+27
+00:03:13,760 --> 00:03:20,120
+we can see the data belonging to
+the pages currently loaded. Each frame
+
+28
+00:03:20,120 --> 00:03:27,240
+holds 32 bytes and can be reused when
+the system needs to load another virtual page.
+
+29
+00:03:28,040 --> 00:03:33,200
+Swap, on the other hand, represents our
+secondary storage. This is where we keep
+
+30
+00:03:33,200 --> 00:03:38,080
+the virtual pages' data. When
+a Page Fault occurs, the system retrieves
+
+31
+00:03:38,080 --> 00:03:45,680
+the requested page's 32 bytes and
+loads them into the corresponding physical frame.
+
+32
+00:03:45,680 --> 00:03:49,320
+Now we'll continue with the full
+execution of the program to verify that
+
+33
+00:03:49,320 --> 00:03:55,000
+the processor can finish correctly
+after resolving those page faults.
+
+34
+00:03:56,080 --> 00:04:11,320
+So, here we'll select 'Ejecutar hasta HLT'
+(Run until HLT).
+
+35
+00:04:29,040 --> 00:04:36,400
+As we can see, the processor finishes
+execution with the HLT instruction.
+
+36
+00:04:36,960 --> 00:04:42,920
+The AX register contains 1C in hexadecimal,
+equivalent to 28 in decimal, which is the
+
+37
+00:04:42,920 --> 00:04:54,440
+expected result for our program. Next,
+we'll verify the catalog result.
+
+38
+00:04:54,440 --> 00:05:00,960
+Finally, we confirm that the program
+ran correctly. This demonstrates that
+
+39
+00:05:00,960 --> 00:05:05,760
+our system can detect page faults,
+retrieve data from Swap, manage
+
+40
+00:05:05,760 --> 00:05:10,680
+physical frames, and keep executing
+instructions without losing the required data.
+
+41
+00:05:11,200 --> 00:05:16,280
+This demonstration verifies the integrated
+operation of our MMU, page table,
+
+42
+00:05:16,280 --> 00:05:23,800
+Swap, and FIFO replacement mechanism
+in our 8-bit CPU simulator. Thank you.
