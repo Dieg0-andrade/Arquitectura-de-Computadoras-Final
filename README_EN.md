@@ -1000,11 +1000,13 @@ The quantum module prepares the **Bell state** |Φ⁺⟩ = (|00⟩ + |11⟩)/√
 | 5 | Memory-mapped I/O: keyboard and LCD | *pending* | *pending* |
 | 6 | ISA and CRUD editor | [Watch theory](https://youtu.be/YDxlzXyss4w) | [Watch practice](https://youtu.be/onc4G956Z5o) |
 | 7 | Kanban and Gitflow | *pending* | *pending* |
-| 8 | Quantum computing and Qiskit | *pending* | *pending* |
+| 8 | Quantum computing and Qiskit | [Watch theory](https://youtu.be/m3I_KXxxWBY) | [Watch practice](https://youtu.be/bf6NK4VNCW0) |
 
 **Pair 4 — Captions:** [Theory ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-4-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-4-practica-es.en.srt).
 
 **Pair 6 — Captions:** [Theory ES](videos/subtitulos/par-6-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-6-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-6-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-6-practica-es.en.srt).
+
+**Pair 8 — Captions:** [Theory ES](videos/subtitulos/par-8-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-8-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-8-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-8-practica-es.en.srt).
 
 ---
 
