@@ -1,0 +1,203 @@
+1
+00:00:00,560 --> 00:00:05,120
+Hola, soy Daniel, del equipo Los Tigris. En este video
+vamos a explicar el funcionamiento
+
+2
+00:00:05,120 --> 00:00:12,040
+de la ISA de nuestro simulador de CPU de 8 bits y cómo
+nuestro ensamblador de dos
+
+3
+00:00:12,040 --> 00:00:19,280
+pasadas convierte instrucciones escritas en lenguaje
+ensamblador a código máquina que
+
+4
+00:00:19,280 --> 00:00:25,120
+puede interpretar el procesador. ISA significa
+arquitectura del conjunto de
+
+5
+00:00:25,120 --> 00:00:33,520
+instrucciones. Es la especificación que define qué
+operaciones puede ejecutar nuestro procesador,
+
+6
+00:00:33,520 --> 00:00:39,000
+cómo se representan en código máquina y qué operandos
+utilizan. Nuestro simulador cuenta
+
+7
+00:00:39,000 --> 00:00:45,080
+con instrucciones de transferencia de datos, operaciones
+aritméticas, operaciones lógicas,
+
+8
+00:00:45,080 --> 00:00:51,600
+saltos condicionales e incondicionales y entrada y
+salida. Todas estas operaciones
+
+9
+00:00:51,600 --> 00:00:58,560
+están definidas en una tabla que relaciona cada
+instrucción con su código de operación,
+
+10
+00:00:58,560 --> 00:01:07,560
+también llamado opcode. En nuestro sistema, cada
+instrucción ocupa uno o dos bytes. El primer
+
+11
+00:01:07,560 --> 00:01:13,600
+byte corresponde al opcode, que identifica la operación
+que debe realizar el procesador.
+
+12
+00:01:13,600 --> 00:01:19,000
+El segundo byte, cuando existe, contiene un dato
+inmediato o una dirección de memoria.
+
+13
+00:01:19,000 --> 00:01:29,520
+Por ejemplo, la instrucción MOV AX, 05h utiliza el opcode
+10h y el operando 05h,
+
+14
+00:01:29,520 --> 00:01:36,200
+por lo tanto, su representación en código máquina es 10
+05. En cambio,
+
+15
+00:01:36,200 --> 00:01:43,080
+MOV AX, BX utiliza únicamente el opcode 12h porque los
+registros ya
+
+16
+00:01:43,080 --> 00:01:46,320
+están identificados dentro de ese mismo byte.
+
+17
+00:01:47,360 --> 00:01:54,320
+Para explicar el ensamblador, utilizaremos el programa
+Bucle aritmético AX-DX,
+
+18
+00:01:54,320 --> 00:02:00,240
+que realiza una suma repetitiva utilizando los registros
+AX, BX,
+
+19
+00:02:00,240 --> 00:02:14,280
+CX y DX. Como vemos aquí, vamos a cargar el programa del
+catálogo.
+
+20
+00:02:14,280 --> 00:02:18,800
+Al cargarlo, nuestro sistema procesa el código
+ensamblador y determina las direcciones de cada
+
+21
+00:02:18,800 --> 00:02:26,400
+instrucción y genera su representación en bytes. Nuestro
+ensamblador utiliza dos pasadas.
+
+22
+00:02:26,400 --> 00:02:31,560
+Durante la primera pasada, analiza las instrucciones y
+calcula cuántos bytes ocupa
+
+23
+00:02:31,560 --> 00:02:38,000
+cada una, y construye una tabla de símbolos con las
+direcciones de las etiquetas y variables. En este
+
+24
+00:02:38,000 --> 00:02:45,600
+programa tenemos una etiqueta llamada bucle, que señala
+el inicio de una suma repetitiva. Como las
+
+25
+00:02:45,600 --> 00:02:53,600
+primeras tres instrucciones MOV ocupan dos bytes cada
+una, la etiqueta bucle queda
+
+26
+00:02:53,600 --> 00:03:00,080
+ubicada en la dirección 06h. Esta primera pasada es
+necesaria porque algunas instrucciones de
+
+27
+00:03:00,080 --> 00:03:11,160
+salto hacen referencia a etiquetas cuya dirección debe
+conocerse antes de generar el código máquina.
+
+28
+00:03:11,160 --> 00:03:15,400
+Durante la segunda pasada, el ensamblador utiliza la
+tabla de símbolos y la tabla ISA para convertir
+
+29
+00:03:15,400 --> 00:03:22,160
+cada instrucción en su representación binaria o
+hexadecimal. En esta hoja podemos observar
+
+30
+00:03:22,160 --> 00:03:30,440
+el análisis de los tokens, la tabla de símbolos y el
+listado de código máquina generado. Por
+
+31
+00:03:30,440 --> 00:03:40,120
+ejemplo, la instrucción MOV AX, 0 se convierte en los
+bytes 10 00. La instrucción ADD AX, BX utiliza
+
+32
+00:03:40,120 --> 00:03:50,920
+el opcode 21h y ocupa solamente un byte. Y la instrucción
+JNZ bucle se transforma en 42 06,
+
+33
+00:03:50,920 --> 00:03:56,280
+donde 42 es el opcode del salto condicional y 06 es la
+dirección que se obtuvo durante la
+
+34
+00:03:56,280 --> 00:04:02,640
+primera pasada. De esta manera, las etiquetas que
+escribimos para facilitar
+
+35
+00:04:02,640 --> 00:04:06,760
+la programación terminan convirtiéndose en direcciones
+numéricas que el procesador puede
+
+36
+00:04:06,760 --> 00:04:11,840
+utilizar. Una vez generado el código máquina, las
+instrucciones se cargan en memoria y quedan
+
+37
+00:04:11,840 --> 00:04:16,840
+listas para ser ejecutadas. Durante la ejecución, el
+procesador obtiene el opcode, lo almacena en
+
+38
+00:04:16,840 --> 00:04:21,680
+el registro IR y la unidad de control consulta la ISA
+para determinar qué operación se debe
+
+39
+00:04:21,680 --> 00:04:26,760
+realizar. En conclusión, nuestro ensamblador de dos
+pasadas permite identificar etiquetas,
+
+40
+00:04:26,760 --> 00:04:31,160
+calcular direcciones y traducir instrucciones a código
+máquina. Mientras tanto, la ISA define
+
+41
+00:04:31,160 --> 00:04:35,960
+cómo deben interpretarse esos bytes para que la CPU
+ejecute correctamente cada operación. Gracias.

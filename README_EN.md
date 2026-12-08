@@ -998,11 +998,13 @@ The quantum module prepares the **Bell state** |Φ⁺⟩ = (|00⟩ + |11⟩)/√
 | 3 | L1I / L1D / L2 cache hierarchy | *pending* | *pending* |
 | 4 | Virtual memory and page faults | [Watch theory](https://youtu.be/wI_SuY3cmk8) | [Watch practice](https://youtu.be/OCP_KuqJXXw) |
 | 5 | Memory-mapped I/O: keyboard and LCD | *pending* | *pending* |
-| 6 | ISA and CRUD editor | *pending* | *pending* |
+| 6 | ISA and CRUD editor | [Watch theory](https://youtu.be/YDxlzXyss4w) | [Watch practice](https://youtu.be/onc4G956Z5o) |
 | 7 | Kanban and Gitflow | *pending* | *pending* |
 | 8 | Quantum computing and Qiskit | *pending* | *pending* |
 
 **Pair 4 — Captions:** [Theory ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-4-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-4-practica-es.en.srt).
+
+**Pair 6 — Captions:** [Theory ES](videos/subtitulos/par-6-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-6-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-6-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-6-practica-es.en.srt).
 
 ---
 
