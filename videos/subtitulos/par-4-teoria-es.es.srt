@@ -1,0 +1,189 @@
+1
+00:00:00,760 --> 00:00:06,280
+Hola. En este video voy a explicar la
+implementación de memoria virtual desarrollada
+
+2
+00:00:06,280 --> 00:00:12,600
+para nuestro simulador de CPU de 8 bits, basado
+en la arquitectura Von Neumann. El objetivo de esta
+
+3
+00:00:12,600 --> 00:00:18,680
+implementación es permitir que el procesador
+trabaje con un espacio de direcciones
+
+4
+00:00:18,680 --> 00:00:25,360
+virtuales mayor que la RAM física,
+utilizando mecanismos de traducción de
+
+5
+00:00:25,360 --> 00:00:32,160
+direcciones, paginación y reemplazo de páginas.
+Nuestro sistema utiliza un espacio de memoria
+
+6
+00:00:32,160 --> 00:00:40,200
+virtual de 512 bytes, organizado en 16 páginas
+de 32 bytes cada una. Por otro lado, la memoria
+
+7
+00:00:40,200 --> 00:00:49,880
+RAM dispone de 256 bytes, organizados
+en ocho marcos de 32 bytes cada uno. De los ocho
+
+8
+00:00:49,880 --> 00:00:55,640
+marcos, los primeros siete se utilizan para cargar
+páginas virtuales y el último está reservado para
+
+9
+00:00:55,640 --> 00:01:02,320
+la entrada y salida de dispositivos.
+Esta diferencia entre memoria virtual y memoria
+
+10
+00:01:02,320 --> 00:01:09,440
+física hace necesaria la administración
+mediante paginación. Esta es nuestra
+
+11
+00:01:09,440 --> 00:01:16,760
+tabla de páginas, que contiene las 16 entradas
+correspondientes a las páginas virtuales.
+
+12
+00:01:16,760 --> 00:01:25,120
+Cada entrada almacena información importante
+para administrar la memoria. Tenemos la columna VPN,
+
+13
+00:01:25,120 --> 00:01:31,920
+que identifica la página virtual; Present,
+que indica si la página está
+
+14
+00:01:31,920 --> 00:01:40,880
+actualmente en RAM; PFN, que indica el marco
+físico asignado; y Dirty, que indica si la página
+
+15
+00:01:40,880 --> 00:01:48,680
+fue modificada; Ref indica si la página fue
+utilizada. Con esta información podemos conocer
+
+16
+00:01:48,680 --> 00:01:56,920
+el estado de cada página y determinar cómo
+actuar cuando se necesita acceder a ella.
+
+17
+00:01:56,920 --> 00:02:02,360
+También tenemos una consideración especial para
+la página 15, reservada para la entrada
+
+18
+00:02:02,360 --> 00:02:09,800
+y salida, que permanece fija en el marco físico
+número siete. Esto evita que el mecanismo de
+
+19
+00:02:09,800 --> 00:02:16,840
+reemplazo utilice un marco destinado a los
+dispositivos. Cuando el procesador intenta
+
+20
+00:02:16,840 --> 00:02:21,360
+acceder a una página que no está en RAM,
+se produce un evento denominado
+
+21
+00:02:21,360 --> 00:02:27,160
+Page Fault, o fallo de página. En ese momento
+interviene nuestro manejador de fallos, que se
+
+22
+00:02:27,160 --> 00:02:31,800
+encarga de recuperar los datos desde Swap.
+Si existe un
+
+23
+00:02:31,800 --> 00:02:37,840
+marco libre, se utiliza directamente. Si todos
+los marcos están ocupados, el sistema debe
+
+24
+00:02:37,840 --> 00:02:44,600
+seleccionar una página para reemplazar.
+Después se actualiza la tabla y la
+
+25
+00:02:44,600 --> 00:02:51,920
+unidad de control puede continuar con la operación
+pendiente. Para decidir qué
+
+26
+00:02:51,920 --> 00:02:58,560
+página debe salir de memoria, implementamos
+dos algoritmos de reemplazo. El primero es FIFO,
+
+27
+00:02:58,560 --> 00:03:04,360
+que significa First In, First Out.
+Reemplaza la página que lleva más tiempo cargada
+
+28
+00:03:04,360 --> 00:03:14,160
+en memoria. El segundo es LRU,
+Least Recently Used, que reemplaza la página
+
+29
+00:03:14,160 --> 00:03:19,000
+que lleva más tiempo sin utilizarse.
+El usuario puede seleccionar cualquiera de las dos
+
+30
+00:03:19,000 --> 00:03:27,200
+políticas desde el simulador. Además, registramos
+la cantidad de fallos, los desalojos y el último
+
+31
+00:03:27,200 --> 00:03:34,680
+marco utilizado. Finalmente, implementamos
+Dirty Write-Back, que permite conservar
+
+32
+00:03:34,680 --> 00:03:40,400
+los cambios realizados en las páginas.
+Cuando una página modificada debe reemplazarse,
+
+33
+00:03:40,400 --> 00:03:45,960
+el sistema guarda primero su contenido actualizado
+en Swap antes de utilizar su marco físico para
+
+34
+00:03:45,960 --> 00:03:51,600
+otra página. Así evitamos perder información
+durante el reemplazo. En conclusión,
+
+35
+00:03:51,600 --> 00:03:56,600
+nuestro simulador integra memoria virtual,
+traducción de direcciones mediante MMU,
+
+36
+00:03:56,600 --> 00:04:05,200
+tabla de páginas, Swap, gestión de fallos,
+reemplazo FIFO y LRU y conservación
+
+37
+00:04:05,200 --> 00:04:10,760
+de datos mediante Dirty Write-Back.
+Con esto representamos y administramos
+
+38
+00:04:10,760 --> 00:04:15,960
+el funcionamiento de un sistema de memoria virtual
+dentro de nuestro simulador de arquitectura de computadoras.
