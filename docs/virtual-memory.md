@@ -181,13 +181,21 @@ Assume the **seven replaceable frames are full**: VPN 0–6 loaded into PFN 0–
 5. Check the **Log** sheet's G–J columns, row 17, for the latest `PAGE FAULT` event. If your values differ, preserve your screenshot and verify that you ran **until HLT** after virtual assembly.
 6. For an automated check of replacement algorithms, choose **Simulador CPU → Pruebas → Memoria virtual final**. The report should show **6/6 passed** (VM-01 through VM-06). The suite restores its original state after finishing, so temporary evictions may not remain visible.
 
-**Real Google Sheets screenshots to include with the hand-in** (the SVG in section 9 is a schematic **not** a screenshot):
+**Real Google Sheets visual evidence — December 8, 2026:** these are **cropped, high-contrast PNGs produced from the screenshots captured during the exercise**. They are not synthetic simulator results.
 
-- `estado-inicial.png`: initial `TablaMarcos` showing VPN 0 and 15 present, FIFO, and 0 faults/0 evictions.
-- `page-fault-vpn9.png`: VPN 9 in PFN 1, Dirty and Ref set, page-fault panel, 1 fault and 0 evictions.
-- `pruebas-6-de-6.png`: test dialog displaying **“Pruebas: 6/6 aprobados”** with FIFO, LRU, dirty/clean pages, and fixed VPN 15 cases.
+**Initial state — VPN 0 and 15 resident, FIFO, zero faults and evictions**
 
-These states were visually confirmed in the **December 8, 2026** exercise. **The original PNG screenshots still need to be added to the repository**; describing them here does not mean they are attached.
+![Initial TablaMarcos state](imagenes/estado-inicial.png)
+
+**Observed page fault — VPN 9 → PFN 1, Dirty=1, Ref=1, one fault and no eviction**
+
+![Recorded page fault after executing STORE](imagenes/page-fault-vpn9.png)
+
+**Final automated verification — 6 of 6 cases passed**
+
+![Memory virtual regression test report: six tests passed](imagenes/pruebas-6-de-6.png)
+
+All **three PNG files are committed** under `docs/imagenes/`. The SVG diagram in section 9 is a separate **explanatory map**, not a screenshot. FIFO/LRU eviction and dirty write-back are validated by the 6/6 test suite and its code; the single observed visual page fault above did **not** require an eviction.
 
 ## 13. Traceability
 
