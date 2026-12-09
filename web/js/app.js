@@ -16,8 +16,7 @@ const videoPairs = [
   },
   {
     theory: {id: "whX2i6e634Y", es: "par-5-teoria-es.es.srt", en: "par-5-teoria-es.en.srt"},
-    // The practical EN SRT is empty in the current repository: do not present it as a finished subtitle.
-    practice: {id: "Vo1PL_1NlZQ", es: "par-5-practica-es.es.srt"}
+    practice: {id: "Vo1PL_1NlZQ", es: "par-5-practica-es.es.srt", en: "par-5-practica-es.en.srt"}
   },
   {
     theory: {id: "YDxlzXyss4w", es: "par-6-teoria-es.es.srt", en: "par-6-teoria-es.en.srt"},
