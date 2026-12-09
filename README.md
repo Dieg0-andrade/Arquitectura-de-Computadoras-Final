@@ -29,7 +29,7 @@ Es el **Examen Final** de la materia y un regalo abierto a la comunidad: cualqui
 >
 > 📋 **Tablero Kanban:** [GitHub Projects](https://github.com/Dieg0-andrade/Arquitectura-de-Computadoras-Final/projects)
 >
-> ▶️ **Videos:** [16 cápsulas con subtítulos en español e inglés](#19-videos)
+> ▶️ **Videos:** [16 videos organizados en 8 pares](#19-videos)
 >
 > 🎞️ **Presentacion:** [Ver diapositivas en Canva](https://canva.link/z34w6gvmg8b2gc3)
 ---
@@ -1007,33 +1007,24 @@ El módulo cuántico prepara el **estado de Bell** |Φ⁺⟩ = (|00⟩ + |11⟩)
 
 ## 19. Videos
 
-16 cápsulas de 5 minutos como máximo, en 8 pares de **teoría + práctica**, con subtítulos en español e inglés.
+16 cápsulas de 5 minutos como máximo, en 8 pares de **teoría + práctica**. Los subtítulos ES/EN están enlazados donde ya existen; los de los pares 1, 2 y 7 quedan pendientes de integrar.
 
-<!-- Los enlaces se completan al subir cada video al canal del equipo (issues #20 a #26, #31 y #42). -->
+<!-- Los seis enlaces de los pares 1, 2 y 7 fueron proporcionados por Adrián y se incorporan al portal. -->
 
 | Par | Tema | Teórico | Práctico |
 |---|---|---|---|
-| 1 | Von Neumann, registros y ciclo de instrucción | *pendiente* | *pendiente* |
-| 2 | Buses, buffers tri-estado y micro-palabra | *pendiente* | *pendiente* |
+| 1 | Von Neumann, registros y ciclo de instrucción | [Ver teoría](https://youtu.be/fmbs5ZYRKE0) | [Ver práctica](https://youtu.be/5iyBYC83sR0) |
+| 2 | Buses, buffers tri-estado y micro-palabra | [Ver teoría](https://youtu.be/uMzNrTH4cAs) | [Ver práctica](https://youtu.be/mTxYiFCHm2g) |
 | 3 | Jerarquía de caché L1I / L1D / L2 | [Ver teoría](https://youtu.be/1gSlGeEeCpo) | [Ver práctica](https://youtu.be/UJ8YOMhJy3s) |
 | 4 | Memoria virtual y Page Fault | [Ver teoría](https://youtu.be/wI_SuY3cmk8) | [Ver práctica](https://youtu.be/OCP_KuqJXXw) |
 | 5 | E/S mapeada: teclado y LCD | [Ver teoría](https://youtu.be/whX2i6e634Y) | [Ver práctica](https://youtu.be/Vo1PL_1NlZQ) |
 | 6 | ISA y editor CRUD | [Ver teoría](https://youtu.be/YDxlzXyss4w) | [Ver práctica](https://youtu.be/onc4G956Z5o) |
-| 7 | Kanban y Gitflow | *pendiente* | *pendiente* |
+| 7 | Kanban y Gitflow | [Ver teoría](https://youtu.be/yVZWbNBoBc8) | [Ver práctica](https://youtu.be/Ff-T-R6HSfo) |
 | 8 | Computación cuántica y Qiskit | [Ver teoría](https://youtu.be/m3I_KXxxWBY) | [Ver práctica](https://youtu.be/bf6NK4VNCW0) |
 
-**Par 3 — Subtítulos:** [Teoría ES](videos/subtitulos/par-3-teoria-cache.es.srt) · [Teoría EN](videos/subtitulos/par-3-teoria-cache.en.srt) · [Práctica ES](videos/subtitulos/par-3-practica-cache.es.srt) · [Práctica EN](videos/subtitulos/par-3-practica-cache.en.srt).
-
-**Par 5 — Subtítulos:** [Teoría ES](videos/subtitulos/par-5-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-5-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-5-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-5-practica-es.en.srt).
-
-**Par 4 — Subtítulos:** [Teoría ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-4-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-4-practica-es.en.srt).
-
-**Par 6 — Subtítulos:** [Teoría ES](videos/subtitulos/par-6-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-6-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-6-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-6-practica-es.en.srt).
-
-**Par 8 — Subtítulos:** [Teoría ES](videos/subtitulos/par-8-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-8-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-8-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-8-practica-es.en.srt).
+**Subtítulos ES/EN:** disponibles en el repositorio para los pares 3, 4, 5, 6 y 8. Los archivos de los pares 1, 2 y 7 se incorporarán cuando se reciban.
 
 ---
-
 ## 20. Problemas frecuentes
 
 | Problema | Causa y solución |
