@@ -147,7 +147,7 @@
   "links": {
     "eyebrow": "Submission resources",
     "title": "Important links",
-    "description": "Available links are sourced from the team's repository. The final presentation will be linked later.",
+    "description": "Access the repository, project board, simulator and current defense presentation.",
     "pending": "Link pending",
     "items": [
       {
@@ -164,7 +164,7 @@
       },
       {
         "title": "Final slides",
-        "description": "Will be added when the defense deck is ready."
+        "description": "Open the team's current defense slide deck in Canva."
       }
     ]
   },
