@@ -31,7 +31,7 @@ Es el **Examen Final** de la materia y un regalo abierto a la comunidad: cualqui
 >
 > ▶️ **Videos:** [16 cápsulas con subtítulos en español e inglés](#19-videos)
 >
-> 🎞️ **Presentacion:** [Ver diapositivas en Canva](https://canva.link/z34w6gvmg8b2gc3)
+> 🎞️ **Presentación actual de defensa:** [Abrir diapositivas en Canva](https://canva.link/wte82i1lr0gi9jn)
 ---
 
 ## Contenido
@@ -1009,7 +1009,7 @@ El módulo cuántico prepara el **estado de Bell** |Φ⁺⟩ = (|00⟩ + |11⟩)
 
 16 cápsulas de 5 minutos como máximo, en 8 pares de **teoría + práctica**, con subtítulos en español e inglés.
 
-<!-- Los enlaces se completan al subir cada video al canal del equipo (issues #20 a #26, #31 y #42). -->
+<!-- Los 16 enlaces de video y los subtítulos ES/EN están incorporados. La verificación del canal oficial y sus listas se registra en docs/entrega.md (issue #42). -->
 
 | Par | Tema | Teórico | Práctico |
 |---|---|---|---|
