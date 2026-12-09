@@ -1,0 +1,88 @@
+1
+00:00:01,000 --> 00:00:08,268
+Hi, I'm Adrian, from Los Tigris.
+
+2
+00:00:08,268 --> 00:00:18,651
+In this practical video we'll see the buses, the tri-state buffers
+and the micro-word working live.
+
+3
+00:00:31,111 --> 00:00:43,571
+This is the Buses sheet. At the top is the internal data bus,
+then the external bus,
+
+4
+00:00:43,571 --> 00:01:00,184
+the address bus and the control bus,
+and at the bottom the thirty bits of the micro-word.
+
+5
+00:01:02,261 --> 00:01:12,644
+Step one: the MAR receives the PC.
+The PC buffer is green: it drives the bus.
+
+6
+00:01:12,644 --> 00:01:25,104
+All the others are gray, in high impedance.
+
+7
+00:01:25,104 --> 00:01:41,717
+In the micro-word, En_PC lights up green because it is a buffer that drives,
+and Ld_MAR in amber, because it loads.
+
+8
+00:01:43,794 --> 00:01:54,177
+Step two: the MDR receives the memory.
+The internal bus turns off and the external one turns on:
+
+9
+00:01:54,177 --> 00:02:18,058
+the RAM drives, the Read line is active
+and the MAR drives the address bus.
+
+10
+00:02:20,135 --> 00:02:30,518
+Step three: the IR receives the MDR.
+
+11
+00:02:30,518 --> 00:02:44,016
+Now the MDR drives the internal bus:
+it is the bridge between the two buses.
+
+12
+00:02:46,093 --> 00:02:56,476
+Step four: the PC is incremented.
+
+13
+00:02:56,476 --> 00:03:05,821
+No buffer drives, everything is gray:
+the increment does not use the bus.
+
+14
+00:03:06,859 --> 00:03:19,319
+I'll move ahead to the addition.
+
+15
+00:03:19,319 --> 00:03:38,009
+In the ALU step, Ld_FLAGS is activated
+along with operation code zero zero zero one, which is ADD.
+
+16
+00:03:38,009 --> 00:03:56,699
+In the next one, En_ALU puts the result on the bus
+and Ld_AX stores it in the accumulator.
+
+17
+00:03:58,776 --> 00:04:11,235
+The Log keeps the micro-word of every step.
+
+18
+00:04:11,235 --> 00:04:27,849
+In every step there is at most one driver:
+the golden rule of tri-state logic holds.
+
+19
+00:04:29,925 --> 00:04:45,500
+That's how the buses and the micro-word work in our simulator.
+Thank you!

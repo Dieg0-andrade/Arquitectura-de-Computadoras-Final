@@ -1,0 +1,73 @@
+1
+00:00:01,000 --> 00:00:04,702
+Hi, I'm Adrian, from Los Tigris.
+
+2
+00:00:04,702 --> 00:00:09,991
+In this practical video we show how we organized the project
+with Kanban and Gitflow on GitHub.
+
+3
+00:00:11,049 --> 00:00:18,982
+This is our board in GitHub Projects, with the columns
+Backlog, To Do, In Progress, In Review and Done.
+
+4
+00:00:18,982 --> 00:00:31,146
+Each card is a task assigned to a team member.
+
+5
+00:00:32,204 --> 00:00:40,137
+For example, this task of mine: it has the goal
+
+6
+00:00:40,137 --> 00:00:52,301
+and the acceptance criteria that say when it is done,
+and it is linked to its Pull Request.
+
+7
+00:00:53,359 --> 00:01:01,292
+To start a task, I first update main.
+
+8
+00:01:01,292 --> 00:01:13,457
+Then I create a feature branch
+with my name and the module.
+
+9
+00:01:14,514 --> 00:01:25,092
+I make a small change, and GitHub Desktop shows me
+exactly which line changed.
+
+10
+00:01:25,092 --> 00:01:39,901
+The commit has a semantic prefix, docs in this case,
+and a short description.
+
+11
+00:01:40,958 --> 00:01:47,305
+This is what a real Pull Request from the project looks like.
+
+12
+00:01:47,305 --> 00:01:54,181
+The description says Closes with the issue number,
+so the card closes automatically,
+
+13
+00:01:54,181 --> 00:02:01,056
+and another team member reviewed it before the merge.
+
+14
+00:02:02,114 --> 00:02:16,922
+In the branch graph you can see how each of us worked
+on our feature branches and everything was integrated into main.
+
+15
+00:02:17,980 --> 00:02:22,211
+That's how we work at Los Tigris: a Kanban board,
+one branch per task,
+
+16
+00:02:22,211 --> 00:02:27,500
+semantic commits and a review before every merge.
+Thank you!

@@ -1,0 +1,73 @@
+1
+00:00:01,000 --> 00:00:04,702
+Hola, soy Adrian, de Los Tigris.
+
+2
+00:00:04,702 --> 00:00:09,991
+En este video práctico mostramos cómo organizamos el proyecto
+con Kanban y Gitflow en GitHub.
+
+3
+00:00:11,049 --> 00:00:18,982
+Este es nuestro tablero en GitHub Projects, con las columnas
+Backlog, To Do, In Progress, In Review y Done.
+
+4
+00:00:18,982 --> 00:00:31,146
+Cada tarjeta es una tarea asignada a un integrante.
+
+5
+00:00:32,204 --> 00:00:40,137
+Por ejemplo, esta tarea mía: tiene el objetivo
+
+6
+00:00:40,137 --> 00:00:52,301
+y los criterios de aceptación que dicen cuándo está terminada,
+y está vinculada a su Pull Request.
+
+7
+00:00:53,359 --> 00:01:01,292
+Para empezar una tarea, primero actualizo main.
+
+8
+00:01:01,292 --> 00:01:13,457
+Después creo una rama feature
+con mi nombre y el módulo.
+
+9
+00:01:14,514 --> 00:01:25,092
+Hago un cambio pequeño, y GitHub Desktop me muestra
+exactamente qué línea cambió.
+
+10
+00:01:25,092 --> 00:01:39,901
+El commit lleva un prefijo semántico, docs en este caso,
+y una descripción corta.
+
+11
+00:01:40,958 --> 00:01:47,305
+Así se ve un Pull Request real del proyecto.
+
+12
+00:01:47,305 --> 00:01:54,181
+En la descripción dice Closes con el número del issue,
+para que la tarjeta se cierre sola,
+
+13
+00:01:54,181 --> 00:02:01,056
+y lo revisó otro integrante antes del merge.
+
+14
+00:02:02,114 --> 00:02:16,922
+En el gráfico de ramas se ve cómo cada uno trabajó en sus ramas feature
+y todo se fue integrando en main.
+
+15
+00:02:17,980 --> 00:02:22,211
+Así trabajamos en Los Tigris: tablero Kanban,
+ramas por tarea,
+
+16
+00:02:22,211 --> 00:02:27,500
+commits semánticos y revisión antes de cada merge.
+¡Gracias!

@@ -1,0 +1,171 @@
+1
+00:00:01,000 --> 00:00:04,280
+Hola, soy Adrian, de Los Tigris.
+
+2
+00:00:04,315 --> 00:00:12,774
+En este video explicamos las dos metodologías
+con las que organizamos el proyecto:
+
+3
+00:00:12,809 --> 00:00:14,535
+Kanban y Gitflow.
+
+4
+00:00:14,570 --> 00:00:19,404
+Kanban es un método para
+visualizar el trabajo.
+
+5
+00:00:19,439 --> 00:00:24,584
+Cada tarea es una tarjeta
+que avanza por columnas.
+
+6
+00:00:24,619 --> 00:00:31,006
+Nosotros usamos Backlog, To Do,
+In Progress, In Review y Done.
+
+7
+00:00:31,041 --> 00:00:39,397
+Así cualquiera ve en un segundo qué está
+pendiente, qué se está haciendo y qué ya
+
+8
+00:00:39,432 --> 00:00:40,226
+terminó.
+
+9
+00:00:40,261 --> 00:00:43,333
+Kanban tiene tres ideas clave.
+
+10
+00:00:43,368 --> 00:00:48,616
+La primera es el límite WIP,
+de "work in progress":
+
+11
+00:00:48,652 --> 00:00:53,900
+cuántas tareas puede haber
+a la vez en una columna.
+
+12
+00:00:53,935 --> 00:00:59,805
+Limitarlas obliga a terminar
+antes de empezar algo nuevo.
+
+13
+00:00:59,840 --> 00:01:02,601
+La segunda es el lead time:
+
+14
+00:01:02,636 --> 00:01:08,921
+el tiempo desde que una tarjeta
+entra hasta que llega a Done.
+
+15
+00:01:08,956 --> 00:01:11,718
+Medirlo ayuda a planificar.
+
+16
+00:01:11,753 --> 00:01:15,032
+La tercera es el flujo continuo:
+
+17
+00:01:15,068 --> 00:01:21,455
+las tarjetas avanzan todos los
+días, no todas juntas al final.
+
+18
+00:01:21,490 --> 00:01:30,157
+Cada tarjeta nuestra tiene un título en inglés,
+un objetivo, detalles y criterios de
+
+19
+00:01:30,192 --> 00:01:36,890
+aceptación, que dicen exactamente
+cuándo la tarea está terminada.
+
+20
+00:01:36,925 --> 00:01:42,173
+Gitflow es una forma de organizar
+las ramas de Git.
+
+21
+00:01:42,208 --> 00:01:47,042
+La rama main siempre tiene
+código que funciona.
+
+22
+00:01:47,077 --> 00:01:55,432
+En el Gitflow clásico existe además develop,
+donde se integra el trabajo antes de
+
+23
+00:01:55,468 --> 00:01:56,986
+pasarlo a main.
+
+24
+00:01:57,022 --> 00:02:01,855
+Y cada tarea se hace en
+su propia rama feature.
+
+25
+00:02:01,890 --> 00:02:10,557
+En nuestro equipo el nombre es feature, barra,
+nombre del integrante, barra, módulo.
+
+26
+00:02:10,592 --> 00:02:14,493
+Los commits son pequeños y semánticos:
+
+27
+00:02:14,529 --> 00:02:23,195
+empiezan con feat para algo nuevo, fix para
+una corrección, docs para documentación,
+
+28
+00:02:23,230 --> 00:02:28,685
+test para pruebas y refactor
+para reorganizar código.
+
+29
+00:02:28,720 --> 00:02:33,865
+Así el historial se lee como
+una lista de cambios.
+
+30
+00:02:33,900 --> 00:02:39,251
+Cuando una tarea está lista
+se abre un Pull Request.
+
+31
+00:02:39,287 --> 00:02:47,849
+En su descripción escribimos "Closes" y el
+número del issue, para que la tarjeta se
+
+32
+00:02:47,885 --> 00:02:50,232
+cierre sola al mergear.
+
+33
+00:02:50,267 --> 00:02:55,722
+Y siempre lo revisa otro integrante
+antes de mergear:
+
+34
+00:02:55,757 --> 00:02:57,587
+es el code review.
+
+35
+00:02:57,622 --> 00:03:05,771
+En el video práctico mostramos nuestro
+tablero real y cómo hacemos una rama, un
+
+36
+00:03:05,806 --> 00:03:08,360
+commit y un Pull Request.
+
+37
+00:03:08,396 --> 00:03:09,500
+¡Nos vemos!

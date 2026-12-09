@@ -1,0 +1,88 @@
+1
+00:00:01,000 --> 00:00:08,268
+Hola, soy Adrian, de Los Tigris.
+
+2
+00:00:08,268 --> 00:00:18,651
+En este video práctico vamos a ver los buses, los buffers tri-estado
+y la micro-palabra funcionando en vivo.
+
+3
+00:00:31,111 --> 00:00:43,571
+Esta es la hoja Buses. Arriba está el bus de datos interno,
+después el externo,
+
+4
+00:00:43,571 --> 00:01:00,184
+el de direcciones y el de control,
+y abajo los treinta bits de la micro-palabra.
+
+5
+00:01:02,261 --> 00:01:12,644
+Paso uno: el MAR recibe el PC.
+El buffer del PC está en verde: conduce.
+
+6
+00:01:12,644 --> 00:01:25,104
+Todos los demás están en gris, en alta impedancia.
+
+7
+00:01:25,104 --> 00:01:41,717
+En la micro-palabra se encienden En_PC en verde, porque es un buffer que conduce,
+y Ld_MAR en ámbar, porque carga.
+
+8
+00:01:43,794 --> 00:01:54,177
+Paso dos: el MDR recibe la memoria.
+Se apaga el bus interno y se enciende el externo:
+
+9
+00:01:54,177 --> 00:02:18,058
+la RAM conduce, la línea Read está activa
+y el MAR maneja el bus de direcciones.
+
+10
+00:02:20,135 --> 00:02:30,518
+Paso tres: el IR recibe el MDR.
+
+11
+00:02:30,518 --> 00:02:44,016
+Ahora el MDR conduce en el bus interno:
+es el puente entre los dos buses.
+
+12
+00:02:46,093 --> 00:02:56,476
+Paso cuatro: el PC se incrementa.
+
+13
+00:02:56,476 --> 00:03:05,821
+Ningún buffer conduce, todo en gris:
+el incremento no usa el bus.
+
+14
+00:03:06,859 --> 00:03:19,319
+Avanzo hasta la suma.
+
+15
+00:03:19,319 --> 00:03:38,009
+En el paso de la ALU se activan Ld_FLAGS
+y el código de operación cero cero cero uno, que es ADD.
+
+16
+00:03:38,009 --> 00:03:56,699
+En el siguiente, En_ALU pone el resultado en el bus
+y Ld_AX lo guarda en el acumulador.
+
+17
+00:03:58,776 --> 00:04:11,235
+En el Log queda la micro-palabra de cada paso.
+
+18
+00:04:11,235 --> 00:04:27,849
+En todos hay como máximo un emisor:
+se cumple la regla de oro del tri-estado.
+
+19
+00:04:29,925 --> 00:04:45,500
+Así funcionan los buses y la micro-palabra en nuestro simulador.
+¡Gracias!

@@ -1,0 +1,186 @@
+1
+00:00:01,000 --> 00:00:06,637
+Hi, I'm Adrian Rada from team Los Tigris.
+
+2
+00:00:06,687 --> 00:00:17,731
+In this video we'll see how a computer works
+inside according to the von Neumann
+
+3
+00:00:17,781 --> 00:00:25,775
+model, which is the foundation
+of our 8-bit CPU simulator.
+
+4
+00:00:25,825 --> 00:00:32,016
+Von Neumann's key idea
+is the stored program:
+
+5
+00:00:32,066 --> 00:00:43,528
+instructions and data live in the same memory
+and travel along the same path to the
+
+6
+00:00:43,577 --> 00:00:44,082
+CPU.
+
+7
+00:00:44,132 --> 00:00:53,790
+Our simulator has a single CPU with
+one core and one execution thread.
+
+8
+00:00:53,839 --> 00:01:03,637
+Inside the CPU there are registers,
+very small and fast 8-bit memories.
+
+9
+00:01:03,687 --> 00:01:09,045
+We have four general-purpose registers:
+
+10
+00:01:09,095 --> 00:01:15,841
+AX, the accumulator, which
+holds the ALU results;
+
+11
+00:01:15,891 --> 00:01:18,893
+BX, the base register;
+
+12
+00:01:18,943 --> 00:01:23,469
+CX, the counter we use for loops;
+
+13
+00:01:23,519 --> 00:01:30,819
+and DX, the data register,
+used for input and output.
+
+14
+00:01:30,869 --> 00:01:35,951
+Then there are the control registers.
+
+15
+00:01:36,001 --> 00:01:45,660
+The PC, or program counter, holds the
+address of the next instruction.
+
+16
+00:01:45,709 --> 00:01:55,783
+The IR, or instruction register, holds
+the operation code being executed.
+
+17
+00:01:55,833 --> 00:02:07,017
+The MAR holds the address sent to memory,
+and the MDR holds the data coming in or
+
+18
+00:02:07,067 --> 00:02:08,404
+going out.
+
+19
+00:02:08,454 --> 00:02:16,170
+The ALU performs the operations
+and updates three flags:
+
+20
+00:02:16,220 --> 00:02:27,543
+ZF is set when the result is zero, CF when
+there is a carry or borrow, and SF when
+
+21
+00:02:27,593 --> 00:02:34,338
+the result is negative,
+that is, when bit 7 is 1.
+
+22
+00:02:34,388 --> 00:02:39,608
+Every instruction runs in four phases.
+
+23
+00:02:39,658 --> 00:02:41,411
+First, Fetch:
+
+24
+00:02:41,461 --> 00:02:52,922
+the PC goes to the MAR, memory is read into
+the MDR, the MDR goes to the IR and the
+
+25
+00:02:52,972 --> 00:02:55,419
+PC is incremented.
+
+26
+00:02:55,469 --> 00:02:57,083
+Then Decode:
+
+27
+00:02:57,133 --> 00:03:08,178
+the control unit interprets the IR and,
+if the instruction has a second byte, it
+
+28
+00:03:08,228 --> 00:03:11,367
+fetches it from memory.
+
+29
+00:03:11,417 --> 00:03:13,309
+Next, Execute:
+
+30
+00:03:13,359 --> 00:03:21,630
+the ALU operates, an address is
+computed or a jump is taken.
+
+31
+00:03:21,680 --> 00:03:23,711
+Finally, Store:
+
+32
+00:03:23,761 --> 00:03:30,507
+the result is written to
+a register or to memory.
+
+33
+00:03:30,557 --> 00:03:42,018
+Each of these phases is split into micro-operations,
+and each micro-operation takes
+
+34
+00:03:42,068 --> 00:03:44,237
+one clock cycle.
+
+35
+00:03:44,287 --> 00:03:55,887
+Because instructions and data share the same
+path, MAR and MDR, an instruction and a
+
+36
+00:03:55,937 --> 00:04:02,682
+piece of data cannot be
+fetched at the same time.
+
+37
+00:04:02,732 --> 00:04:08,368
+That's the famous von Neumann bottleneck.
+
+38
+00:04:08,418 --> 00:04:18,909
+An instruction like LOAD needs three memory
+accesses and eleven micro-steps.
+
+39
+00:04:18,958 --> 00:04:29,172
+In the practical video we'll see all
+of this working, step by step, in the
+
+40
+00:04:29,221 --> 00:04:30,558
+simulator.
+
+41
+00:04:30,608 --> 00:04:32,500
+See you there!

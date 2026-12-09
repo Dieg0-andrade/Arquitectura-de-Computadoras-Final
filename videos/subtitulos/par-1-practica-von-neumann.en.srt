@@ -1,0 +1,109 @@
+1
+00:00:01,000 --> 00:00:03,707
+Hi, I'm Adrian Rada, from Los Tigris.
+
+2
+00:00:03,707 --> 00:00:07,768
+In this practical video we'll see the instruction cycle
+running in our 8-bit CPU simulator.
+
+3
+00:00:14,085 --> 00:00:17,695
+This is the simulator in Google Sheets.
+On the right is the Control Center, where everything is run.
+
+4
+00:00:17,695 --> 00:00:21,756
+On the CPU sheet we see the control unit with the PC and the IR,
+the ALU with the AX, BX, CX and DX registers,
+
+5
+00:00:21,756 --> 00:00:26,720
+the memory interface with the MAR and the MDR,
+and at the bottom the system dashboard.
+
+6
+00:00:27,622 --> 00:00:30,780
+I've already loaded the arithmetic loop program:
+it adds 4 three times.
+
+7
+00:00:30,780 --> 00:00:33,939
+AX is the accumulator, BX holds the 4
+and CX counts the iterations.
+
+8
+00:00:34,390 --> 00:00:38,902
+First fetch step:
+the MAR receives the address held in the PC.
+
+9
+00:00:41,159 --> 00:00:44,768
+Second: the memory places the instruction in the MDR.
+
+10
+00:00:47,024 --> 00:00:51,085
+Third: the MDR is copied into the IR,
+the instruction register.
+
+11
+00:00:53,341 --> 00:00:56,500
+And fourth: the PC is incremented
+to point to what comes next.
+
+12
+00:00:56,500 --> 00:01:01,012
+Those are the four micro-operations of the fetch,
+and the current phase lights up in amber.
+
+13
+00:01:01,463 --> 00:01:05,976
+With the INSTRUCTION button all four phases run at once.
+
+14
+00:01:05,976 --> 00:01:14,549
+This way we finish loading AX with zero, BX with four
+and CX with three, and we reach the addition.
+
+15
+00:01:15,000 --> 00:01:20,866
+Now the addition. During execution, REN1 receives AX
+and REN2 receives BX: they are the two ALU inputs.
+
+16
+00:01:22,671 --> 00:01:27,183
+The ALU adds and updates the zero,
+carry and sign flags.
+
+17
+00:01:28,537 --> 00:01:32,598
+And in the store phase the result goes back to AX.
+
+18
+00:01:33,951 --> 00:01:39,366
+On the dashboard we see the micro-word of this step
+and which bus was used.
+
+19
+00:01:39,817 --> 00:01:45,232
+Now the program runs on its own until the end.
+
+20
+00:01:45,232 --> 00:01:57,415
+Notice how CX goes down from three to zero:
+DEC CX and JNZ form the loop.
+
+21
+00:01:57,866 --> 00:02:01,476
+It finished with HLT. AX and DX are 0C hexadecimal,
+which is twelve;
+
+22
+00:02:01,476 --> 00:02:05,537
+BX is four and CX is zero.
+When verifying, the simulator confirms PASS.
+
+23
+00:02:05,537 --> 00:02:10,500
+That's how the Von Neumann cycle works in our simulator.
+Thank you!

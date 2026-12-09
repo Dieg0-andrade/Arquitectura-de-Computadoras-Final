@@ -1,0 +1,162 @@
+1
+00:00:01,000 --> 00:00:04,494
+Hi, I'm Adrian from Los Tigris.
+
+2
+00:00:04,529 --> 00:00:12,805
+In this video we explain the two methods
+we used to organize the project:
+
+3
+00:00:12,840 --> 00:00:14,968
+Kanban and Gitflow.
+
+4
+00:00:15,004 --> 00:00:18,839
+Kanban is a way to visualize work.
+
+5
+00:00:18,874 --> 00:00:24,190
+Each task is a card that
+moves through columns.
+
+6
+00:00:24,225 --> 00:00:30,452
+We use Backlog, To Do, In Progress,
+In Review and Done.
+
+7
+00:00:30,487 --> 00:00:39,902
+That way anyone can see at a glance what
+is pending, what is being done and what is
+
+8
+00:00:39,937 --> 00:00:40,926
+finished.
+
+9
+00:00:40,961 --> 00:00:44,000
+Kanban has three key ideas.
+
+10
+00:00:44,035 --> 00:00:49,579
+The first is the WIP limit,
+for work in progress:
+
+11
+00:00:49,614 --> 00:00:54,246
+how many tasks a column can hold at once.
+
+12
+00:00:54,282 --> 00:01:01,646
+Limiting them forces you to finish
+before starting something new.
+
+13
+00:01:01,682 --> 00:01:04,379
+The second is lead time:
+
+14
+00:01:04,415 --> 00:01:10,641
+the time from when a card enters
+until it reaches Done.
+
+15
+00:01:10,676 --> 00:01:13,829
+Measuring it helps planning.
+
+16
+00:01:13,864 --> 00:01:17,130
+The third is continuous flow:
+
+17
+00:01:17,165 --> 00:01:22,823
+cards move every day, not
+all together at the end.
+
+18
+00:01:22,858 --> 00:01:32,158
+Each of our cards has a title in English,
+a goal, details and acceptance criteria,
+
+19
+00:01:32,193 --> 00:01:36,713
+which say exactly when the task is done.
+
+20
+00:01:36,748 --> 00:01:41,494
+Gitflow is a way to organize Git branches.
+
+21
+00:01:41,529 --> 00:01:46,276
+The main branch always holds working code.
+
+22
+00:01:46,311 --> 00:01:55,498
+Classic Gitflow also has develop, where
+work is integrated before moving to main.
+
+23
+00:01:55,533 --> 00:02:01,077
+And every task is done in
+its own feature branch.
+
+24
+00:02:01,112 --> 00:02:08,704
+In our team the name is feature,
+slash, member name, slash, module.
+
+25
+00:02:08,740 --> 00:02:12,234
+Commits are small and semantic:
+
+26
+00:02:12,269 --> 00:02:20,203
+they start with feat for something
+new, fix for a correction, docs for
+
+27
+00:02:20,238 --> 00:02:27,603
+documentation, test for tests and
+refactor for reorganizing code.
+
+28
+00:02:27,638 --> 00:02:33,296
+That way the history reads
+like a list of changes.
+
+29
+00:02:33,331 --> 00:02:38,305
+When a task is ready we
+open a pull request.
+
+30
+00:02:38,340 --> 00:02:47,185
+In its description we write Closes and
+the issue number, so the card closes by
+
+31
+00:02:47,220 --> 00:02:49,007
+itself on merge.
+
+32
+00:02:49,043 --> 00:02:54,927
+And another member always
+reviews it before merging:
+
+33
+00:02:54,962 --> 00:02:57,090
+that's code review.
+
+34
+00:02:57,126 --> 00:03:06,426
+In the practical video we show our real board
+and how we create a branch, a commit
+
+35
+00:03:06,461 --> 00:03:08,589
+and a pull request.
+
+36
+00:03:08,624 --> 00:03:09,500
+See you!

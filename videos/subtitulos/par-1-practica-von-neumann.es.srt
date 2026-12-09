@@ -1,0 +1,109 @@
+1
+00:00:01,000 --> 00:00:03,707
+Hola, soy Adrian Rada, de Los Tigris.
+
+2
+00:00:03,707 --> 00:00:07,768
+En este video práctico vamos a ver el ciclo de instrucción
+funcionando en nuestro simulador de CPU de 8 bits.
+
+3
+00:00:14,085 --> 00:00:17,695
+Este es el simulador en Google Sheets.
+A la derecha está el Centro de Control, desde donde se maneja todo.
+
+4
+00:00:17,695 --> 00:00:21,756
+En la hoja CPU vemos la unidad de control con el PC y el IR,
+la ALU con los registros AX, BX, CX y DX,
+
+5
+00:00:21,756 --> 00:00:26,720
+la interfaz de memoria con el MAR y el MDR,
+y abajo el tablero del sistema.
+
+6
+00:00:27,622 --> 00:00:30,780
+Ya cargué el programa del bucle aritmético:
+suma 4 tres veces.
+
+7
+00:00:30,780 --> 00:00:33,939
+AX es el acumulador, BX tiene el 4
+y CX cuenta las vueltas.
+
+8
+00:00:34,390 --> 00:00:38,902
+Primer paso de la búsqueda:
+el MAR recibe la dirección que tiene el PC.
+
+9
+00:00:41,159 --> 00:00:44,768
+Segundo: la memoria pone la instrucción en el MDR.
+
+10
+00:00:47,024 --> 00:00:51,085
+Tercero: el MDR pasa al IR,
+el registro de instrucción.
+
+11
+00:00:53,341 --> 00:00:56,500
+Y cuarto: el PC se incrementa
+para apuntar a lo siguiente.
+
+12
+00:00:56,500 --> 00:01:01,012
+Esas son las cuatro micro-operaciones de la búsqueda,
+y la fase actual se ilumina en ámbar.
+
+13
+00:01:01,463 --> 00:01:05,976
+Con el botón INSTRUCCIÓN se ejecutan las cuatro fases de una vez.
+
+14
+00:01:05,976 --> 00:01:14,549
+Así terminamos de cargar AX en cero, BX en cuatro
+y CX en tres, y llegamos a la suma.
+
+15
+00:01:15,000 --> 00:01:20,866
+Ahora la suma. En la ejecución, REN1 recibe AX
+y REN2 recibe BX: son las dos entradas de la ALU.
+
+16
+00:01:22,671 --> 00:01:27,183
+La ALU suma y actualiza las banderas
+cero, acarreo y signo.
+
+17
+00:01:28,537 --> 00:01:32,598
+Y en el almacenamiento el resultado vuelve a AX.
+
+18
+00:01:33,951 --> 00:01:39,366
+En el tablero vemos la micro-palabra de este paso
+y qué bus se usó.
+
+19
+00:01:39,817 --> 00:01:45,232
+Ahora el programa corre solo hasta el final.
+
+20
+00:01:45,232 --> 00:01:57,415
+Fíjense cómo CX baja de tres a cero:
+DEC CX y JNZ forman el bucle.
+
+21
+00:01:57,866 --> 00:02:01,476
+Terminó con HLT. AX y DX valen 0C hexadecimal,
+que es doce;
+
+22
+00:02:01,476 --> 00:02:05,537
+BX vale cuatro y CX vale cero.
+Al verificar, el simulador confirma PASS.
+
+23
+00:02:05,537 --> 00:02:10,500
+Así funciona el ciclo de Von Neumann en nuestro simulador.
+¡Gracias!

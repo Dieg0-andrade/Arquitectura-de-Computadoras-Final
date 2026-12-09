@@ -1,0 +1,196 @@
+1
+00:00:01,000 --> 00:00:06,592
+Hola, soy Adrian Rada,
+del equipo Los Tigris.
+
+2
+00:00:06,642 --> 00:00:16,997
+En este video vamos a ver cómo funciona por
+dentro un computador según el modelo de
+
+3
+00:00:17,047 --> 00:00:25,272
+Von Neumann, que es la base de nuestro
+simulador de CPU de 8 bits.
+
+4
+00:00:25,322 --> 00:00:32,418
+La idea central de Von Neumann
+es el programa almacenado:
+
+5
+00:00:32,468 --> 00:00:42,948
+las instrucciones y los datos viven en la
+misma memoria y viajan por el mismo camino
+
+6
+00:00:42,998 --> 00:00:44,579
+hasta la CPU.
+
+7
+00:00:44,629 --> 00:00:53,856
+Nuestro simulador tiene una sola CPU,
+con un solo núcleo y un solo hilo de
+
+8
+00:00:53,906 --> 00:00:55,109
+ejecución.
+
+9
+00:00:55,159 --> 00:01:05,390
+Dentro de la CPU hay registros, que son memorias
+muy pequeñas y rápidas de 8 bits.
+
+10
+00:01:05,440 --> 00:01:09,903
+Tenemos cuatro de propósito general:
+
+11
+00:01:09,953 --> 00:01:17,049
+AX, el acumulador, donde quedan
+los resultados de la ALU;
+
+12
+00:01:17,099 --> 00:01:19,682
+BX, el registro base;
+
+13
+00:01:19,732 --> 00:01:24,822
+CX, el contador que usamos en los bucles;
+
+14
+00:01:24,872 --> 00:01:32,469
+y DX, el registro de datos, que
+usamos para entrada y salida.
+
+15
+00:01:32,519 --> 00:01:37,233
+Además están los registros de control.
+
+16
+00:01:37,283 --> 00:01:47,138
+El PC, o contador de programa, guarda la
+dirección de la siguiente instrucción.
+
+17
+00:01:47,188 --> 00:01:56,540
+El IR, o registro de instrucción, guarda
+el código de operación que se está
+
+18
+00:01:56,590 --> 00:01:57,919
+ejecutando.
+
+19
+00:01:57,969 --> 00:02:08,074
+El MAR guarda la dirección que sale hacia
+la memoria, y el MDR guarda el dato que
+
+20
+00:02:08,124 --> 00:02:10,707
+entra o sale de ella.
+
+21
+00:02:10,757 --> 00:02:17,477
+La ALU hace las operaciones
+y actualiza tres banderas:
+
+22
+00:02:17,527 --> 00:02:27,507
+ZF se activa cuando el resultado es cero,
+CF cuando hay acarreo o préstamo, y SF
+
+23
+00:02:27,557 --> 00:02:35,781
+cuando el resultado es negativo,
+es decir, cuando el bit 7 vale 1.
+
+24
+00:02:35,831 --> 00:02:41,297
+Cada instrucción se ejecuta
+en cuatro fases.
+
+25
+00:02:41,347 --> 00:02:44,933
+Primero la búsqueda, o Fetch:
+
+26
+00:02:44,983 --> 00:02:54,837
+el PC pasa al MAR, se lee la memoria hacia
+el MDR, el MDR pasa al IR y el PC se
+
+27
+00:02:54,887 --> 00:02:56,217
+incrementa.
+
+28
+00:02:56,267 --> 00:03:00,730
+Después la decodificación, o Decode:
+
+29
+00:03:00,780 --> 00:03:11,261
+la unidad de control interpreta el IR y, si
+la instrucción tiene un segundo byte, lo
+
+30
+00:03:11,311 --> 00:03:13,266
+trae de memoria.
+
+31
+00:03:13,316 --> 00:03:17,028
+Luego la ejecución, o Execute:
+
+32
+00:03:17,078 --> 00:03:24,299
+la ALU opera, se calcula una
+dirección o se hace un salto.
+
+33
+00:03:24,349 --> 00:03:29,314
+Y por último el almacenamiento, o Store:
+
+34
+00:03:29,364 --> 00:03:36,084
+el resultado se guarda en un
+registro o en la memoria.
+
+35
+00:03:36,133 --> 00:03:46,364
+Cada una de esas fases se divide en micro-operaciones,
+y cada micro-operación dura
+
+36
+00:03:46,414 --> 00:03:48,621
+un ciclo de reloj.
+
+37
+00:03:48,671 --> 00:03:58,901
+Como instrucciones y datos comparten el mismo
+camino, MAR y MDR, no se puede traer
+
+38
+00:03:58,951 --> 00:04:04,167
+una instrucción y un dato al mismo tiempo.
+
+39
+00:04:04,217 --> 00:04:10,435
+Eso es el famoso cuello de
+botella de Von Neumann.
+
+40
+00:04:10,484 --> 00:04:20,089
+Una instrucción como LOAD necesita tres
+accesos a memoria y once micro-pasos.
+
+41
+00:04:20,138 --> 00:04:29,366
+En el video práctico vamos a ver todo
+esto funcionando, paso a paso, en el
+
+42
+00:04:29,416 --> 00:04:30,619
+simulador.
+
+43
+00:04:30,669 --> 00:04:32,500
+¡Nos vemos ahí!
