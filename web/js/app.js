@@ -41,7 +41,7 @@ const docPaths = {
   es: ["README.md", "docs/memoria-virtual.md", "docs/cache-io.md", "docs/testing.md"],
   en: ["README_EN.md", "docs/virtual-memory.md", "docs/cache-io.md", "docs/testing.md"]
 };
-const materials = [REPO, KANBAN, SHEET, null];
+const materials = [REPO, KANBAN, SHEET, "https://canva.link/wte82i1lr0gi9jn"];
 const dictionaries = {};
 let displayedLanguage = "es";
 let translationRequest = 0;
