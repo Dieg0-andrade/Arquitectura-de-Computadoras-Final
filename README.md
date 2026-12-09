@@ -1024,7 +1024,7 @@ El módulo cuántico prepara el **estado de Bell** |Φ⁺⟩ = (|00⟩ + |11⟩)
 
 **Par 3 — Subtítulos:** [Teoría ES](videos/subtitulos/par-3-teoria-cache.es.srt) · [Teoría EN](videos/subtitulos/par-3-teoria-cache.en.srt) · [Práctica ES](videos/subtitulos/par-3-practica-cache.es.srt) · [Práctica EN](videos/subtitulos/par-3-practica-cache.en.srt).
 
-**Par 5 — Subtítulos:** [Teoría ES](videos/subtitulos/par-5-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-5-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-5-practica-es.es.srt) · *Práctica EN pendiente: SRT vacío en main*.
+**Par 5 — Subtítulos:** [Teoría ES](videos/subtitulos/par-5-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-5-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-5-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-5-practica-es.en.srt).
 
 **Par 4 — Subtítulos:** [Teoría ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-4-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-4-practica-es.en.srt).
 
