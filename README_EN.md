@@ -31,7 +31,7 @@ It is the course's **Final Exam** and an open gift to the community: anyone can 
 >
 > ▶️ **Videos:** [16 short videos with Spanish and English captions](#19-videos)
 >
-> 🎞️ **Presentation:** [View slides on Canva](https://canva.link/z34w6gvmg8b2gc3)
+> 🎞️ **Current defense presentation:** [Open slides on Canva](https://canva.link/wte82i1lr0gi9jn)
 ---
 
 ## Contents
@@ -1008,7 +1008,7 @@ The quantum module prepares the **Bell state** |Φ⁺⟩ = (|00⟩ + |11⟩)/√
 
 16 videos of 5 minutes at most, in 8 **theory + practice** pairs, with Spanish and English captions.
 
-<!-- Links are added as each video is uploaded to the team channel (issues #20 to #26, #31 and #42). -->
+<!-- All 16 video links and ES/EN caption files are included. Verification of the official channel and playlists is tracked in docs/entrega.md (issue #42). -->
 
 | Pair | Topic | Theory | Practice |
 |---|---|---|---|
