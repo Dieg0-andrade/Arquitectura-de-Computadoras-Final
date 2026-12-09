@@ -1008,7 +1008,7 @@ The quantum module prepares the **Bell state** |Φ⁺⟩ = (|00⟩ + |11⟩)/√
 
 16 videos of up to 5 minutes, organized into 8 **theory + practice** pairs. ES/EN captions are linked where available; captions for pairs 1, 2 and 7 still need to be integrated.
 
-<!-- The six links for pairs 1, 2 and 7 were provided by Adrian and are being added to the portal. -->
+<!-- The six links for pairs 1, 2 and 7 have been received and are being added to the portal. -->
 
 | Pair | Topic | Theory | Practice |
 |---|---|---|---|
@@ -1021,7 +1021,17 @@ The quantum module prepares the **Bell state** |Φ⁺⟩ = (|00⟩ + |11⟩)/√
 | 7 | Kanban and Gitflow | [Watch theory](https://youtu.be/yVZWbNBoBc8) | [Watch practice](https://youtu.be/Ff-T-R6HSfo) |
 | 8 | Quantum computing and Qiskit | [Watch theory](https://youtu.be/m3I_KXxxWBY) | [Watch practice](https://youtu.be/bf6NK4VNCW0) |
 
-**ES/EN captions:** available in the repository for pairs 3, 4, 5, 6 and 8. Caption files for pairs 1, 2 and 7 will be added when received.
+**Pair 3 — Captions:** [Theory ES](videos/subtitulos/par-3-teoria-cache.es.srt) · [Theory EN](videos/subtitulos/par-3-teoria-cache.en.srt) · [Practice ES](videos/subtitulos/par-3-practica-cache.es.srt) · [Practice EN](videos/subtitulos/par-3-practica-cache.en.srt).
+
+**Pair 4 — Captions:** [Theory ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-4-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-4-practica-es.en.srt).
+
+**Pair 5 — Captions:** [Theory ES](videos/subtitulos/par-5-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-5-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-5-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-5-practica-es.en.srt).
+
+**Pair 6 — Captions:** [Theory ES](videos/subtitulos/par-6-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-6-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-6-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-6-practica-es.en.srt).
+
+**Pair 8 — Captions:** [Theory ES](videos/subtitulos/par-8-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-8-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-8-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-8-practica-es.en.srt).
+
+**Captions still pending:** pairs 1, 2 and 7 (ES/EN files).
 
 ---
 ## 20. Troubleshooting
