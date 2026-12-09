@@ -1009,7 +1009,7 @@ El módulo cuántico prepara el **estado de Bell** |Φ⁺⟩ = (|00⟩ + |11⟩)
 
 16 cápsulas de 5 minutos como máximo, en 8 pares de **teoría + práctica**. Los subtítulos ES/EN están enlazados donde ya existen; los de los pares 1, 2 y 7 quedan pendientes de integrar.
 
-<!-- Los seis enlaces de los pares 1, 2 y 7 fueron proporcionados por Adrián y se incorporan al portal. -->
+<!-- Los seis enlaces de los pares 1, 2 y 7 ya fueron recibidos y se incorporan al portal. -->
 
 | Par | Tema | Teórico | Práctico |
 |---|---|---|---|
@@ -1022,7 +1022,17 @@ El módulo cuántico prepara el **estado de Bell** |Φ⁺⟩ = (|00⟩ + |11⟩)
 | 7 | Kanban y Gitflow | [Ver teoría](https://youtu.be/yVZWbNBoBc8) | [Ver práctica](https://youtu.be/Ff-T-R6HSfo) |
 | 8 | Computación cuántica y Qiskit | [Ver teoría](https://youtu.be/m3I_KXxxWBY) | [Ver práctica](https://youtu.be/bf6NK4VNCW0) |
 
-**Subtítulos ES/EN:** disponibles en el repositorio para los pares 3, 4, 5, 6 y 8. Los archivos de los pares 1, 2 y 7 se incorporarán cuando se reciban.
+**Par 3 — Subtítulos:** [Teoría ES](videos/subtitulos/par-3-teoria-cache.es.srt) · [Teoría EN](videos/subtitulos/par-3-teoria-cache.en.srt) · [Práctica ES](videos/subtitulos/par-3-practica-cache.es.srt) · [Práctica EN](videos/subtitulos/par-3-practica-cache.en.srt).
+
+**Par 4 — Subtítulos:** [Teoría ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-4-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-4-practica-es.en.srt).
+
+**Par 5 — Subtítulos:** [Teoría ES](videos/subtitulos/par-5-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-5-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-5-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-5-practica-es.en.srt).
+
+**Par 6 — Subtítulos:** [Teoría ES](videos/subtitulos/par-6-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-6-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-6-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-6-practica-es.en.srt).
+
+**Par 8 — Subtítulos:** [Teoría ES](videos/subtitulos/par-8-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-8-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-8-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-8-practica-es.en.srt).
+
+**Pendientes de subtítulos:** pares 1, 2 y 7 (archivos ES/EN).
 
 ---
 ## 20. Problemas frecuentes
