@@ -1,0 +1,158 @@
+1
+00:00:01,200 --> 00:00:06,360
+Good morning. I'm Diego Andrade.
+In this video, I'll show you
+
+2
+00:00:06,360 --> 00:00:14,160
+how input and output work
+in our final project's simulator.
+
+3
+00:00:14,160 --> 00:00:20,920
+First, we'll load the I/O demo.
+
+4
+00:00:23,480 --> 00:00:29,280
+This program reads one letter
+from the keyboard
+
+5
+00:00:29,280 --> 00:00:34,360
+and displays it on this LCD screen.
+I'll enter two letters
+
+6
+00:00:34,360 --> 00:00:40,720
+to check which one is read first
+and what happens to the second.
+
+7
+00:00:40,720 --> 00:00:48,880
+The demo is now loaded.
+First, I'll enter the letter A.
+
+8
+00:00:53,360 --> 00:01:01,320
+The keyboard's FIFO queue shows 41,
+the hexadecimal code for A.
+
+9
+00:01:01,320 --> 00:01:08,720
+The circular view also shows 41.
+This position is the queue's head:
+
+10
+00:01:08,720 --> 00:01:13,920
+it's the first one to be read.
+The insertion marker shows
+
+11
+00:01:13,920 --> 00:01:18,360
+where the next letter will be stored.
+Let's enter B.
+
+12
+00:01:23,880 --> 00:01:29,680
+Here we can see that the keyboard
+also stored the code for B:
+
+13
+00:01:29,680 --> 00:01:35,880
+it's 42. It also appears in the circular view.
+The T marker moved one position.
+
+14
+00:01:35,880 --> 00:01:43,480
+If we entered the letter C now,
+it would be stored here, at position two.
+
+15
+00:01:43,480 --> 00:01:49,440
+Here in RAM, we see the same codes
+we saw in the Cache_IO sheet.
+
+16
+00:01:49,440 --> 00:01:58,520
+These memory locations
+are assigned to the keyboard.
+
+17
+00:01:58,520 --> 00:02:10,600
+Now we execute IN so that the program
+reads the first letter from the queue.
+
+18
+00:02:14,400 --> 00:02:21,360
+Code 41 has left the queue.
+Now only 42 remains,
+
+19
+00:02:21,360 --> 00:02:26,400
+which corresponds to the letter B.
+The head moved from position zero
+
+20
+00:02:26,400 --> 00:02:34,960
+to position one. As we saw in the theory video,
+AX stores the code of the letter that was read.
+
+21
+00:02:34,960 --> 00:02:42,920
+The register shows 41h, meaning
+41 in hexadecimal. IN has read the letter A.
+
+22
+00:02:42,920 --> 00:02:50,320
+If we advance one more instruction,
+OUT is executed.
+
+23
+00:02:50,320 --> 00:02:58,000
+OUT displays the letter A on the LCD.
+We can see it on the screen.
+
+24
+00:02:58,000 --> 00:03:06,120
+The second letter, B,
+is still waiting in the keyboard queue.
+
+25
+00:03:06,120 --> 00:03:14,440
+Its code remains in the FIFO queue
+and is also visible in the circular view.
+
+26
+00:03:14,440 --> 00:03:23,040
+If we advance one more instruction,
+the program reaches HLT and stops.
+
+27
+00:03:23,040 --> 00:03:28,320
+We can verify the result
+to check the value we obtained.
+
+28
+00:03:28,320 --> 00:03:36,760
+The program has finished. We click
+"Verify program result."
+
+29
+00:03:36,760 --> 00:03:43,240
+PASS appears: verification was successful.
+The value of AX is 65
+
+30
+00:03:43,240 --> 00:03:52,040
+in decimal, which is 41h
+in hexadecimal.
+
+31
+00:03:52,040 --> 00:03:57,640
+There were no page faults.
+L2 recorded two cache misses.
+
+32
+00:03:57,640 --> 00:04:03,960
+We can also see it here. We explain cache
+in another video. That's all. Thank you.

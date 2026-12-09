@@ -8,7 +8,7 @@ Sitio estático del proyecto SIS-131, sin dependencias de Node ni frameworks.
 - No abras directamente el archivo con `file://`: el navegador puede bloquear `fetch()` de los JSON.
 - Traducciones: `i18n/es.json` y `i18n/en.json`; el botón cambia el idioma sin recargar.
 - Videos: `js/app.js`, arreglo `videoPairs`; `null` indica pendiente, nunca enlaces ficticios.
-- El subtítulo `par-5-practica-es.en.srt` figura vacío y por eso no se enlaza.
+- El subtítulo `par-5-practica-es.en.srt` fue completado con traducción EN alineada a los 32 segmentos ES; el portal enlaza ambos idiomas.
 - Imágenes locales `img/` copiadas a partir del logo real y de las capturas reales de Qiskit.
 
 ## Publicación / Publishing

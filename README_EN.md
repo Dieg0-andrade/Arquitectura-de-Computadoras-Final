@@ -1023,7 +1023,7 @@ The quantum module prepares the **Bell state** |Φ⁺⟩ = (|00⟩ + |11⟩)/√
 
 **Pair 3 — Captions:** [Theory ES](videos/subtitulos/par-3-teoria-cache.es.srt) · [Theory EN](videos/subtitulos/par-3-teoria-cache.en.srt) · [Practice ES](videos/subtitulos/par-3-practica-cache.es.srt) · [Practice EN](videos/subtitulos/par-3-practica-cache.en.srt).
 
-**Pair 5 — Captions:** [Theory ES](videos/subtitulos/par-5-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-5-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-5-practica-es.es.srt) · *Practice EN pending: SRT is empty on main*.
+**Pair 5 — Captions:** [Theory ES](videos/subtitulos/par-5-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-5-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-5-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-5-practica-es.en.srt).
 
 **Pair 4 — Captions:** [Theory ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-4-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-4-practica-es.en.srt).
 
