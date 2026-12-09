@@ -41,7 +41,7 @@ El README y el portal contienen los 16 IDs de YouTube. El árbol del repositorio
 | 2 | Buses, buffers y micro-palabra | ID registrado | ID registrado | 4 SRT presentes |
 | 3 | Caché L1I / L1D / L2 | ID registrado | ID registrado | 4 SRT presentes |
 | 4 | Memoria virtual y Page Fault | ID registrado | ID registrado | 4 SRT presentes |
-| 5 | E/S: teclado y LCD | ⬜ | ⬜ | ✅ |
+| 5 | E/S: teclado y LCD | ID registrado | ID registrado | 4 SRT presentes |
 | 6 | ISA y editor CRUD | ID registrado | ID registrado | 4 SRT presentes |
 | 7 | Kanban y Gitflow | ID registrado | ID registrado | 4 SRT presentes |
 | 8 | Computación cuántica y Qiskit | ID registrado | ID registrado | 4 SRT presentes |
