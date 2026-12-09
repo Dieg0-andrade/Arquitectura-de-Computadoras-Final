@@ -147,7 +147,7 @@
   "links": {
     "eyebrow": "Material de entrega",
     "title": "Enlaces importantes",
-    "description": "Todos los enlaces disponibles proceden del repositorio del equipo. La presentación final se agregará después.",
+    "description": "Accede al repositorio, al tablero, al simulador y a la presentación actual de la defensa.",
     "pending": "Enlace pendiente",
     "items": [
       {
@@ -164,7 +164,7 @@
       },
       {
         "title": "Diapositivas finales",
-        "description": "Se agregarán al preparar la defensa."
+        "description": "Abrir la versión actual de las diapositivas del equipo en Canva."
       }
     ]
   },
