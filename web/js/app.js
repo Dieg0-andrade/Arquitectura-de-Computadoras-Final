@@ -69,10 +69,22 @@ function renderTeam(t) {
   root.replaceChildren();
   t.team.members.forEach(function(member) {
     const card = node("article", "card team-card");
-    const portrait = node("div", "team-avatar", member.initials);
-    portrait.setAttribute("aria-hidden", "true");
+    const portrait = member.photo ? node("img", "team-avatar team-photo") : node("div", "team-avatar", member.initials);
+    if (member.photo) {
+      portrait.src = member.photo;
+      portrait.alt = member.photoAlt || member.name;
+      portrait.loading = "lazy";
+      portrait.decoding = "async";
+      portrait.addEventListener("error", function() {
+        const fallback = node("div", "team-avatar", member.initials);
+        fallback.setAttribute("aria-hidden", "true");
+        portrait.replaceWith(fallback);
+      });
+    } else {
+      portrait.setAttribute("aria-hidden", "true");
+    }
     card.append(portrait, node("h3", "team-name", member.name), node("p", "team-role", member.role));
-    card.append(node("p", "team-bio", member.bio), node("span", "pending-note", t.team.pendingPhoto));
+    card.append(node("p", "team-bio", member.bio));
     root.append(card);
   });
 }
