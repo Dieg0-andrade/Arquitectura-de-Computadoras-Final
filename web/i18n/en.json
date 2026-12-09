@@ -24,26 +24,31 @@
   "team": {
     "eyebrow": "Our team",
     "title": "Three members, one simulator.",
-    "description": "Roles are based on responsibilities documented in the repository. Formal portraits will be added when team members provide them.",
-    "pendingPhoto": "Formal portrait pending",
+    "description": "Meet the three team members and the responsibilities each took on during the project.",
     "members": [
       {
         "name": "Adrian Rada",
         "initials": "AR",
         "role": "CPU architecture and control",
-        "bio": "Responsible for registers, ISA, tri-state buses, control word, control unit, and execution panel. Also contributes to visual identity and technical documentation."
+        "bio": "Responsible for registers, ISA, tri-state buses, control word, control unit, and execution panel. Also contributes to visual identity and technical documentation.",
+        "photo": "img/team-adrian.webp",
+        "photoAlt": "Portrait of Adrian Rada"
       },
       {
         "name": "Daniel Roca",
         "initials": "DR",
         "role": "Virtual memory, Qiskit and portal",
-        "bio": "Develops the MMU, page frames, Swap, page faults, FIFO/LRU, and virtual loader. Also contributes test cases, the Bell-state circuit, and this portal."
+        "bio": "Develops the MMU, page frames, Swap, page faults, FIFO/LRU, and virtual loader. Also contributes test cases, the Bell-state circuit, and this portal.",
+        "photo": "img/team-daniel.webp",
+        "photoAlt": "Portrait of Daniel Roca"
       },
       {
         "name": "Diego Andrade",
         "initials": "DA",
         "role": "Cache, I/O and program editor",
-        "bio": "Works on L1/L2 caches, keyboard, LCD, peripheral integration, and the CRUD program editor. Coordinates the repository and the team's project board."
+        "bio": "Works on L1/L2 caches, keyboard, LCD, peripheral integration, and the CRUD program editor. Coordinates the repository and the team's project board.",
+        "photo": "img/team-diego.webp",
+        "photoAlt": "Portrait of Diego Andrade"
       }
     ]
   },
@@ -108,7 +113,7 @@
   "videos": {
     "eyebrow": "Bilingual video gallery",
     "title": "8 pairs: theory and practice",
-    "description": "Published videos play here. Missing videos are clearly marked as pending.",
+    "description": "Browse all 16 theory and practice videos and access their Spanish and English captions.",
     "progress": "videos with confirmed links",
     "pair": "PAIR",
     "theory": "Theory",

@@ -24,26 +24,31 @@
   "team": {
     "eyebrow": "Nuestro equipo",
     "title": "Tres integrantes, un simulador.",
-    "description": "Responsabilidades documentadas en el repositorio. Las fotografías formales se añadirán cuando el equipo las proporcione.",
-    "pendingPhoto": "Fotografía formal pendiente",
+    "description": "Conoce a los tres integrantes del equipo y las responsabilidades que asumió cada uno en el desarrollo del proyecto.",
     "members": [
       {
         "name": "Adrian Rada",
         "initials": "AR",
         "role": "Arquitectura CPU y control",
-        "bio": "Responsable de registros, ISA, buses tri-estado, micro-palabra, Unidad de Control y panel de ejecución. Participa en la identidad visual y la documentación técnica."
+        "bio": "Responsable de registros, ISA, buses tri-estado, micro-palabra, Unidad de Control y panel de ejecución. Participa en la identidad visual y la documentación técnica.",
+        "photo": "img/team-adrian.webp",
+        "photoAlt": "Retrato de Adrian Rada"
       },
       {
         "name": "Daniel Roca",
         "initials": "DR",
         "role": "Memoria virtual, Qiskit y portal",
-        "bio": "Desarrolla MMU, marcos, Swap, Page Fault, FIFO/LRU y cargador virtual. Aporta pruebas, el circuito cuántico de Bell y este portal."
+        "bio": "Desarrolla MMU, marcos, Swap, Page Fault, FIFO/LRU y cargador virtual. Aporta pruebas, el circuito cuántico de Bell y este portal.",
+        "photo": "img/team-daniel.webp",
+        "photoAlt": "Retrato de Daniel Roca"
       },
       {
         "name": "Diego Andrade",
         "initials": "DA",
         "role": "Caché, entrada/salida y editor",
-        "bio": "Trabaja en las cachés L1/L2, teclado, LCD, integración de periféricos y editor CRUD de programas. Coordina el repositorio y el tablero del equipo."
+        "bio": "Trabaja en las cachés L1/L2, teclado, LCD, integración de periféricos y editor CRUD de programas. Coordina el repositorio y el tablero del equipo.",
+        "photo": "img/team-diego.webp",
+        "photoAlt": "Retrato de Diego Andrade"
       }
     ]
   },
@@ -108,7 +113,7 @@
   "videos": {
     "eyebrow": "Videoteca bilingüe",
     "title": "8 pares: teoría y práctica",
-    "description": "Los videos publicados se reproducen aquí. Los que aún faltan figuran explícitamente como pendientes.",
+    "description": "Explora los 16 videos de teoría y práctica y accede a sus subtítulos en español e inglés.",
     "progress": "videos con enlace confirmado",
     "pair": "PAR",
     "theory": "Teoría",
