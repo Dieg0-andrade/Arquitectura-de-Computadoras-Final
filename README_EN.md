@@ -1012,14 +1012,18 @@ The quantum module prepares the **Bell state** |Φ⁺⟩ = (|00⟩ + |11⟩)/√
 
 | Pair | Topic | Theory | Practice |
 |---|---|---|---|
-| 1 | Von Neumann, registers and instruction cycle | *pending* | *pending* |
-| 2 | Buses, tri-state buffers and control word | *pending* | *pending* |
+| 1 | Von Neumann, registers and instruction cycle | [Watch theory](https://youtu.be/fmbs5ZYRKE0) | [Watch practice](https://youtu.be/5iyBYC83sR0) |
+| 2 | Buses, tri-state buffers and control word | [Watch theory](https://youtu.be/uMzNrTH4cAs) | [Watch practice](https://youtu.be/mTxYiFCHm2g) |
 | 3 | L1I / L1D / L2 cache hierarchy | [Watch theory](https://youtu.be/1gSlGeEeCpo) | [Watch practice](https://youtu.be/UJ8YOMhJy3s) |
 | 4 | Virtual memory and page faults | [Watch theory](https://youtu.be/wI_SuY3cmk8) | [Watch practice](https://youtu.be/OCP_KuqJXXw) |
 | 5 | Memory-mapped I/O: keyboard and LCD | [Watch theory](https://youtu.be/whX2i6e634Y) | [Watch practice](https://youtu.be/Vo1PL_1NlZQ) |
 | 6 | ISA and CRUD editor | [Watch theory](https://youtu.be/YDxlzXyss4w) | [Watch practice](https://youtu.be/onc4G956Z5o) |
-| 7 | Kanban and Gitflow | *pending* | *pending* |
+| 7 | Kanban and Gitflow | [Watch theory](https://youtu.be/yVZWbNBoBc8) | [Watch practice](https://youtu.be/Ff-T-R6HSfo) |
 | 8 | Quantum computing and Qiskit | [Watch theory](https://youtu.be/m3I_KXxxWBY) | [Watch practice](https://youtu.be/bf6NK4VNCW0) |
+
+**Pair 1 — Captions:** [Theory ES](videos/subtitulos/par-1-teoria-von-neumann.es.srt) · [Theory EN](videos/subtitulos/par-1-teoria-von-neumann.en.srt) · [Practice ES](videos/subtitulos/par-1-practica-von-neumann.es.srt) · [Practice EN](videos/subtitulos/par-1-practica-von-neumann.en.srt).
+
+**Pair 2 — Captions:** [Theory ES](videos/subtitulos/par-2-teoria-buses.es.srt) · [Theory EN](videos/subtitulos/par-2-teoria-buses.en.srt) · [Practice ES](videos/subtitulos/par-2-practica-buses.es.srt) · [Practice EN](videos/subtitulos/par-2-practica-buses.en.srt).
 
 **Pair 3 — Captions:** [Theory ES](videos/subtitulos/par-3-teoria-cache.es.srt) · [Theory EN](videos/subtitulos/par-3-teoria-cache.en.srt) · [Practice ES](videos/subtitulos/par-3-practica-cache.es.srt) · [Practice EN](videos/subtitulos/par-3-practica-cache.en.srt).
 
@@ -1028,6 +1032,8 @@ The quantum module prepares the **Bell state** |Φ⁺⟩ = (|00⟩ + |11⟩)/√
 **Pair 4 — Captions:** [Theory ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-4-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-4-practica-es.en.srt).
 
 **Pair 6 — Captions:** [Theory ES](videos/subtitulos/par-6-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-6-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-6-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-6-practica-es.en.srt).
+
+**Pair 7 — Captions:** [Theory ES](videos/subtitulos/par-7-teoria-kanban-gitflow.es.srt) · [Theory EN](videos/subtitulos/par-7-teoria-kanban-gitflow.en.srt) · [Practice ES](videos/subtitulos/par-7-practica-kanban-gitflow.es.srt) · [Practice EN](videos/subtitulos/par-7-practica-kanban-gitflow.en.srt).
 
 **Pair 8 — Captions:** [Theory ES](videos/subtitulos/par-8-teoria-es.es.srt) · [Theory EN](videos/subtitulos/par-8-teoria-es.en.srt) · [Practice ES](videos/subtitulos/par-8-practica-es.es.srt) · [Practice EN](videos/subtitulos/par-8-practica-es.en.srt).
 

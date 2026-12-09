@@ -4,8 +4,14 @@ const REPO = "https://github.com/Dieg0-andrade/Arquitectura-de-Computadoras-Fina
 const SHEET = "https://docs.google.com/spreadsheets/d/13oXSHVaRQuWlUSj4PYN13QRjcHq-YjIuygGE0FeFRxw/copy";
 const KANBAN = REPO + "/projects";
 const videoPairs = [
-  { theory: null, practice: null },
-  { theory: null, practice: null },
+  {
+    theory: {id: "fmbs5ZYRKE0", es: "par-1-teoria-von-neumann.es.srt", en: "par-1-teoria-von-neumann.en.srt"},
+    practice: {id: "5iyBYC83sR0", es: "par-1-practica-von-neumann.es.srt", en: "par-1-practica-von-neumann.en.srt"}
+  },
+  {
+    theory: {id: "uMzNrTH4cAs", es: "par-2-teoria-buses.es.srt", en: "par-2-teoria-buses.en.srt"},
+    practice: {id: "mTxYiFCHm2g", es: "par-2-practica-buses.es.srt", en: "par-2-practica-buses.en.srt"}
+  },
   {
     theory: {id: "1gSlGeEeCpo", es: "par-3-teoria-cache.es.srt", en: "par-3-teoria-cache.en.srt"},
     practice: {id: "UJ8YOMhJy3s", es: "par-3-practica-cache.es.srt", en: "par-3-practica-cache.en.srt"}
@@ -22,7 +28,10 @@ const videoPairs = [
     theory: {id: "YDxlzXyss4w", es: "par-6-teoria-es.es.srt", en: "par-6-teoria-es.en.srt"},
     practice: {id: "onc4G956Z5o", es: "par-6-practica-es.es.srt", en: "par-6-practica-es.en.srt"}
   },
-  { theory: null, practice: null },
+  {
+    theory: {id: "yVZWbNBoBc8", es: "par-7-teoria-kanban-gitflow.es.srt", en: "par-7-teoria-kanban-gitflow.en.srt"},
+    practice: {id: "Ff-T-R6HSfo", es: "par-7-practica-kanban-gitflow.es.srt", en: "par-7-practica-kanban-gitflow.en.srt"}
+  },
   {
     theory: {id: "m3I_KXxxWBY", es: "par-8-teoria-es.es.srt", en: "par-8-teoria-es.en.srt"},
     practice: {id: "bf6NK4VNCW0", es: "par-8-practica-es.es.srt", en: "par-8-practica-es.en.srt"}
