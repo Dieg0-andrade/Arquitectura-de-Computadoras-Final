@@ -4,8 +4,14 @@ const REPO = "https://github.com/Dieg0-andrade/Arquitectura-de-Computadoras-Fina
 const SHEET = "https://docs.google.com/spreadsheets/d/13oXSHVaRQuWlUSj4PYN13QRjcHq-YjIuygGE0FeFRxw/copy";
 const KANBAN = REPO + "/projects";
 const videoPairs = [
-  { theory: null, practice: null },
-  { theory: null, practice: null },
+  {
+    theory: {id: "fmbs5ZYRKE0"},
+    practice: {id: "5iyBYC83sR0"}
+  },
+  {
+    theory: {id: "uMzNrTH4cAs"},
+    practice: {id: "mTxYiFCHm2g"}
+  },
   {
     theory: {id: "1gSlGeEeCpo", es: "par-3-teoria-cache.es.srt", en: "par-3-teoria-cache.en.srt"},
     practice: {id: "UJ8YOMhJy3s", es: "par-3-practica-cache.es.srt", en: "par-3-practica-cache.en.srt"}
@@ -22,7 +28,10 @@ const videoPairs = [
     theory: {id: "YDxlzXyss4w", es: "par-6-teoria-es.es.srt", en: "par-6-teoria-es.en.srt"},
     practice: {id: "onc4G956Z5o", es: "par-6-practica-es.es.srt", en: "par-6-practica-es.en.srt"}
   },
-  { theory: null, practice: null },
+  {
+    theory: {id: "yVZWbNBoBc8"},
+    practice: {id: "Ff-T-R6HSfo"}
+  },
   {
     theory: {id: "m3I_KXxxWBY", es: "par-8-teoria-es.es.srt", en: "par-8-teoria-es.en.srt"},
     practice: {id: "bf6NK4VNCW0", es: "par-8-practica-es.es.srt", en: "par-8-practica-es.en.srt"}
