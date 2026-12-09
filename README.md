@@ -1013,14 +1013,18 @@ El módulo cuántico prepara el **estado de Bell** |Φ⁺⟩ = (|00⟩ + |11⟩)
 
 | Par | Tema | Teórico | Práctico |
 |---|---|---|---|
-| 1 | Von Neumann, registros y ciclo de instrucción | *pendiente* | *pendiente* |
-| 2 | Buses, buffers tri-estado y micro-palabra | *pendiente* | *pendiente* |
+| 1 | Von Neumann, registros y ciclo de instrucción | [Ver teoría](https://youtu.be/fmbs5ZYRKE0) | [Ver práctica](https://youtu.be/5iyBYC83sR0) |
+| 2 | Buses, buffers tri-estado y micro-palabra | [Ver teoría](https://youtu.be/uMzNrTH4cAs) | [Ver práctica](https://youtu.be/mTxYiFCHm2g) |
 | 3 | Jerarquía de caché L1I / L1D / L2 | [Ver teoría](https://youtu.be/1gSlGeEeCpo) | [Ver práctica](https://youtu.be/UJ8YOMhJy3s) |
 | 4 | Memoria virtual y Page Fault | [Ver teoría](https://youtu.be/wI_SuY3cmk8) | [Ver práctica](https://youtu.be/OCP_KuqJXXw) |
 | 5 | E/S mapeada: teclado y LCD | [Ver teoría](https://youtu.be/whX2i6e634Y) | [Ver práctica](https://youtu.be/Vo1PL_1NlZQ) |
 | 6 | ISA y editor CRUD | [Ver teoría](https://youtu.be/YDxlzXyss4w) | [Ver práctica](https://youtu.be/onc4G956Z5o) |
-| 7 | Kanban y Gitflow | *pendiente* | *pendiente* |
+| 7 | Kanban y Gitflow | [Ver teoría](https://youtu.be/yVZWbNBoBc8) | [Ver práctica](https://youtu.be/Ff-T-R6HSfo) |
 | 8 | Computación cuántica y Qiskit | [Ver teoría](https://youtu.be/m3I_KXxxWBY) | [Ver práctica](https://youtu.be/bf6NK4VNCW0) |
+
+**Par 1 — Subtítulos:** [Teoría ES](videos/subtitulos/par-1-teoria-von-neumann.es.srt) · [Teoría EN](videos/subtitulos/par-1-teoria-von-neumann.en.srt) · [Práctica ES](videos/subtitulos/par-1-practica-von-neumann.es.srt) · [Práctica EN](videos/subtitulos/par-1-practica-von-neumann.en.srt).
+
+**Par 2 — Subtítulos:** [Teoría ES](videos/subtitulos/par-2-teoria-buses.es.srt) · [Teoría EN](videos/subtitulos/par-2-teoria-buses.en.srt) · [Práctica ES](videos/subtitulos/par-2-practica-buses.es.srt) · [Práctica EN](videos/subtitulos/par-2-practica-buses.en.srt).
 
 **Par 3 — Subtítulos:** [Teoría ES](videos/subtitulos/par-3-teoria-cache.es.srt) · [Teoría EN](videos/subtitulos/par-3-teoria-cache.en.srt) · [Práctica ES](videos/subtitulos/par-3-practica-cache.es.srt) · [Práctica EN](videos/subtitulos/par-3-practica-cache.en.srt).
 
@@ -1029,6 +1033,8 @@ El módulo cuántico prepara el **estado de Bell** |Φ⁺⟩ = (|00⟩ + |11⟩)
 **Par 4 — Subtítulos:** [Teoría ES](videos/subtitulos/par-4-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-4-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-4-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-4-practica-es.en.srt).
 
 **Par 6 — Subtítulos:** [Teoría ES](videos/subtitulos/par-6-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-6-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-6-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-6-practica-es.en.srt).
+
+**Par 7 — Subtítulos:** [Teoría ES](videos/subtitulos/par-7-teoria-kanban-gitflow.es.srt) · [Teoría EN](videos/subtitulos/par-7-teoria-kanban-gitflow.en.srt) · [Práctica ES](videos/subtitulos/par-7-practica-kanban-gitflow.es.srt) · [Práctica EN](videos/subtitulos/par-7-practica-kanban-gitflow.en.srt).
 
 **Par 8 — Subtítulos:** [Teoría ES](videos/subtitulos/par-8-teoria-es.es.srt) · [Teoría EN](videos/subtitulos/par-8-teoria-es.en.srt) · [Práctica ES](videos/subtitulos/par-8-practica-es.es.srt) · [Práctica EN](videos/subtitulos/par-8-practica-es.en.srt).
 
